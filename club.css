@@ -1,0 +1,98 @@
+:root{--paper:#fdfdfc;--ink:#131313;--side:max(4.4vw,calc((100vw - 1720px)/2));--foot:#151515}
+.acg .case-nav:not(.reading){border:0}
+.club-album{
+  --tile:18.4vw;
+  --gap:1.38vw;
+  min-height:100svh;
+  padding:clamp(76px,7.5vw,116px) 0 clamp(38px,4.8vw,90px);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.club-strip{
+  position:relative;display:flex;gap:var(--gap);
+  padding:calc(var(--tile)*.24) calc((100% - var(--tile))*.5) calc(var(--tile)*.29);
+  width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-inline:contain;
+  scroll-snap-type:x mandatory;overflow-anchor:none
+}
+.club-strip::-webkit-scrollbar{display:none}
+.club-strip button{
+  display:block;position:relative;flex:0 0 var(--tile);aspect-ratio:1.04;
+  border-radius:calc(var(--tile)*.055);scroll-snap-align:center;
+  transform:perspective(1200px) rotateY(-6deg) skewY(13deg);
+  background:#ecebea;isolation:isolate;touch-action:pan-x pan-y pinch-zoom;
+  box-shadow:1px 8px 18px #120d0310,0 1px 2px #0001;
+  transition:transform .58s cubic-bezier(.22,.83,.29,1.1),box-shadow .45s
+}
+.club-strip img{position:absolute;inset:0;border-radius:inherit;height:100%;user-select:none;-webkit-user-drag:none;transition:filter .4s,opacity .4s;filter:saturate(.8);opacity:.83}
+.club-strip [aria-current] img,.club-strip button:hover img{filter:none;opacity:1}
+.club-strip [aria-current]:not([data-club-key="animation"]){cursor:zoom-in}
+.club-strip [aria-current]{box-shadow:0 15px 20px -9px #16100e38,0 2px 4px #1112}
+.club-strip [data-club-key="honours"] img{object-fit:contain;background:#eeeae1}
+.club-strip [data-club-key="team"] img{object-position:52% center}
+.club-strip [data-club-key="campus"] img{object-position:64% center}
+@media(hover:hover){
+  .club-strip button:hover{transform:translateY(-4%) skewY(8deg);box-shadow:0 22px 22px -14px #180d003b}
+  .club-strip button[aria-current]:hover{transform:scale(1.04) skewY(2deg)}
+}
+.club-strip.dragging{scroll-snap-type:none;cursor:grabbing}
+.club-strip.dragging button{pointer-events:none}
+.club-info{position:relative;margin:clamp(10px,2vw,64px) var(--side) 0}
+.club-chapter{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:6.2vw;align-items:start;padding-block:20px 38px}
+/* The tallest caption sets the shared baseline, so the arrows stay still while browsing. */
+.enhanced .club-info{display:grid;grid-template-columns:minmax(0,1fr)}
+.club-album.enhanced .club-chapter{grid-area:1 / 1;padding:0;min-height:clamp(168px,12vw,280px)}
+.club-album.enhanced .club-chapter[hidden]{display:grid!important;visibility:hidden;pointer-events:none}
+.club-meta{display:flex;align-items:center;gap:1.1em;margin-bottom:clamp(13px,1.45vw,28px);color:#616161;font:400 clamp(12px,.95vw,18px)/1.45 var(--sans)}
+.club-meta .responsibility{display:inline-block;color:var(--ink)}
+.club-meta span{border-left:1px solid #bcbcbc;padding-left:1.1em}
+.club-album .club-title :is(h1,h2){margin:0;line-height:1.01;font-size:clamp(38px,4.85vw,96px);font-weight:320;font-style:italic;letter-spacing:-.04em;word-spacing:.045em;font-variation-settings:"opsz" 110;text-wrap:balance}
+.club-album .club-title h1{font-size:clamp(33px,3.62vw,76px)}
+.club-album .club-title :is(h1,h2):lang(zh){font:400 clamp(34px,4.1vw,78px)/1.19 var(--title);letter-spacing:-.035em;text-wrap:pretty}
+.club-album .club-title h1:lang(zh){font-size:clamp(27px,3.48vw,67px);line-height:1.25}
+.club-copy p{font:300 clamp(14px,1.1vw,20px)/1.64 var(--sans);color:#282828}
+.club-copy p:lang(zh){font-weight:400;line-height:1.86}
+.club-copy :is(button,a){display:inline-flex;min-height:42px;align-items:center;border-radius:7px;background:#131313;color:white;margin-top:1.55em;padding:.7em 1.4em;font-size:clamp(12px,.93vw,16px);transition:transform .25s,background .25s}
+.club-copy :is(button,a):hover{background:#383838;transform:translateY(-2px)}
+.club-copy :is(button,a):focus-visible{outline-color:#111}
+.club-controls{display:none}
+.enhanced .club-controls{display:flex;position:absolute;bottom:0;right:0;align-items:center;gap:.6em;font:400 clamp(12px,1vw,16px)/1 Poppins,sans-serif;font-variant-numeric:tabular-nums;color:#838383;z-index:2}
+.club-controls b{font-weight:400;color:#161616}
+.club-controls button{font:400 24px/1 Arial;color:#181818;width:44px;height:44px;border-radius:50%;transition:background .22s}
+.club-controls button:hover{background:#0000000a}
+.club-controls button:last-child{margin-right:-10px}
+.club-album.enhanced .club-copy{display:flex;flex-direction:column;align-items:flex-start;align-self:stretch}
+.club-album.enhanced .club-copy p{padding-bottom:1.45em}
+.club-album.enhanced .club-copy :is(button,a){margin-top:auto}
+@keyframes club-arrive{from{opacity:.2;transform:translateX(var(--shift,14px))}}
+.enhanced .club-chapter:not([hidden]){animation:club-arrive .4s cubic-bezier(.2,.68,.22,1)}
+@media(max-width:1030px){
+  .club-album{--tile:27.4vw;--gap:2vw}
+  .club-chapter{grid-template-columns:1.18fr 1fr;gap:4vw}
+  .club-album .club-title h1:lang(zh){font-size:3.94vw}
+  .club-copy p{font-size:14px}
+}
+@media(max-width:760px){
+  .club-album{--tile:min(67vw,40svh);--gap:4vw;justify-content:flex-start;padding-top:clamp(66px,13vw,86px)}
+  .club-info{margin:8px 6vw 0}
+  .club-chapter{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:17px}
+  .club-album.enhanced .club-chapter{min-height:0}
+  .club-album.enhanced .club-copy{min-height:0}
+  .club-meta{margin-bottom:12px}
+  .club-album .club-title :is(h1,h2){font-size:clamp(32px,8.5vw,49px)}
+  .club-album .club-title h1{font-size:clamp(28px,7.1vw,44px)}
+  .club-album .club-title h1:lang(zh){font-size:clamp(22px,7.55vw,42px)}
+  .club-album .club-title h2:lang(zh){font-size:clamp(27px,8vw,46px)}
+  .club-copy p{font-size:14px}
+  .club-copy :is(button,a){padding:.6em 1em;min-height:44px}
+  .enhanced .club-controls{gap:.25em}
+}
+@media(max-width:760px) and (max-height:770px) and (orientation:portrait){
+  .club-album{--tile:min(65vw,29svh);padding-bottom:20px}
+  .club-strip{padding-block:calc(var(--tile)*.18) calc(var(--tile)*.21)}
+}
+@media(max-width:370px){
+  .club-controls button{width:38px}
+  .club-copy :is(button,a){padding-inline:.75em;font-size:11.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .club-album *{animation:none!important;transition:none!important}
+}

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" class="odyssey">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Endangered Odyssey · Ziyu Huang</title>
+<meta name="description" content="What does drought or a polluted river mean to a newborn wildebeest? For my graduation project, I designed a rig that supports players on all fours as they follow a herd in VR. In a controlled study with 23 participants, the movement felt more natural than using standard controllers. The game was exhibited at the Asia-Pacific Forum on Sustainable Development in Bangkok.">
+<link rel="alternate" hreflang="en" href="odyssey.html">
+<link rel="alternate" hreflang="zh" href="odyssey-zh.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="case.css">
+
+
+<link rel="stylesheet" href="odyssey.css">
+<link rel="stylesheet" href="reading.css">
+<link rel="stylesheet" href="meter.css">
+<link rel="stylesheet" href="pointer.css">
+<script defer src="pointer.js"></script>
+<script src="case.js" defer></script>
+<script src="meter.js" defer></script>
+</head>
+<body>
+<script type="application/json" id="origins">{"summit":{"id":"summit","award":false,"intro":"I demonstrated the VR rig at the 2025 Cross-Strait Youth Summit.","photos":[{"full":"assets/cv-summit-show.webp","caption":"Endangered Odyssey at the Zhongguancun International Innovation Center"},{"full":"assets/cv-summit-rig.webp","caption":"The four-limb rig on display"},{"full":"assets/cv-summit-stage.webp","caption":"At the 2025 Cross-Strait Youth Summit"},{"full":"assets/cv-summit-cert.webp","caption":"Certificate of participation as an exhibitor"}],"prev":{"url":"compute.html?via=experience","title":"Infinigence AI"},"next":{"url":"lamta.html?via=tap","title":"Tianma Bianyuan"}},"innovation":{"id":"innovation","award":false,"education":true,"intro":"At Tsinghua’s innovation programme I compared the rig with standard VR controls in a study with 23 participants.","photos":[{"full":"assets/cv-hall.webp","caption":"Endangered Odyssey at the 2025 Zhongguancun graduation exhibition"},{"full":"assets/cv-run.webp","caption":"Moving on all fours in the headset"},{"full":"assets/cv-gallery.webp","caption":"Visitors and the installation in the gallery"},{"full":"assets/cv-snow.webp","caption":"External displays showing the player’s view"}],"prev":{"url":"acode.html?via=masters","title":"Academy of Arts & Design, Tsinghua University"},"next":{"url":"dining.html?via=sva","title":"School of Visual Arts, New York"}},"bachelors":{"id":"bachelors","award":false,"education":true,"intro":"My information design degree project at Tsinghua explored movement in ecological storytelling.","photos":[],"prev":{"url":"dining.html?via=sva","title":"School of Visual Arts, New York"},"next":{"url":"acode.html?via=masters","title":"Academy of Arts & Design, Tsinghua University"}},"kunpeng":{"id":"kunpeng","award":true,"intro":"Endangered Odyssey received a 2025 Kunpeng Future Award for digital design concepts in Shenzhen.","photos":[{"full":"assets/cv-kunpeng.webp","caption":"Kunpeng Future Award trophy"},{"full":"assets/cv-kunpeng-cert.webp","caption":"Future Award certificate for Digital Design, concept category"}],"prev":{"url":"amurta.html?via=bronze","title":"China–Latin America Youth Poverty Alleviation Challenge"},"next":{"url":"record-raicom.html","title":"RAICOM Robot Developer Competition"}}}</script>
+<nav class="case-nav" aria-label="Project navigation">
+  <a class="brand" href="index.html#intro">Ziyu Huang</a>
+  <a class="return" data-return href="index.html#featured"><span aria-hidden="true">←</span> Projects</a>
+  <div><a data-language lang="en" href="odyssey.html" aria-label="English" aria-current="page">EN</a><i>/</i><a data-language lang="zh" href="odyssey-zh.html" aria-label="中文">CN</a></div>
+</nav>
+<main>
+<svg class="defs" aria-hidden="true">
+  <clipPath id="savanna" clipPathUnits="objectBoundingBox"><path d="M29 708Q29 665 72 665H387Q423 665 423 630V604Q423 568 459 568H698Q736 568 736 530V499Q736 461 774 461H1014C1114 461 1123 394 1224 394H1371Q1411 394 1411 434V946Q1411 978 1375 978H1066Q1030 978 1030 940V926Q1030 894 996 894H686Q652 894 652 934V969Q652 1006 615 1006H68Q29 1006 29 967Z" transform="scale(.000694444 .0009901)"/></clipPath>
+  <clipPath id="savannaMob" clipPathUnits="objectBoundingBox"><path d="M0 492Q0 466 26 466H84Q106 466 106 444V426Q106 403 129 403H390V687Q390 716 361 716H259Q241 716 241 698V690Q241 671 222 671H148Q129 671 129 690V698Q129 716 111 716H29Q0 716 0 687Z" transform="scale(.0025641 .00139665)"/></clipPath>
+  <clipPath id="horizon" clipPathUnits="objectBoundingBox"><path d="M0 35C320 -99 651 202 935 111S1303 -3 1440 15V610H0Z" transform="scale(.00069444 .00163934)"/></clipPath>
+  <clipPath id="depth" clipPathUnits="objectBoundingBox"><path d="M0 82Q0 0 82 0H369Q409 0 409 40T449 80H564Q601 80 601 40T638 0H1358Q1440 0 1440 82V331C1150 320 900 615 490 451Q180 325 0 335Z" transform="scale(.00069444 .002)"/></clipPath>
+  <clipPath id="dusk" clipPathUnits="objectBoundingBox"><path d="M0 156C590 -55 590 159 1000 54Q1300 0 1440 0V700H0Z" transform="scale(.00069444 .00142857)"/></clipPath>
+</svg>
+<section id="top" class="crossing">
+  <div class="savanna"><img class="" width="1800" height="671" src="assets/odyssey-98.webp" srcset="assets/odyssey-98-s.webp 780w, assets/odyssey-98.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="The herd on the savanna" fetchpriority="high" decoding="async"></div>
+  <small class="hoof">Individual thesis · VR　/　2025</small>
+  <h1>Endangered<em>Odyssey</em></h1>
+  <svg class="animal" aria-hidden="true" viewBox="760 40 700 710">
+    <clipPath id="horns"><path d="M1080 129H1250V75H1432V430H1398A294 294 0 1 1 1080 130Z"/></clipPath>
+    <clipPath id="bull"><path d="M915 70 Q926 81 884 143 L897 140L896 138L917 140L948 137L967 135Q994 126 1017 78 Q1027 79 1008 122 Q998 142 986 147Q998 152 1001 168Q1006 178 1017 168Q1010 181 1003 176L994 170 Q1014 213 1019 252L1026 286L1024 323 L1026 315 L1024 347L1016 369L1018 391L1012 385Q1017 429 983 430Q966 434 935 422Q919 417 914 394L910 411L908 398L904 411L892 413L891 384L884 377L868 375L859 383L864 373L850 383L853 373L841 386L833 367L823 379L821 373L804 384L772 394L781 447Q801 477 797 506L810 558L816 583L834 614L846 650L820 645L790 578L761 484L749 437L731 399L710 397C713 423 748 449 736 481L729 539L721 564L721 612Q699 613 680 580L686 568L703 564L713 484Q707 455 696 439L649 364L623 360L630 397Q633 411 626 417L613 421L610 416L613 406L609 397L611 356L577 334L562 435L569 463L578 494L567 504L550 491L558 474L558 440L557 380L550 300L549 274C536 220 570 195 611 174L662 146L669 116L674 123L682 107L681 118L704 92L705 101L714 89L721 93L723 81L730 86L733 77L750 83L762 75L762 87L779 80L774 96L793 80L790 94L810 85L802 98L822 94L815 102L844 101L841 106L877 114Q897 95 908 75Z"/></clipPath>
+    <path id="arc" d="M854 190 A341 341 0 0 1 1379 222" fill="none"/>
+    <text font-size="13" letter-spacing="2.2"><textPath href="#arc">MAASAI MARA　 /　 WILDEBEEST　 /　 2025</textPath></text>
+    <circle cx="1104" cy="423" r="294" fill="currentColor"/>
+    <circle cx="1104" cy="423" r="302" fill="none" stroke="currentColor" opacity=".65"/><circle cx="1104" cy="423" r="308" fill="none" stroke="currentColor" opacity=".65"/><circle cx="1104" cy="423" r="314" fill="none" stroke="currentColor" opacity=".65"/><circle cx="1104" cy="423" r="320" fill="none" stroke="currentColor" opacity=".65"/><circle cx="1104" cy="423" r="326" fill="none" stroke="currentColor" opacity=".65"/>
+    <g clip-path="url(#horns)"><g transform="translate(778 125) scale(1.195) translate(-545 -70)">
+      <g class="gaze"><image href="assets/odyssey-28.webp" width="1304" height="718.55" clip-path="url(#bull)"/></g>
+    </g></g>
+  </svg>
+  <button class="watch" data-play aria-haspopup="dialog" aria-label="Play film"><i></i><span>Play film　/　</span>00:56</button>
+  <small class="route">5–7 min　/　3 levels</small>
+  <p>Move on all fours in VR as a newborn wildebeest on its first migration.</p>
+</section>
+<dl id="credits" class="project-credits" aria-label="Role &amp; Collaboration">
+    <div><dt>My role</dt><dd>Creator, designer &amp; developer</dd></div>
+    <div><dt>Collaboration</dt><dd>Individual thesis with support from three peers</dd></div>
+    <div><dt>My contribution</dt><dd>I led the project from user research to exhibition setup. I turned the idea of running on all fours into a game, built scenes, wrote code, configured VR and designed and assembled the rig.</dd></div>
+  </dl>
+<section id="river">
+  <div class="pair"><div><small class="hoof">The animal’s view</small>
+    <h2>A calf’s first<em>migration</em></h2></div><p>Reading about endangered species rarely tells you how far a young animal has to run to find water. For my graduation project, I wanted people to feel that effort. How would players see the journey if keeping up with the herd meant using their own hands and feet?</p>
+  </div>
+  <svg class="trail" viewBox="0 0 1440 200" aria-hidden="true"><path d="M144 138Q310 13 558 100T841 79T1052 40T1330 16" fill="none" stroke="currentColor" stroke-dasharray="4 9" stroke-width="2"/></svg>
+  <button class="zoom water" data-full="assets/odyssey-61.webp" data-caption="Crossing the Mara River at eye level" aria-label="Enlarge · Crossing the Mara River at eye level" aria-haspopup="dialog"><img class="" width="1800" height="957" src="assets/odyssey-61.webp" srcset="assets/odyssey-61-s.webp 780w, assets/odyssey-61.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="Crossing the Mara River at eye level" loading="lazy" decoding="async"></button>
+</section>
+<section id="views">
+  <div class="pair"><h2>Keeping up<em>with the herd</em></h2>
+    <div><p>I designed three levels around a calf’s first migration. I built the scenes, wrote game code and set up VR in Unreal Engine 5. Players learn to follow the herd and dodge danger. Heat and drought make water scarce. When the herd reaches the river, the water is polluted.</p><p class="collaboration-note">Two collaborators helped write character code. One also contributed to game planning, scene design and the logic for in-game transitions.</p></div>
+  </div>
+  <div class="route-notes"><div><em>01</em>Learn to run</div><div><em>02</em>Avoid danger</div><div><em>03</em>Stay with the herd</div></div>
+  <div class="under"><button class="zoom " data-full="assets/odyssey-94.webp" data-caption="Beneath the surface" aria-label="Enlarge · Beneath the surface" aria-haspopup="dialog"><img class="" width="1800" height="669" src="assets/odyssey-94.webp" srcset="assets/odyssey-94-s.webp 780w, assets/odyssey-94.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="Beneath the surface" loading="lazy" decoding="async"></button><small>Submerged</small>
+    <svg viewBox="0 0 1440 570" preserveAspectRatio="none" aria-hidden="true"><path d="M0 335C180 325 240 350 490 451C900 615 1150 320 1440 331" fill="none" stroke="#829d91" transform="translate(0 9)"/><path d="M0 335C180 325 240 350 490 451C900 615 1150 320 1440 331" fill="none" stroke="#829d91" transform="translate(0 16)"/><path d="M0 335C180 325 240 350 490 451C900 615 1150 320 1440 331" fill="none" stroke="#829d91" transform="translate(0 23)"/><path d="M0 335C180 325 240 350 490 451C900 615 1150 320 1440 331" fill="none" stroke="#829d91" transform="translate(0 30)"/><path d="M0 335C180 325 240 350 490 451C900 615 1150 320 1440 331" fill="none" stroke="#829d91" transform="translate(0 37)"/><path d="M0 335C180 325 240 350 490 451C900 615 1150 320 1440 331" fill="none" stroke="#829d91" transform="translate(0 44)"/><path d="M0 335C180 325 240 350 490 451C900 615 1150 320 1440 331" fill="none" stroke="#829d91" transform="translate(0 51)"/></svg>
+  </div>
+</section>
+<section id="stride">
+  <div class="pair">
+    <div><small class="hoof">Building the rig</small>
+      <h2>A different kind<em>of stride.</em></h2></div>
+    <p>In the first mock-up, most of the rider’s weight rested on the chest. Large circular movements made the body rock. I tried supports at the elbows and knees and sketched a flatter, elliptical stride.</p>
+    <figure class="sketch"><button class="zoom " data-full="assets/odyssey-121.webp" data-caption="Gait and support studies" aria-label="Enlarge · Gait and support studies" aria-haspopup="dialog"><img class="" width="1800" height="841" src="assets/odyssey-121.webp" srcset="assets/odyssey-121-s.webp 780w, assets/odyssey-121.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="Gait and support studies" loading="lazy" decoding="async"></button><figcaption>01　/　Gait and support studies</figcaption></figure>
+    <figure class="support"><button class="zoom " data-full="assets/odyssey-41.webp" data-caption="Early weight-bearing test" aria-label="Enlarge · Early weight-bearing test" aria-haspopup="dialog"><img class="" width="1800" height="1431" src="assets/odyssey-41.webp" srcset="assets/odyssey-41-s.webp 780w, assets/odyssey-41.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="Early weight-bearing test" loading="lazy" decoding="async"></button><figcaption>02　/　Early weight-bearing test</figcaption></figure>
+    <div class="frames"><button class="zoom " data-full="assets/odyssey-44.webp" data-caption="First frame" aria-label="Enlarge · First frame" aria-haspopup="dialog"><img class="" width="1800" height="1012" src="assets/odyssey-44.webp" srcset="assets/odyssey-44-s.webp 780w, assets/odyssey-44.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="First frame" loading="lazy" decoding="async"></button><button class="zoom " data-full="assets/odyssey-115.webp" data-caption="Rotating handles on the second frame" aria-label="Enlarge · Rotating handles on the second frame" aria-haspopup="dialog"><img class="" width="886" height="553" src="assets/odyssey-115.webp" alt="Rotating handles on the second frame" loading="lazy" decoding="async"></button><small>03　/　Frames</small></div>
+    <p>When I assembled the next prototype, I added rotating handles to the frame. The player leans forward, turns the handles and pedals. A turn of the head sets the direction. The rhythm of all four limbs sets the pace.</p>
+  </div>
+  <button data-play class="film" aria-haspopup="dialog" aria-label="Play film">
+    <img class="" width="1800" height="1145" src="assets/odyssey-46.webp" srcset="assets/odyssey-46-s.webp 780w, assets/odyssey-46.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="The installation in use" loading="lazy" decoding="async"><img class="" width="1800" height="860" src="assets/odyssey-film.webp" srcset="assets/odyssey-film-s.webp 780w, assets/odyssey-film.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="The rider turning the handles" loading="lazy" decoding="async"><small>Play film　/　00:56</small><i></i>
+    <small>04　/　The installation in use</small>
+  </button>
+</section>
+<section id="wind">
+  <svg class="wind" viewBox="0 0 660 260" aria-hidden="true"><path d="M0 100C180 115 202 -60 386 31S557 68 660 50" fill="none" stroke="currentColor"/><path d="M0 108C180 120 202 -56 386 35S557 75 660 56" fill="none" stroke="currentColor"/><path d="M0 116C180 125 202 -52 386 39S557 82 660 62" fill="none" stroke="currentColor"/><path d="M0 124C180 130 202 -48 386 43S557 89 660 68" fill="none" stroke="currentColor"/><path d="M0 132C180 135 202 -44 386 47S557 96 660 74" fill="none" stroke="currentColor"/><path d="M0 140C180 140 202 -40 386 51S557 103 660 80" fill="none" stroke="currentColor"/><path d="M0 148C180 145 202 -36 386 55S557 110 660 86" fill="none" stroke="currentColor"/><path d="M0 156C180 150 202 -32 386 59S557 117 660 92" fill="none" stroke="currentColor"/><path d="M0 164C180 155 202 -28 386 63S557 124 660 98" fill="none" stroke="currentColor"/><path d="M0 172C180 160 202 -24 386 67S557 131 660 104" fill="none" stroke="currentColor"/><path d="M0 180C180 165 202 -20 386 71S557 138 660 110" fill="none" stroke="currentColor"/><path d="M0 188C180 170 202 -16 386 75S557 145 660 116" fill="none" stroke="currentColor"/><path d="M0 196C180 175 202 -12 386 79S557 152 660 122" fill="none" stroke="currentColor"/><path d="M0 204C180 180 202 -8 386 83S557 159 660 128" fill="none" stroke="currentColor"/><path d="M0 212C180 185 202 -4 386 87S557 166 660 134" fill="none" stroke="currentColor"/><path d="M0 220C180 190 202 0 386 91S557 173 660 140" fill="none" stroke="currentColor"/><path d="M0 228C180 195 202 4 386 95S557 180 660 146" fill="none" stroke="currentColor"/><path d="M0 236C180 200 202 8 386 99S557 187 660 152" fill="none" stroke="currentColor"/><path d="M0 244C180 205 202 12 386 103S557 194 660 158" fill="none" stroke="currentColor"/></svg>
+  <div class="wind-copy"><h2>Feel the air<em>change.</em></h2><p>I linked the calf’s speed to the strength of the headwind. Pedal faster and the calf speeds up as the fans blow harder. A scent module adds another cue to the changing landscape.</p>
+    <p class="collaboration-note">A third collaborator designed the circuit board and implemented Bluetooth communication between the rig and the game.</p>
+  </div>
+  <div class="fans"><figure class=""><button class="zoom " data-full="assets/odyssey-33.webp" data-caption="Fan array" aria-label="Enlarge · Fan array" aria-haspopup="dialog"><img class="" width="1800" height="1012" src="assets/odyssey-33.webp" srcset="assets/odyssey-33-s.webp 780w, assets/odyssey-33.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="Fan array" loading="lazy" decoding="async"></button><figcaption>Fan array</figcaption></figure><figure class=""><button class="zoom " data-full="assets/odyssey-34.webp" data-caption="Drive assembly" aria-label="Enlarge · Drive assembly" aria-haspopup="dialog"><img class="" width="1800" height="1012" src="assets/odyssey-34.webp" srcset="assets/odyssey-34-s.webp 780w, assets/odyssey-34.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="Drive assembly" loading="lazy" decoding="async"></button><figcaption>Drive assembly</figcaption></figure></div>
+  <small class="tech">Meta Quest 3 <span>⟶</span> SimpleBLE <span>⟶</span> Unreal Engine 5</small>
+</section>
+<section id="study">
+  <small class="hoof">Comparative study</small>
+  <div class="pair">
+    <div class="count"><em>23</em><small>Participants</small></div>
+    <div class="evidence"><h2>Running on all fours</h2>
+      <p>In a controlled study, 23 participants tried the rig and standard VR controllers. On the User Experience Questionnaire (UEQ), they rated the rig’s simulation of four-legged movement as more natural and realistic.</p>
+      <h3>Semi-structured interviews</h3><p>In follow-up interviews, participants described how leaning forward with their weight supported and working all four limbs made keeping up with the herd more demanding. They felt in control of each stride and more absorbed in the calf’s role.</p><p>The story and ecological cues gave players a reason to run and stay close to the herd. Taken together, the ratings and interviews suggested that physical effort and wind made the experience more immersive. Understanding what was at stake helped players empathise with the calf.</p>
+      <h3>What I would change</h3><p>Steering still needs work. I would lower the front grips to support a crawling posture, show the calf’s forelegs in the headset and let the herd respond to the player. Each change would help test how posture, sight and coordination contribute to feeling like part of the herd.</p>
+    </div>
+  </div>
+  <div class="bangkok" id="apfsd"><small class="hoof">Exhibition notes　/　Bangkok</small><h2 lang="en">APFSD<em>2026</em></h2><p>The project was exhibited at the Asia-Pacific Forum on Sustainable Development in Bangkok. What stayed with me was seeing young visitors start to imagine what the journey was like for a real animal. That curiosity was what I’d hoped to spark.</p></div>
+  <button class="zoom sunset" data-full="assets/odyssey-39.webp" data-caption="Sunset on the savanna" aria-label="Enlarge · Sunset on the savanna" aria-haspopup="dialog"><img class="" width="1800" height="790" src="assets/odyssey-39.webp" srcset="assets/odyssey-39-s.webp 780w, assets/odyssey-39.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="Sunset on the savanna" loading="lazy" decoding="async"></button>
+</section></main>
+<footer>
+  <a data-return href="index.html#featured">←　All projects</a>
+  <a data-go class="prev" href="lamta.html"><small>Previous project</small><span>Tamar <b aria-hidden="true">↖</b></span></a><a data-go class="next" href="focusbot.html"><small>Next project</small><span>FocusBot <b aria-hidden="true">↗</b></span></a>
+</footer>
+<div class="meter case-meter" role="navigation" aria-label="Project chapters" inert>
+    <a class="meter-back" href="#top" aria-label="Back to top" title="Back to top"></a>
+    <div class="meter-stoplist" style="--count:7">
+      <div class="meter-rail" role="progressbar" aria-label="Project chapters" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="meter-ink" aria-hidden="true">
+          <svg class="meter-tip" viewBox="0 0 100 100">
+            <defs>
+              <radialGradient id="crest-tip" cx="0" cy=".5" r=".32">
+                <stop stop-opacity=".62"/>
+                <stop offset=".42" stop-opacity=".46"/>
+                <stop offset="1" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="100" height="100" fill="url(#crest-tip)"/>
+          </svg>
+        </span>
+      </div>
+      <a class="meter-stop" href="#credits" aria-label="01 Role &amp; collaboration"><span aria-hidden="true"><i>01</i> Role &amp; collaboration</span></a><a class="meter-stop" href="#river" aria-label="02 The calf’s journey"><span aria-hidden="true"><i>02</i> The calf’s journey</span></a><a class="meter-stop" href="#views" aria-label="03 Three levels"><span aria-hidden="true"><i>03</i> Three levels</span></a><a class="meter-stop" href="#stride" aria-label="04 The running rig"><span aria-hidden="true"><i>04</i> The running rig</span></a><a class="meter-stop" href="#wind" aria-label="05 Wind feedback"><span aria-hidden="true"><i>05</i> Wind feedback</span></a><a class="meter-stop" href="#study" aria-label="06 User study"><span aria-hidden="true"><i>06</i> User study</span></a><a class="meter-stop" href="#apfsd" aria-label="07 Bangkok exhibition"><span aria-hidden="true"><i>07</i> Bangkok exhibition</span></a>
+    </div>
+  </div>
+<dialog aria-label="Media viewer">
+  <div class="viewer"><div class="image-stage"><img alt=""></div><video controls preload="none" playsinline data-file="assets/odyssey-film.mp4" aria-label="Endangered Odyssey gameplay and rig"></video>
+    <script type="application/json" id="captions">[[0.7,4.5,"在游玩时，玩家通过佩戴头显并转动头部朝向，","To play, put on the headset and turn your head."],[4.5,7.65,"即可控制游戏中角色的移动方向。","This steers your character in the game."],[7.65,10.85,"面部的朝向即为角色的前行方向。","You travel in the direction you face."],[11.1,13.55,"双手握把，双脚踩踏，","Grip the handles and pedal with both feet."],[13.55,17,"通过四肢骑行动作模拟动物奔跑的节奏。","Moving all four limbs mimics the rhythm of a running animal."],[17,19.8,"移动速度随身体节奏实时变化，","Your speed follows the rhythm of your body in real time."],[19.8,22.3,"构成本项目主要的交互方式。","This is the main way you interact with the game."],[22.65,25.9,"装置由四肢骑行交互系统、","The installation combines the four-limb cycling rig,"],[25.9,30.85,"风场模拟装置、嗅觉模块与 VR 头显系统组成。","wind simulation, a scent module and a VR headset."],[30.95,35.3,"结合多感官反馈，构建高度沉浸的叙事体验。","Together, these sensory cues draw you into the story."],[35.4,38,"[蹄声渐远]","[Hoofbeats fade]"],[38,55.73,"[器乐声]","[Instrumental music]"]]</script>
+  <div class="tools">
+    <button data-close aria-label="Close">×</button>
+    <button data-back aria-label="Previous image">←</button>
+    <div aria-live="polite"></div>
+    <button data-forward aria-label="Next image">→</button>
+    <button data-magnify aria-label="Zoom" aria-pressed="false">＋</button>
+  </div></div>
+</dialog>
+</body></html>

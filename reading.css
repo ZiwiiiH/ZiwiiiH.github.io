@@ -1,0 +1,156 @@
+/* Project interiors share Tamar's reading measure. The cover, viewer, motion
+   layers and print artwork retain their own type and coordinate systems. */
+@media (min-width:761px){
+  :root{
+    --reading:clamp(1040px,132svh,1180px);
+    --visual:clamp(1000px,136svh,1360px);
+    --inset:max(7vw,(100vw - var(--reading))/2);
+    --art-inset:max(5.5vw,(100vw - var(--visual))/2);
+    --space:clamp(56px,8svh,92px);
+    --gap:clamp(36px,5vw,72px);
+    --copy:clamp(16px,min(1.4vw,2svh),18px);
+    --heading:clamp(32px,min(3.75vw,5svh),48px);
+    --subheading:clamp(23px,min(2.5vw,3.4svh),32px);
+    --note:clamp(13px,1.1vw,15px);
+    --bar:clamp(58px,7.5svh,68px);
+  }
+  .case-nav,.case-nav.reading{height:var(--bar)}
+  footer{padding:var(--space) var(--inset);gap:36px}
+  footer a span{font-size:clamp(22px,2.4vw,34px)}
+  main>.project-credits{margin-inline:var(--inset);column-gap:min(3vw,45px);font-size:var(--note)}
+  main>.project-credits dt{font-size:clamp(12px,1vw,14px)}
+  main>section:not(#top){
+    --side:var(--inset);
+    --small:var(--note);
+    font-size:var(--copy);
+    scroll-margin-top:var(--bar)
+  }
+  main>section:not(#top):where(:not(.press)) :is(h2,h2:lang(zh)){font-size:var(--heading)}
+  main>section:not(#top):where(:not(.press)) h3{font-size:var(--subheading)}
+  main>section:not(#top) :is(h2,h3)+p{margin-top:18px}
+  main>section:not(#top) small+h2{margin-top:16px}
+  main>section:not(#top):where(:not(.press)) p:lang(zh){line-height:1.85}
+  main section:where(.closing){padding-block:var(--space)}
+  main .pair{gap:var(--gap)}
+  main .lead+*{margin-top:min(4vw,48px)}
+  /* Contain local cqw measurements at the content edges, not the browser edges. */
+  html:where(.amurta,.breaking,.care,.dining,.gelato,.harbour,.mirror,.nimbus,.raining,.swipes,.xiaozhi) main>section:not(#top){
+    container-type:inline-size;
+    padding-block:var(--space)
+  }
+  main .sequence .choices button{font-size:var(--copy)}
+  main :is(.frames,.sequence,.people,.choices,.rides) p{line-height:1.65}
+  main :is(.story,.lead,.focus-screen)>p{max-width:64ch}
+  main .lead,.closing .lead{max-width:var(--reading);margin-inline:auto}
+  main .screen-key{font-size:var(--note)}
+  main .cover .copy p{font-size:clamp(14px,min(1.4cqw,2svh),18px)}
+
+  /* Keep the image flush with the page edge and the copy on the text grid. */
+  .care main #family,.care main #device,.care main #timeline{padding-bottom:0}
+  .care main #family{padding-top:0;gap:0}
+  .care #family .story{padding:var(--space) var(--gap) var(--space) var(--inset)}
+  .care #device .assembly,.mirror .well,.harbour #booth figure{margin-inline:calc(var(--art-inset) - var(--inset))}
+  .harbour #booth figcaption{padding-inline:0}
+  .harbour #travellers .person h3{font-size:clamp(25px,3vw,38px)}
+  .harbour .switchboard{font-size:var(--note)}
+  .dining main #research{padding-top:0}
+  .dining #research .findings h3{font-size:clamp(18px,1.8vw,24px)}
+  .nimbus main #displays .choices button{font-size:clamp(16px,1.6vw,22px)}
+  .nimbus #booking .rides h3{font-size:clamp(18px,1.7vw,23px)}
+  .swipes main #posters{padding-inline:max(10vw,var(--inset));gap:var(--gap)}
+  .swipes #posters .choices button{min-height:clamp(50px,6svh,68px)}
+  .gelato #handheld i{right:calc(var(--inset) + 2%)}
+  .gelato #handheld i:first-of-type{right:47%}
+  .xiaozhi main #reach,.nimbus main #passengers{padding-block:calc(.7 * var(--space))}
+
+  /* Infinigence uses compact chapter labels above the actual headings. */
+  :root.compute{--body:var(--copy);--label:var(--note)}
+  .compute .mast-copy p{font-size:clamp(14px,1.45vw,19px)}
+  .compute .case-index{margin-inline:var(--inset);gap:min(2.7vw,38px)}
+  .compute .case-index a{padding-block:clamp(26px,4svh,48px);gap:1em;font-size:clamp(15px,1.62vw,21px)}
+  .compute .case-index a:lang(en){gap:.7em;font-size:clamp(14px,1.35vw,17px)}
+  .compute main .chapter:not(#top){container-type:inline-size;padding-top:calc(var(--space)*.8)}
+  .compute main .chapter:not(#top) :is(.chapter-head h2,.work>h3){font-size:var(--label)}
+  .compute main .chapter:not(#top) .intro h3{font-size:var(--heading);line-height:1.24}
+  .compute main .chapter:not(#top) .intro strong+p{margin-top:.6em}
+  .compute main h4{font-size:clamp(26px,3vw,38px)}
+  .compute #routes h4,.compute #next-step h4{font-size:var(--subheading)}
+  .compute .chapter-head nav{gap:min(2.2vw,32px)}
+  .compute .chapter-head small{margin-left:1.5em}
+  .compute .duo{column-gap:var(--gap)}
+  .compute .band{padding-block:var(--space)}
+  .compute .filmstrip{margin-inline:calc(var(--art-inset) - var(--inset))}
+  .compute .filmstrip figcaption{padding-left:0}
+  .compute .fragment span,.compute .positions button,.compute .rationale .inspect,.compute .revisions .choices b{font-size:var(--note)}
+  .compute .use-cases p,.compute .checkout p,.compute #jingan .work p{font-size:var(--copy)}
+  .compute .rationale small{font-size:var(--copy)}
+  .compute #outcome{padding-block:var(--space);container-type:inline-size}
+
+  /* The river masks and the parallax trail stay full bleed. Only constrain
+     the reading pairs, the film stills and the supporting illustrations. */
+  .odyssey main :is(#river,#stride){padding-top:var(--space);margin-top:0}
+  .odyssey main :is(#river,#stride,#views,#study) .pair,.odyssey .bangkok{container-type:inline-size}
+  .odyssey main :is(#river,#stride,#wind) h2 em,.odyssey .bangkok em{margin-left:1em}
+  .odyssey #stride .pair{gap:calc(.75 * var(--space)) var(--gap)}
+  .odyssey .film{max-width:var(--visual);height:auto;aspect-ratio:96/51;margin-top:var(--space);container-type:inline-size}
+  .odyssey #wind{padding-top:var(--space);container-type:inline-size}
+  .odyssey .wind{right:var(--inset)}
+  .odyssey #study .pair{padding-block:var(--space)}
+  .odyssey .bangkok p{font-size:clamp(20px,2vw,28px)}
+  .odyssey .bangkok p:lang(zh){font-size:var(--copy)}
+  .odyssey #study .count em{font-size:30cqw}
+  .odyssey #study .evidence h3{font-size:1.24rem}
+  .odyssey #study .evidence h3+p{margin-top:.8em}
+
+  /* Acode's cutouts and loom have their own full-width masks. */
+  .acode #cards>.pair{margin-inline:var(--inset);padding-block:var(--space);container-type:inline-size}
+  .acode .paper{container-type:inline-size;padding-block:var(--space)}
+  .acode #projection{padding-inline:var(--art-inset);container-type:inline-size;min-height:0}
+  .acode .fabric{padding-block:4cqw}
+  .acode .fabric figcaption{margin-left:4cqw}
+  .acode .fabric .zoom{height:65cqw}
+  .acode .weft{padding-right:0}
+  .acode main #poster{margin-top:var(--space);padding-block:var(--space);container-type:inline-size}
+  .acode #print{max-width:var(--visual);margin-inline:auto;container-type:inline-size}
+  .acode #print .receipt{width:44%;padding:6cqw 3cqw 4cqw}
+
+  .focusbot main>section:not(#top){container-type:inline-size;padding-top:var(--space)}
+  .focusbot .survey{margin-bottom:var(--space)}
+  .focusbot .exploded{width:61cqw;right:-3cqw}
+  .focusbot .expressions svg{width:114cqw;left:-8.2cqw}
+  .focusbot .study-copy .stat{margin-top:var(--space)}
+  .focusbot #inside{padding-bottom:calc(12vw + var(--space))}
+
+  /* APFSD print and exhibition layouts keep their own aspect ratios. */
+  .apfsd main .programme{padding-block:var(--space);gap:var(--gap)}
+  .apfsd .programme .invitation{padding-left:calc(var(--gap)*.65)}
+  .apfsd .programme .invitation em{font-size:clamp(60px,7vw,102px)}
+  .apfsd .programme .invitation em:lang(zh){font-size:var(--heading)}
+  .apfsd .programme .invitation p{font-size:var(--subheading)}
+  .apfsd .study-intro{gap:var(--gap);margin-bottom:28px}
+  .apfsd .programme>div:first-child p,.apfsd .field-copy p{font-size:var(--copy)}
+  .apfsd main #design,.apfsd main #exhibition{--side:var(--art-inset)}
+  .apfsd .field-strip figcaption{white-space:normal;font-size:var(--note)}
+  .apfsd .print-tag strong{font-size:clamp(12px,1.05cqw,14px)}
+  .apfsd .print-caption,.apfsd .forum-type p{font-size:12px}
+}
+
+/* Keep the printed samples and their labels in flow on narrow screens. */
+@media(max-width:700px){
+  .acode #code .pair{
+    display:grid;grid-template-columns:19vw 1fr;
+    gap:18px 4vw;align-items:start
+  }
+  .acode #code .pair>div:first-child>:not(.tests){grid-column:1/-1}
+  .acode #code .mark+h2{margin-top:0}
+  .acode #code .tests+small{
+    position:static;grid-row:4;width:auto;font-size:12px;
+    margin-top:14px;padding-top:14px;border-top:1px solid var(--line)
+  }
+  .acode #code .tests{position:static;height:auto;width:auto}
+  .acode #code .specimen{width:100%;margin:0}
+  .acode #code .specimen figcaption{position:static;width:100%;margin-top:12px}
+  .acode #code .range{margin-top:9vw;padding-top:9vw}
+  .nimbus #spec .palette{font-size:clamp(9px,2.6vw,12px)}
+  .apfsd .print-caption{font-size:12px}
+}

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN" class="tamar Website">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tamar · 官网设计 · Ziyu Huang</title>
+<meta name="description" content="我设计了 Lamta 广告工作台，帮助亚马逊卖家核对出价建议，再决定授权范围。在 Tamar 官网，我搭建了可复用的助手介绍模板、对话组件和五步托管演示。">
+<link rel="alternate" hreflang="en" href="tamar-website.html">
+<link rel="alternate" hreflang="zh" href="tamar-website-zh.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="tamar.css">
+<link rel="stylesheet" href="tamar-website.css">
+<link rel="stylesheet" href="meter.css">
+<link rel="stylesheet" href="pointer.css">
+<script defer src="pointer.js"></script>
+<script defer src="case.js"></script>
+<script defer src="tamar.js"></script>
+<script defer src="tamar-website.js"></script>
+<script defer src="meter.js"></script>
+</head>
+<body>
+<script type="application/json" id="origins">{"tap":{"id":"tap","award":false,"intro":"在 Tap 实习时，我访谈了亚马逊卖家，了解他们怎样核对 AI 出价建议、决定哪些广告可以交给助手托管。","photos":[],"prev":{"url":"odyssey-zh.html?via=summit","title":"两岸青年峰会"},"next":{"url":"record-acg-zh.html?via=future-jam","title":"清华大学游戏极限开发大赛 · Future Jam"}}}</script>
+<nav class="case-nav" aria-label="项目导航">
+  <a class="return" data-return href="zh.html#featured"><span aria-hidden="true">←</span> 作品目录</a>
+  <div class="switch" aria-label="Tamar">
+    <a data-tamar href="lamta-zh.html">AI Agent 设计</a>
+    <a data-tamar href="tamar-website-zh.html" aria-current="page">官网设计</a>
+  </div>
+  <div class="languages"><a class="author" href="zh.html#intro">黄子瑜</a><i>/</i><a data-language lang="en" href="tamar-website.html" aria-label="English">EN</a><a data-language lang="zh" href="tamar-website-zh.html" aria-label="中文" aria-current="page">CN</a></div>
+</nav>
+<main>
+<section id="top" class="">
+    <div class="monitor">
+      <img src="assets/tamar-monitor.webp" alt="" fetchpriority="high">
+      <div class="display"><div class="home-body"><img src="assets/tamar-hero.webp" alt="Tap 官网首页" fetchpriority="high"><div class="live" aria-hidden="true"><div class="reel"><img src="assets/tamar-custom.webp" alt="" ><img src="assets/tamar-77960.webp" alt="" ><img src="assets/tamar-selina.webp" alt="" ></div><div class="badge"></div></div></div>
+        <div class="home-header"><img src="assets/tamar-hero.webp" alt="" ></div>
+      </div>
+    </div>
+    <div class="identity"><svg class="logo" role="img" aria-label="Tamar" width="144" height="34" viewBox="0 0 144 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="48.3359" y="8.29199" width="4.19561" height="20.2787" rx="0.559413" fill="#222434"/>
+<path d="M50.4385 5.49512C54.0522 5.49514 57.582 5.8564 60.9933 6.54384C61.2962 6.60487 61.489 6.90219 61.4248 7.20439L60.7852 10.2144C60.721 10.5167 60.424 10.7093 60.121 10.6485C56.9912 10.0204 53.7532 9.69045 50.4385 9.69043C47.1237 9.69046 43.8859 10.0204 40.756 10.6485C40.453 10.7093 40.156 10.5166 40.0918 10.2143L39.453 7.20429C39.3889 6.90213 39.5817 6.60488 39.8845 6.54386C43.2956 5.85647 46.8249 5.49515 50.4385 5.49512Z" fill="#222434"/>
+<path d="M73.2383 12.4835C73.2383 11.325 74.1775 10.3857 75.3361 10.3857H76.8747C77.1836 10.3857 77.4341 10.6362 77.4341 10.9452V28.0082C77.4341 28.3171 77.1836 28.5676 76.8747 28.5676H73.7977C73.4887 28.5676 73.2383 28.3171 73.2383 28.0082V12.4835Z" fill="#222434"/>
+<mask id="stroke0_183_78487" fill="white">
+<path d="M77.4358 19.4767C77.4358 24.4974 73.3656 28.5676 68.3448 28.5676C63.3241 28.5676 59.2539 24.4974 59.2539 19.4767C59.2539 14.4559 63.3241 10.3857 68.3448 10.3857C73.3656 10.3857 77.4358 14.4559 77.4358 19.4767Z"/>
+</mask>
+<ellipse cx="68.3448" cy="19.4767" rx="9.09094" ry="9.09091" stroke-width="8.3912" stroke="#222434" mask="url(#stroke0_183_78487)"/>
+<path d="M80.793 10.9452C80.793 10.6362 81.0434 10.3857 81.3524 10.3857H82.891C84.0496 10.3857 84.9888 11.325 84.9888 12.4835V28.0082C84.9888 28.3171 84.7383 28.5676 84.4294 28.5676H81.3524C81.0434 28.5676 80.793 28.3171 80.793 28.0082V10.9452Z" fill="#222434"/>
+<path d="M93.0977 18.0771H97.2935V28.0072C97.2935 28.3162 97.043 28.5667 96.7341 28.5667H93.6571C93.3481 28.5667 93.0977 28.3162 93.0977 28.0072V18.0771Z" fill="#222434"/>
+<path d="M105.41 18.0771H109.606V28.0072C109.606 28.3162 109.356 28.5667 109.047 28.5667H105.97C105.661 28.5667 105.41 28.3162 105.41 28.0072V18.0771Z" fill="#222434"/>
+<path d="M82.8945 18.6372C82.8945 15.2386 85.6497 12.4834 89.0484 12.4834C92.4471 12.4834 95.2023 15.2386 95.2023 18.6372" stroke-width="4.1956" stroke="#222434"/>
+<path d="M95.1992 18.6372C95.1992 15.2386 97.9544 12.4834 101.353 12.4834C104.752 12.4834 107.507 15.2386 107.507 18.6372" stroke-width="4.1956" stroke="#222434"/>
+<path d="M125.824 12.4835C125.824 11.325 126.763 10.3857 127.922 10.3857H129.461C129.77 10.3857 130.02 10.6362 130.02 10.9452V28.0082C130.02 28.3171 129.77 28.5676 129.461 28.5676H126.384C126.075 28.5676 125.824 28.3171 125.824 28.0082V12.4835Z" fill="#222434"/>
+<mask id="stroke1_183_78487" fill="white">
+<path d="M130.022 19.4767C130.022 24.4974 125.952 28.5676 120.931 28.5676C115.91 28.5676 111.84 24.4974 111.84 19.4767C111.84 14.4559 115.91 10.3857 120.931 10.3857C125.952 10.3857 130.022 14.4559 130.022 19.4767Z"/>
+</mask>
+<ellipse cx="120.931" cy="19.4767" rx="9.09094" ry="9.09091" stroke-width="8.3912" stroke="#222434" mask="url(#stroke1_183_78487)"/>
+<path d="M132.816 10.9452C132.816 10.6362 133.067 10.3857 133.376 10.3857H134.914C136.073 10.3857 137.012 11.325 137.012 12.4835V28.0082C137.012 28.3171 136.762 28.5676 136.453 28.5676H133.376C133.067 28.5676 132.816 28.3171 132.816 28.0082V10.9452Z" fill="#222434"/>
+<path d="M141.207 15.165C138.739 16.2439 137.014 18.7043 137.012 21.5693H132.816C132.819 16.3584 136.383 11.9802 141.207 10.7383V15.165Z" fill="#222434"/>
+<path d="M144.002 14.0217C144.002 14.3306 143.751 14.5788 143.443 14.6032C140.027 14.874 137.303 17.5987 137.032 21.014C137.007 21.322 136.759 21.5732 136.45 21.5732H133.374C133.065 21.5732 132.813 21.3225 132.828 21.0139C133.111 15.2809 137.71 10.6833 143.443 10.4005C143.751 10.3853 144.002 10.6372 144.002 10.9462V14.0217Z" fill="#222434"/>
+<ellipse cx="16.9566" cy="16.9991" rx="16.9566" ry="16.9991" fill="#222434"/>
+<mask id="mask0_183_78487" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="34" height="34">
+<ellipse cx="16.9566" cy="16.9991" rx="16.9566" ry="16.9991" fill="#3649F4"/>
+</mask>
+<g mask="url(#mask0_183_78487)">
+<path d="M-13.5868 59.0645C-25.0836 52.4102 -29.0227 37.6723 -22.385 26.1466C-15.7473 14.6209 -1.01707 10.6889 10.4798 17.3432C29.1075 28.125 52.9268 21.7267 63.6815 3.05214C74.4363 -15.6224 68.0539 -39.5014 49.4262 -50.2832" stroke-width="2.35373" stroke="url(#paint0_linear_183_78487)"/>
+<path d="M-13.5867 -24.5068C-25.0836 -17.8525 -29.0227 -3.11461 -22.385 8.41108C-15.7473 19.9368 -1.01706 23.8688 10.4798 17.2145C29.1075 6.43271 52.9268 12.831 63.6815 31.5056C74.4363 50.1801 68.0539 74.0592 49.4262 84.8409" stroke-width="2.35373" stroke="url(#paint1_linear_183_78487)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_183_78487" x1="-26.4019" y1="4.39066" x2="45.9444" y2="4.39066" gradientUnits="userSpaceOnUse">
+<stop offset="0.501621" stop-color="#FFEF9E"/>
+<stop offset="0.924086" stop-color="#53F9DB"/>
+</linearGradient>
+<linearGradient id="paint1_linear_183_78487" x1="-26.4019" y1="30.167" x2="45.9444" y2="30.167" gradientUnits="userSpaceOnUse">
+<stop offset="0.501621" stop-color="#FFEF9E"/>
+<stop offset="0.924086" stop-color="#53F9DB"/>
+</linearGradient>
+</defs>
+</svg>
+<div><h1>AI 产品官网</h1><span>交互与视觉设计</span></div></div>
+    <div class="cover-links"><a data-jump href="#overview">↓　项目详情</a><span>Web Design</span></div></section>
+<section id="overview" class="">
+    <div class="tag">Tamar　 /　Web design</div>
+    <h2>访客要找的，<br>是哪一位助手？</h2>
+    <div class="characters"><img src="assets/tamar-77960.webp" alt="" ><img src="assets/tamar-77983.webp" alt="" ><img src="assets/tamar-77997.webp" alt="" ></div>
+    <p>Tap 的三位助手分别负责广告投放、店铺运营和市场调研。<br>我参与了 Tamar 官网的交互与视觉设计，搭建了助手介绍模板和分步演示组件。</p></section>
+<section id="pages" class=""><div class="showcase">
+<div class="sheetLabel a">A　 /　Platform overview</div>
+<div class="sheet a" role="button" aria-label="放大 Tap 首页" tabindex="0"><img src="assets/tamar-tap.webp" width="1696" height="10745" loading="lazy" alt="Tap 平台首页"><div class="live" aria-hidden="true"><div class="reel"><img src="assets/tamar-custom.webp" alt="" ><img src="assets/tamar-77960.webp" alt="" ><img src="assets/tamar-selina.webp" alt="" ></div><div class="badge"></div></div></div>
+<div class="sheetLabel b">B　 /　Product detail</div>
+<div class="sheet b" role="button" aria-label="放大 Lamta 产品页" tabindex="0"><img src="assets/tamar-lamta.webp" width="1440" height="5685" loading="lazy" alt="Lamta 产品页"></div>
+<div id="intro" class="abs">
+<div class="tag">01　 /　 Page layout</div>
+<h2>首页选助手，详情看案例</h2>
+<p>我在首页按任务介绍助手，在产品页用操作演示和卖家案例展示具体用法。</p>
+<div class="actions"><button id="hide" aria-pressed="false">隐藏讲解</button><i></i><button class="open">首页 ↗</button><button class="open">产品页 ↗</button></div>
+</div>
+<div class="stage1 notes">
+<div class="hint"><b>A</b>平台首页　 /　技术支持</div>
+<h3>从商品编号<br>到分析报告</h3>
+<button class="diagram" aria-label="放大查看技术支持设计稿"><span class="crop"><img class="graph" src="assets/tamar-workflow.webp" loading="lazy" alt="商品分析流程图"></span><span class="see">↗</span></button>
+<p>卖家输入 ASIN 后，AgentOS 调用电商工具采集信息，再借助大模型生成报告。</p>
+</div>
+<div class="stage2 notes">
+<div class="hint"><b>B</b>产品页　 /　功能介绍</div>
+<h3>卖家关心什么？</h3>
+<div class="questions">
+<button><small>01</small><span>能省下哪些操作？</span></button>
+<button class="active"><small>02</small><span>如何跟踪投放效果？</span></button>
+<button><small>03</small><span>如何优化出价？</span></button>
+</div>
+<div class="answer" aria-live="polite">卖家通过定期图文报告跟踪广告表现。</div>
+</div>
+<div class="spot" style="top:1130px;left:865px;width:290px;height:195px"></div>
+<svg class="path-link" width="1440" height="2530" viewBox="0 0 1440 2530" aria-hidden="true">
+<path d="M641 894.5 H806.5 A6 6 0 0 0 812.5 888.5 V443.5 A6 6 0 0 1 818.5 437.5 H862"/>
+<circle cx="641" cy="894.5" r="1.8"/><circle cx="862" cy="437.5" r="1.8"/>
+<path id="featureLine" d="M250 1112.5 H850"/>
+<circle id="featurePin" cx="850" cy="1112.5" r="3.4"/>
+</svg>
+
+
+<div class="stage3 notes">
+<div class="hint"><b>A</b>平台首页　 /　Tap 的优势</div>
+<div class="benefit">
+<h3><span>01</span>把日常任务交给 AI 助手</h3>
+<p>卖家设定投放目标后，助手持续跟踪广告表现、调整出价并生成报告。</p>
+</div>
+<div class="benefit">
+<h3><span>02</span>整合多种电商管理工具</h3>
+<p>Tap 汇集多个平台的选品调研、店铺运营和广告投放功能，卖家不用来回切换工具。</p>
+</div>
+<button class="compare" aria-label="放大查看 Tap 官网原始对比图"><img src="assets/tamar-comparison.webp" loading="lazy" alt="使用 Tap 前后对比。左侧是多个电商工具窗口，右侧是交给 AI 助手执行任务的场景。"></button>
+</div>
+
+<div class="stage4 notes">
+<div class="story">
+<div class="comment">
+<blockquote class="quoteText" aria-live="polite" lang="en">“I sell yoga equipment on Amazon, and I was constantly struggling with the impact of my competitors, whose frequent price changes made it difficult to compete. Fortunately, an AI tool has revolutionized how I handle my advertising... I highly recommend it to anyone looking to enhance their advertising strategy and boost their returns.”</blockquote>
+<div class="source"><span>亚马逊瑜伽用品卖家</span><button id="translate">查看译文　↗</button></div>
+</div>
+<img class="product" src="assets/tamar-product.webp" loading="lazy" alt="卖家经营的瑜伽辅助器材">
+</div></div>
+<div class="credit">Tamar　 /　 Web design</div></div></section>
+<section id="modules" class="modular">
+    <div class="two"><div><div class="tag">02　 /　模块化设计</div><h2>换一位助手，<br>哪些内容需要变？</h2></div>
+    <div><p>左栏替换角色、问候语和背景色。右栏用纵向 Auto Layout 排列标题、正文和按钮组，名称与定位共用一个文本层。</p>
+    <p>组间距固定为 19 px。正文每多一行，按钮组下移 30 px。试用在前，详情在后，三位助手的按钮顺序一致。</p></div></div>
+    <div class="spec"><div data-profile="0" >
+      <div class="left-rule"><div class="rule"><span>角色与问候 /</span>669 × 443</div>
+        <div class="character-panel"><img src="assets/tamar-adcard.webp" alt="Lamta · 广告投放" loading="lazy" width="1260" height="443"></div>
+      </div>
+      <div class="measure"><div class="rule"><span>纵向 Auto Layout /</span>524 × 431</div>
+        <div class="copy-panel" style="aspect-ratio:524/431">
+          <div class="copy-crop"><img src="assets/tamar-adcard.webp" alt="" loading="lazy" width="1260" height="443"></div>
+          <div class="marks"><div class="spanMark" style="top:0%;height:8.352668213457077%">名称</div><div class="spanMark" style="top:9.280742459396752%;height:14.849187935034802%">定位</div><div class="spanMark" style="top:28.53828306264501%;height:55.68445475638051%">正文</div><div class="spanMark" style="top:88.63109048723898%;height:11.368909512761022%">按钮组</div><div class="spaceMark" style="top:24.129930394431554%;height:4.408352668213457%">19 px</div><div class="spaceMark" style="top:84.22273781902553%;height:4.408352668213457%">19 px</div></div>
+        </div>
+      </div>
+    </div><div data-profile="1" hidden>
+      <div class="left-rule"><div class="rule"><span>角色与问候 /</span>669 × 443</div>
+        <div class="character-panel"><img src="assets/tamar-opcard.webp" alt="Ollie · 店铺运营" loading="lazy" width="1260" height="443"></div>
+      </div>
+      <div class="measure"><div class="rule"><span>纵向 Auto Layout /</span>524 × 372</div>
+        <div class="copy-panel" style="aspect-ratio:524/372">
+          <div class="copy-crop"><img src="assets/tamar-opcard.webp" alt="" loading="lazy" width="1260" height="443"></div>
+          <div class="marks"><div class="spanMark" style="top:0%;height:9.67741935483871%">名称</div><div class="spanMark" style="top:10.75268817204301%;height:9.408602150537634%">定位</div><div class="spanMark" style="top:25.268817204301076%;height:56.45161290322581%">正文</div><div class="spanMark" style="top:86.82795698924731%;height:13.172043010752688%">按钮组</div><div class="spaceMark" style="top:20.161290322580644%;height:5.10752688172043%">19 px</div><div class="spaceMark" style="top:81.72043010752688%;height:5.10752688172043%">19 px</div></div>
+        </div>
+      </div>
+    </div><div data-profile="2" hidden>
+      <div class="left-rule"><div class="rule"><span>角色与问候 /</span>669 × 443</div>
+        <div class="character-panel"><img src="assets/tamar-recard.webp" alt="Selina · 市场调研" loading="lazy" width="1260" height="479"></div>
+      </div>
+      <div class="measure"><div class="rule"><span>纵向 Auto Layout /</span>524 × 479</div>
+        <div class="copy-panel" style="aspect-ratio:524/479">
+          <div class="copy-crop"><img src="assets/tamar-recard.webp" alt="" loading="lazy" width="1260" height="479"></div>
+          <div class="marks"><div class="spanMark" style="top:0%;height:7.515657620041754%">名称</div><div class="spanMark" style="top:8.350730688935283%;height:7.306889352818372%">定位</div><div class="spanMark" style="top:19.62421711899791%;height:43.84133611691023%">正文</div><div class="spanMark" style="top:67.4321503131524%;height:10.22964509394572%">按钮组</div><div class="spaceMark" style="top:15.657620041753653%;height:3.9665970772442587%">19 px</div><div class="spaceMark" style="top:63.46555323590814%;height:3.9665970772442587%">19 px</div></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="examples"><button data-choice="0" data-group="agent" aria-pressed="true"><span class="thumb"><img src="assets/tamar-adcard.webp" alt="" loading="lazy"></span><span class="name">Lamta　<small>广告投放</small></span></button><button data-choice="1" data-group="agent" aria-pressed="false"><span class="thumb"><img src="assets/tamar-opcard.webp" alt="" loading="lazy"></span><span class="name">Ollie　<small>店铺运营</small></span></button><button data-choice="2" data-group="agent" aria-pressed="false"><span class="thumb"><img src="assets/tamar-recard.webp" alt="" loading="lazy"></span><span class="name">Selina　<small>市场调研</small></span></button></div></section>
+<section id="variants" class="dark">
+    <div class="two"><div><div class="tag">03　 /　对话组件与状态设计</div>
+    <h2>统一对话的<em>交互规范。</em></h2></div>
+    <div class="stats"><div><strong>16</strong> 个组件集　　 <strong>82</strong> 个变体</div><small>Figma 官网分区统计</small></div></div>
+    <p>我把提问、选择和反馈做成可复用的组件。切换演示场景时，访客能从气泡的颜色和位置分辨谁在说话。</p>
+    <div class="dialogue"><div class="messages"><img src="assets/tamar-81968.webp" alt="" loading="lazy"><img src="assets/tamar-81970.webp" alt="" loading="lazy"><img src="assets/tamar-81990.webp" alt="" loading="lazy"><img src="assets/tamar-81999.webp" alt="" loading="lazy"></div>
+    <div class="descriptions"><div class="leader"><h4>助手提问</h4><small>浅色气泡靠左，选项跟在问题下。</small></div><div class="leader"><h4>卖家选择</h4><small>蓝色标记当前选项，回复靠右。</small></div><div class="leader"><h4>反馈结果</h4><small>在左侧回复，保留查看详情的入口。</small></div></div></div>
+    <div class="caption"><span>广告偏好设置　 /　六个变体中的三个关键状态</span><small>Trusted02　　797 × 536 px</small></div>
+    <div class="states"><button data-full="assets/tamar-81754.webp" data-caption="展开投放策略" aria-haspopup="dialog"><img src="assets/tamar-81754.webp" alt="" loading="lazy"><em>02</em>　　 展开投放策略</button><button data-full="assets/tamar-81856.webp" data-caption="询问是否调整" aria-haspopup="dialog"><img src="assets/tamar-81856.webp" alt="" loading="lazy"><em>04</em>　　 询问是否调整</button><button data-full="assets/tamar-81958.webp" data-caption="确认调整结果" aria-haspopup="dialog"><img src="assets/tamar-81958.webp" alt="" loading="lazy"><em>06</em>　　 确认调整结果</button></div></section>
+<section id="journey" class="">
+    <div class="tag">04　 /　交互模板搭建</div>
+    <h2>一套模板，演示五步托管流程。</h2>
+    <p>我把操作演示和步骤导航搭成一个联动模板。左边切换表单、对话或报告，右边保留全部步骤，只改变当前项的颜色。访客能随时看出自己到了哪一步。</p>
+    <div class="demo"><div><div class="rule">可替换的演示内容　 /　826 × 667</div><div class="current" aria-live="polite"><img src="assets/tamar-83221.webp" alt="查看报告" loading="lazy"></div></div>
+    <div><div class="rule">固定步骤导航　 /　406 × 667</div><div class="steps"><button data-step="0" aria-label="01 Connect your seller account" aria-pressed="false"><span>01　Connect your seller account</span></button><button data-step="1" aria-label="02 Assess your PPC campaigns" aria-pressed="false"><span>02　Assess your PPC campaigns</span></button><button data-step="2" aria-label="03 Start your ad service" aria-pressed="false"><span>03　Start your ad service</span></button><button data-step="3" aria-label="04 Read Lamta’s executive report" aria-pressed="true"><span>04　Read Lamta’s executive report</span></button><button data-step="4" aria-label="05 Interact and grow with Lamta" aria-pressed="false"><span>05　Interact and grow with Lamta</span></button></div></div></div>
+    <div class="previews"><button data-step="0" aria-label="01 连接店铺" aria-pressed="false"><img src="assets/tamar-84536.webp" alt="" loading="lazy"><span>01　连接店铺</span></button><button data-step="1" aria-label="02 评估广告" aria-pressed="false"><img src="assets/tamar-84556.webp" alt="" loading="lazy"><span>02　评估广告</span></button><button data-step="2" aria-label="03 开启托管" aria-pressed="false"><img src="assets/tamar-87124.webp" alt="" loading="lazy"><span>03　开启托管</span></button><button data-step="3" aria-label="04 查看报告" aria-pressed="true"><img src="assets/tamar-83221.webp" alt="" loading="lazy"><span>04　查看报告</span></button><button data-step="4" aria-label="05 反馈与调整" aria-pressed="false"><img src="assets/tamar-87283.webp" alt="" loading="lazy"><span>05　反馈与调整</span></button></div></section>
+
+<div class="continue">
+<a data-tamar href="lamta-zh.html"><small>继续浏览　 /　 TAMAR</small><h3>AI Agent 产品设计　↗</h3></a>
+<button data-top>返回顶部　↑</button>
+</div>
+</main>
+<footer>
+  <a data-return href="zh.html#featured">←　全部作品</a>
+  <a data-go class="prev" href="gelato-zh.html"><small>上一个项目</small><span>Gigi’s Gelato <b aria-hidden="true">↖</b></span></a><a data-go class="next" href="odyssey-zh.html"><small>下一个项目</small><span>迁徙 <b aria-hidden="true">↗</b></span></a>
+</footer>
+<div class="meter case-meter" role="navigation" aria-label="项目章节" inert>
+    <a class="meter-back" href="#top" aria-label="返回项目顶部" title="返回项目顶部"></a>
+    <div class="meter-stoplist" style="--count:5">
+      <div class="meter-rail" role="progressbar" aria-label="项目章节" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="meter-ink" aria-hidden="true">
+          <svg class="meter-tip" viewBox="0 0 100 100">
+            <defs>
+              <radialGradient id="crest-tip" cx="0" cy=".5" r=".32">
+                <stop stop-opacity=".62"/>
+                <stop offset=".42" stop-opacity=".46"/>
+                <stop offset="1" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="100" height="100" fill="url(#crest-tip)"/>
+          </svg>
+        </span>
+      </div>
+      <a class="meter-stop" href="#overview" aria-label="01 项目概述"><span aria-hidden="true"><i>01</i> 项目概述</span></a><a class="meter-stop" href="#pages" aria-label="02 页面布局"><span aria-hidden="true"><i>02</i> 页面布局</span></a><a class="meter-stop" href="#modules" aria-label="03 模块化设计"><span aria-hidden="true"><i>03</i> 模块化设计</span></a><a class="meter-stop" href="#variants" aria-label="04 对话组件"><span aria-hidden="true"><i>04</i> 对话组件</span></a><a class="meter-stop" href="#journey" aria-label="05 交互模板"><span aria-hidden="true"><i>05</i> 交互模板</span></a>
+    </div>
+  </div>
+<dialog aria-label="媒体查看器">
+  <div class="viewer"><div class="image-stage"><img alt=""></div>
+  <div class="tools">
+    <button data-close aria-label="关闭">×</button>
+    <button data-back aria-label="上一张">←</button>
+    <div aria-live="polite"></div>
+    <button data-forward aria-label="下一张">→</button>
+    <button data-magnify aria-label="缩放" aria-pressed="false">＋</button>
+  </div></div>
+</dialog>
+<dialog id="design" aria-labelledby="design-label"><header><span id="design-label"></span><button autofocus>关闭　×</button></header><div class="detail"><img alt=""></div></dialog>
+</body></html>

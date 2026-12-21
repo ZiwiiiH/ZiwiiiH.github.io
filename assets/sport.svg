@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="grass" x2="1" y2="1"><stop stop-color="#39857c"/><stop offset=".48" stop-color="#30835b"/><stop offset="1" stop-color="#004636"/></linearGradient>
+    <linearGradient id="plume"><stop stop-color="#b7cbcc"/><stop offset=".5" stop-color="#fffeea"/><stop offset="1" stop-color="#dfdbc4"/></linearGradient>
+    <radialGradient id="ball" cx=".18" cy=".23" r=".9"><stop stop-color="#fffbe9"/><stop offset=".57" stop-color="#ede7cb"/><stop offset="1" stop-color="#81998f"/></radialGradient>
+    <filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="grain"><feTurbulence baseFrequency=".47" numOctaves="3" stitchTiles="stitch"/></filter>
+    <g id="feather">
+      <path d="M0 0L-5 -212H5L3 0" fill="url(#plume)"/>
+      <path d="M0 -372Q-20 -370 -23 -344L-16 -201L0 -179L16 -201L23 -344Q20 -370 0 -372" fill="url(#plume)" stroke="#d8dacf"/>
+      <path d="M0 -344V-176" fill="none" stroke="#fffffa" stroke-width="3"/>
+    </g>
+    <g id="shuttle">
+      <use href="#feather" transform="rotate(-20.7)"/>
+      <use href="#feather" transform="rotate(-16.099999999999998)"/>
+      <use href="#feather" transform="rotate(-11.5)"/>
+      <use href="#feather" transform="rotate(-6.8999999999999995)"/>
+      <use href="#feather" transform="rotate(-2.3)"/>
+      <use href="#feather" transform="rotate(2.3)"/>
+      <use href="#feather" transform="rotate(6.8999999999999995)"/>
+      <use href="#feather" transform="rotate(11.5)"/>
+      <use href="#feather" transform="rotate(16.099999999999998)"/>
+      <use href="#feather" transform="rotate(20.7)"/>
+      <path d="M-54 -147Q0 -128 54 -147M-48 -129Q0 -112 48 -129" fill="none" stroke="#f0ead8" stroke-width="6"/>
+      <path d="M-49 -91H49V-38A49 49 0 0 1 -49 -38Z" fill="url(#ball)"/>
+      <path d="M-49 -85Q0 -73 49 -85V-59Q0 -47 -49 -59Z" fill="#0f212b"/>
+    </g>
+  </defs>
+  <path fill="url(#grass)" d="M0 0H600V600H0Z"/>
+  <path d="M-25 165L514 -63M120 97L376 689" stroke="#fffee6" stroke-width="28" fill="none"/>
+  <use href="#shuttle" transform="translate(393 497) rotate(45) scale(.94)" filter="url(#blur)" opacity=".5" style="filter:url(#blur) brightness(.08)"/>
+  <use href="#shuttle" transform="translate(353 480) rotate(24) scale(1.09)"/>
+  <path d="M0 0H600V600H0Z" filter="url(#grain)" opacity=".25" style="mix-blend-mode:overlay"/>
+</svg>

@@ -49,10 +49,11 @@
     h = stage.clientHeight
     duration = area.offsetHeight-h
     const portrait = matchMedia('(max-aspect-ratio: 1/1)').matches
-    const chinese = document.documentElement.lang.startsWith('zh')
     title.style.fontSize = '100px'
-    const scale = (portrait ? (chinese ? .76 : .91) : .856) * w/title.getBoundingClientRect().width
-    title.style.fontSize = Math.min(scale*100,h*(portrait ? .23 : .4))+'px'
+    const widthRatio = portrait ? .91 : .856
+    const maxSize = h * (portrait ? .23 : .4)
+    const scale = widthRatio * w/title.getBoundingClientRect().width
+    title.style.fontSize = Math.min(scale*100,maxSize)+'px'
     // A redundant scroll during font loading interrupts native fragment navigation.
     if (previous!==null && duration && Math.abs(duration*previous-scrollY)>.5) {
       scrollTo({top:duration*previous,behavior:'instant'})

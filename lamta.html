@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" class="tamar Agent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tamar · AI Agent product design · Ziyu Huang</title>
+<meta name="description" content="I designed Lamta’s advertising workspace so Amazon sellers could check bid recommendations before granting access. For Tamar’s website, I built reusable agent profiles, conversation components and a five-step demo.">
+<link rel="alternate" hreflang="en" href="lamta.html">
+<link rel="alternate" hreflang="zh" href="lamta-zh.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="tamar.css">
+
+<link rel="stylesheet" href="meter.css">
+<link rel="stylesheet" href="pointer.css">
+<script defer src="pointer.js"></script>
+<script defer src="case.js"></script>
+<script defer src="tamar.js"></script>
+
+<script defer src="meter.js"></script>
+</head>
+<body>
+<script type="application/json" id="origins">{"tap":{"id":"tap","award":false,"intro":"At Tap, I interviewed Amazon sellers about how they check AI bid suggestions and decide which ads to let the assistant manage.","photos":[],"prev":{"url":"odyssey.html?via=summit","title":"Cross-Strait Youth Summit"},"next":{"url":"record-acg.html?via=future-jam","title":"Future Jam at Tsinghua University"}}}</script>
+<nav class="case-nav" aria-label="Project navigation">
+  <a class="return" data-return href="index.html#featured"><span aria-hidden="true">←</span> Projects</a>
+  <div class="switch" aria-label="Tamar">
+    <a data-tamar href="lamta.html" aria-current="page">AI Agent design</a>
+    <a data-tamar href="tamar-website.html">Website design</a>
+  </div>
+  <div class="languages"><a class="author" href="index.html#intro">Ziyu Huang</a><i>/</i><a data-language lang="en" href="lamta.html" aria-label="English" aria-current="page">EN</a><a data-language lang="zh" href="lamta-zh.html" aria-label="中文">CN</a></div>
+</nav>
+<main>
+<section id="top" class="dark">
+    <div class="laptop"><img src="assets/tamar-laptop.webp" alt="" fetchpriority="high"><img class="screen" src="assets/lamta-28.webp" alt="Lamta dashboard" fetchpriority="high"></div>
+    <div id="overview">
+      <div class="signature"><svg class="logo" role="img" aria-label="Tamar" width="144" height="34" viewBox="0 0 144 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="48.3359" y="8.29199" width="4.19561" height="20.2787" rx="0.559413" fill="#222434"/>
+<path d="M50.4385 5.49512C54.0522 5.49514 57.582 5.8564 60.9933 6.54384C61.2962 6.60487 61.489 6.90219 61.4248 7.20439L60.7852 10.2144C60.721 10.5167 60.424 10.7093 60.121 10.6485C56.9912 10.0204 53.7532 9.69045 50.4385 9.69043C47.1237 9.69046 43.8859 10.0204 40.756 10.6485C40.453 10.7093 40.156 10.5166 40.0918 10.2143L39.453 7.20429C39.3889 6.90213 39.5817 6.60488 39.8845 6.54386C43.2956 5.85647 46.8249 5.49515 50.4385 5.49512Z" fill="#222434"/>
+<path d="M73.2383 12.4835C73.2383 11.325 74.1775 10.3857 75.3361 10.3857H76.8747C77.1836 10.3857 77.4341 10.6362 77.4341 10.9452V28.0082C77.4341 28.3171 77.1836 28.5676 76.8747 28.5676H73.7977C73.4887 28.5676 73.2383 28.3171 73.2383 28.0082V12.4835Z" fill="#222434"/>
+<mask id="stroke0_183_78487" fill="white">
+<path d="M77.4358 19.4767C77.4358 24.4974 73.3656 28.5676 68.3448 28.5676C63.3241 28.5676 59.2539 24.4974 59.2539 19.4767C59.2539 14.4559 63.3241 10.3857 68.3448 10.3857C73.3656 10.3857 77.4358 14.4559 77.4358 19.4767Z"/>
+</mask>
+<ellipse cx="68.3448" cy="19.4767" rx="9.09094" ry="9.09091" stroke-width="8.3912" stroke="#222434" mask="url(#stroke0_183_78487)"/>
+<path d="M80.793 10.9452C80.793 10.6362 81.0434 10.3857 81.3524 10.3857H82.891C84.0496 10.3857 84.9888 11.325 84.9888 12.4835V28.0082C84.9888 28.3171 84.7383 28.5676 84.4294 28.5676H81.3524C81.0434 28.5676 80.793 28.3171 80.793 28.0082V10.9452Z" fill="#222434"/>
+<path d="M93.0977 18.0771H97.2935V28.0072C97.2935 28.3162 97.043 28.5667 96.7341 28.5667H93.6571C93.3481 28.5667 93.0977 28.3162 93.0977 28.0072V18.0771Z" fill="#222434"/>
+<path d="M105.41 18.0771H109.606V28.0072C109.606 28.3162 109.356 28.5667 109.047 28.5667H105.97C105.661 28.5667 105.41 28.3162 105.41 28.0072V18.0771Z" fill="#222434"/>
+<path d="M82.8945 18.6372C82.8945 15.2386 85.6497 12.4834 89.0484 12.4834C92.4471 12.4834 95.2023 15.2386 95.2023 18.6372" stroke-width="4.1956" stroke="#222434"/>
+<path d="M95.1992 18.6372C95.1992 15.2386 97.9544 12.4834 101.353 12.4834C104.752 12.4834 107.507 15.2386 107.507 18.6372" stroke-width="4.1956" stroke="#222434"/>
+<path d="M125.824 12.4835C125.824 11.325 126.763 10.3857 127.922 10.3857H129.461C129.77 10.3857 130.02 10.6362 130.02 10.9452V28.0082C130.02 28.3171 129.77 28.5676 129.461 28.5676H126.384C126.075 28.5676 125.824 28.3171 125.824 28.0082V12.4835Z" fill="#222434"/>
+<mask id="stroke1_183_78487" fill="white">
+<path d="M130.022 19.4767C130.022 24.4974 125.952 28.5676 120.931 28.5676C115.91 28.5676 111.84 24.4974 111.84 19.4767C111.84 14.4559 115.91 10.3857 120.931 10.3857C125.952 10.3857 130.022 14.4559 130.022 19.4767Z"/>
+</mask>
+<ellipse cx="120.931" cy="19.4767" rx="9.09094" ry="9.09091" stroke-width="8.3912" stroke="#222434" mask="url(#stroke1_183_78487)"/>
+<path d="M132.816 10.9452C132.816 10.6362 133.067 10.3857 133.376 10.3857H134.914C136.073 10.3857 137.012 11.325 137.012 12.4835V28.0082C137.012 28.3171 136.762 28.5676 136.453 28.5676H133.376C133.067 28.5676 132.816 28.3171 132.816 28.0082V10.9452Z" fill="#222434"/>
+<path d="M141.207 15.165C138.739 16.2439 137.014 18.7043 137.012 21.5693H132.816C132.819 16.3584 136.383 11.9802 141.207 10.7383V15.165Z" fill="#222434"/>
+<path d="M144.002 14.0217C144.002 14.3306 143.751 14.5788 143.443 14.6032C140.027 14.874 137.303 17.5987 137.032 21.014C137.007 21.322 136.759 21.5732 136.45 21.5732H133.374C133.065 21.5732 132.813 21.3225 132.828 21.0139C133.111 15.2809 137.71 10.6833 143.443 10.4005C143.751 10.3853 144.002 10.6372 144.002 10.9462V14.0217Z" fill="#222434"/>
+<ellipse cx="16.9566" cy="16.9991" rx="16.9566" ry="16.9991" fill="#222434"/>
+<mask id="mask0_183_78487" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="34" height="34">
+<ellipse cx="16.9566" cy="16.9991" rx="16.9566" ry="16.9991" fill="#3649F4"/>
+</mask>
+<g mask="url(#mask0_183_78487)">
+<path d="M-13.5868 59.0645C-25.0836 52.4102 -29.0227 37.6723 -22.385 26.1466C-15.7473 14.6209 -1.01707 10.6889 10.4798 17.3432C29.1075 28.125 52.9268 21.7267 63.6815 3.05214C74.4363 -15.6224 68.0539 -39.5014 49.4262 -50.2832" stroke-width="2.35373" stroke="url(#paint0_linear_183_78487)"/>
+<path d="M-13.5867 -24.5068C-25.0836 -17.8525 -29.0227 -3.11461 -22.385 8.41108C-15.7473 19.9368 -1.01706 23.8688 10.4798 17.2145C29.1075 6.43271 52.9268 12.831 63.6815 31.5056C74.4363 50.1801 68.0539 74.0592 49.4262 84.8409" stroke-width="2.35373" stroke="url(#paint1_linear_183_78487)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_183_78487" x1="-26.4019" y1="4.39066" x2="45.9444" y2="4.39066" gradientUnits="userSpaceOnUse">
+<stop offset="0.501621" stop-color="#FFEF9E"/>
+<stop offset="0.924086" stop-color="#53F9DB"/>
+</linearGradient>
+<linearGradient id="paint1_linear_183_78487" x1="-26.4019" y1="30.167" x2="45.9444" y2="30.167" gradientUnits="userSpaceOnUse">
+<stop offset="0.501621" stop-color="#FFEF9E"/>
+<stop offset="0.924086" stop-color="#53F9DB"/>
+</linearGradient>
+</defs>
+</svg>
+<i>/</i> AI Agent Design</div>
+      <h1>Lamta</h1>
+      <h3>Amazon advertising assistant</h3>
+      <p>Review the bid recommendation before handing a product over to AI.</p>
+    </div>
+    <div class="cover-links"><a data-jump href="#research">↓　Project details</a><span>Tianma Bianyuan　 /　 AI Agent Design Intern</span></div></section>
+<section id="research" class="dark">
+    <div id="credits"><div class="tag">Seller interviews</div>
+    <h2>One report,<br>three <em>priorities.</em></h2>
+    <p>Amazon sellers told me they had to cross-check reports, recommendations and the ad console. I mapped the product, tested the sequence in wireframes and prototypes, and designed the dashboard UI.</p></div>
+    <div class="responses"><div><small>Questions and design responses</small><small>Interviews</small></div>
+    <article><img loading="lazy" src="assets/lamta-lin.webp" alt=""><div><small>First campaign</small><h4>Which products cost me money without a sale?</h4><small>Trace a store trend to one product.</small></div></article><article><img loading="lazy" src="assets/lamta-chen.webp" alt=""><div><small>Campaign manager</small><h4>Why change this bid?</h4><small>Show the reasoning beside the product data.</small></div></article><article><img loading="lazy" src="assets/lamta-zhou.webp" alt=""><div><small>Small team lead</small><h4>How do I stay on budget when I’m away?</h4><small>Set limits and flag a low budget.</small></div></article>
+    <small class="avatar-note">Portraits are AI-generated illustrations.</small></div></section>
+<section id="framework" class="">
+    <div class="two"><div><div class="tag">01　 /　Workspace</div><h2>Ask as you read.</h2></div>
+    <p>I placed chat beside the report. Sellers can select a region and ask why a bid should change without losing sight of the data.</p></div>
+    <div class="guide"><span><i>01</i>　Find Lamta</span><span><i>02</i>　Check advice</span><span><i>03</i>　Compare products and reports</span></div>
+    <button class="inspect surface" aria-haspopup="dialog" data-full="assets/lamta-26.webp" data-caption="Lamta advertising diagnostics"><img loading="lazy" src="assets/lamta-26.webp" alt="Lamta advertising diagnostics" ></button>
+    <div class="caption"><small>Prototype　 /　 Ad diagnostics</small><small>Select　→　Ask why　→　Review the plan</small></div></section>
+<section id="iterations" class="">
+    <div><div class="tag">02　 /　Visual hierarchy</div><h2>Spot a trend.<br>Find the outlier.</h2>
+    <p>Charts and products competed for attention. I moved key figures to the top, kept one trend line and put products directly below it.</p>
+    <div class="draft"><small>First draft　 /　 Competing colors</small><button class="inspect early" aria-haspopup="dialog" data-full="assets/lamta-15.webp" data-caption="First draft　 /　 Competing colors"><span class="crop"><span><img loading="lazy" src="assets/lamta-15.webp" alt="First draft　 /　 Competing colors" style="width:171.33956386292834%;margin-left:-67.91277258566979%;margin-top:-4.517133956386293%"></span></span></button></div><div class="draft"><small>Second draft　 /　 Trend above the list</small><button class="inspect early" aria-haspopup="dialog" data-full="assets/lamta-16.webp" data-caption="Second draft　 /　 Trend above the list"><span class="crop"><span><img loading="lazy" src="assets/lamta-16.webp" alt="Second draft　 /　 Trend above the list" style="width:171.33956386292834%;margin-left:-67.91277258566979%;margin-top:-4.517133956386293%"></span></span></button></div></div>
+    <div class="improved"><small>Final　 /　 Metrics, trend, products</small>
+    <button class="inspect revised" aria-haspopup="dialog" data-full="assets/lamta-17.webp" data-caption="Revised dashboard"><span class="crop"><span><img loading="lazy" src="assets/lamta-17.webp" alt="Revised dashboard" style="width:164.67065868263472%;margin-left:-64.67065868263474%;margin-top:0%"></span></span></button>
+    <button class="inspect focus" aria-haspopup="dialog" data-full="assets/lamta-17.webp" data-caption="Product-level data"><span class="crop"><span><img loading="lazy" src="assets/lamta-17.webp" alt="Product-level data" style="width:174.0506329113924%;margin-left:-70.72784810126582%;margin-top:-38.449367088607595%"></span></span></button></div></section>
+<section id="approval" class="dark">
+    <div class="tag">03　 /　Permissions</div>
+    <h2>Does payment <em>authorize bidding?</em></h2>
+    <p>Payment confirms the service and fee. Lamta needs separate permission to change bids.<br>I split these decisions so sellers can check the selected products again.</p>
+    <div class="phases"><span><b>1</b>Choose products</span><i></i><span><b>2</b>Check the fee</span><i></i><span><b>3</b>Grant access</span></div>
+    <div class="receipts"><button class="inspect " aria-haspopup="dialog" data-full="assets/lamta-30.webp" data-caption="Choose products"><img loading="lazy" src="assets/lamta-30.webp" alt="Choose products" ></button><button class="inspect " aria-haspopup="dialog" data-full="assets/lamta-31.webp" data-caption="Check the fee"><img loading="lazy" src="assets/lamta-31.webp" alt="Check the fee" ></button></div>
+    <div class="caption"><small>Select products</small><small>Check quantity and monthly total</small></div></section>
+<section id="tasks" class="">
+    <div class="tag">04　 /　Monitoring</div><h2>What happened while I was away?</h2>
+    <div class="alerts"><h3>Two alerts,<br>two responses.</h3>
+    <p>I separated actionable alerts from the activity log. A low budget prompts a spending review. Expired access pauses the product until the seller renews permission.</p></div>
+    <div class="log"><button class="inspect revised" aria-haspopup="dialog" data-full="assets/lamta-29.webp" data-caption="Activity log"><span class="crop"><span><img loading="lazy" src="assets/lamta-29.webp" alt="Activity log" style="width:162.96296296296296%;margin-left:-62.96296296296296%;margin-top:0%"></span></span></button><button class="inspect focus" aria-haspopup="dialog" data-full="assets/lamta-29.webp" data-caption="Budget and access alerts"><span class="crop"><span><img loading="lazy" src="assets/lamta-29.webp" alt="Budget and access alerts" style="width:621.4689265536723%;margin-left:-510.73446327683615%;margin-top:-89.83050847457628%"></span></span></button></div>
+    <div class="history"><small>Activity log</small><p>Sellers can review changes by product before keeping or pausing the service.</p></div></section>
+
+<div class="continue">
+<a data-tamar href="tamar-website.html"><small>Continue exploring　 /　 TAMAR</small><h3>Website design　↗</h3></a>
+<button data-top>Back to top　↑</button>
+</div>
+</main>
+<footer>
+  <a data-return href="index.html#featured">←　All projects</a>
+  <a data-go class="prev" href="gelato.html"><small>Previous project</small><span>Gigi’s Gelato <b aria-hidden="true">↖</b></span></a><a data-go class="next" href="odyssey.html"><small>Next project</small><span>Endangered Odyssey <b aria-hidden="true">↗</b></span></a>
+</footer>
+<div class="meter case-meter" role="navigation" aria-label="Project chapters" inert>
+    <a class="meter-back" href="#top" aria-label="Back to top" title="Back to top"></a>
+    <div class="meter-stoplist" style="--count:5">
+      <div class="meter-rail" role="progressbar" aria-label="Project chapters" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="meter-ink" aria-hidden="true">
+          <svg class="meter-tip" viewBox="0 0 100 100">
+            <defs>
+              <radialGradient id="crest-tip" cx="0" cy=".5" r=".32">
+                <stop stop-opacity=".62"/>
+                <stop offset=".42" stop-opacity=".46"/>
+                <stop offset="1" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="100" height="100" fill="url(#crest-tip)"/>
+          </svg>
+        </span>
+      </div>
+      <a class="meter-stop" href="#research" aria-label="01 Seller research"><span aria-hidden="true"><i>01</i> Seller research</span></a><a class="meter-stop" href="#framework" aria-label="02 Workspace"><span aria-hidden="true"><i>02</i> Workspace</span></a><a class="meter-stop" href="#iterations" aria-label="03 Visual hierarchy"><span aria-hidden="true"><i>03</i> Visual hierarchy</span></a><a class="meter-stop" href="#approval" aria-label="04 Permissions"><span aria-hidden="true"><i>04</i> Permissions</span></a><a class="meter-stop" href="#tasks" aria-label="05 Monitoring"><span aria-hidden="true"><i>05</i> Monitoring</span></a>
+    </div>
+  </div>
+<dialog aria-label="Media viewer">
+  <div class="viewer"><div class="image-stage"><img alt=""></div>
+  <div class="tools">
+    <button data-close aria-label="Close">×</button>
+    <button data-back aria-label="Previous image">←</button>
+    <div aria-live="polite"></div>
+    <button data-forward aria-label="Next image">→</button>
+    <button data-magnify aria-label="Zoom" aria-pressed="false">＋</button>
+  </div></div>
+</dialog>
+
+</body></html>

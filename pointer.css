@@ -1,0 +1,26 @@
+/* Only the page scrollbar. Keep the scroll container and embedded viewers intact. */
+@media (forced-colors:none){
+  html{scrollbar-width:none}
+  html::-webkit-scrollbar{display:none}
+}
+
+@media (any-hover:hover) and (any-pointer:fine) and (forced-colors:none){
+  /* Only hide the OS cursor while the matching layer is actually in use. */
+  [data-site-cursor="custom"]{cursor:none!important}
+  .site-pointer{
+    position:fixed;left:0;top:0;width:22px;height:22px;z-index:2147483647;
+    pointer-events:none;will-change:transform;color:#6d6d6d;
+  }
+  .site-pointer::after{
+    content:"";position:absolute;inset:0;background:currentColor;
+    clip-path:path("M1.01 .13 C8.28 3.52 11.84 5.43 21.83 6.93 Q22.12 6.96 21.83 7.01 C15.49 8.96 10.4 13.69 8.41 21.03 Q8.37 21.23 8.35 21.03 C7.03 13.85 4.54 7.71 .13 .99 C-.22 .36 .33 -.21 1.01 .13Z");
+  }
+  .site-pointer.action{color:white;mix-blend-mode:difference}
+  .site-pointer.white{color:white;mix-blend-mode:normal}
+
+  /* Remote mode never creates a follow layer or hides the OS cursor. */
+  [data-site-cursor="grey"]{cursor:url(assets/pointer-grey.png) 1 1,default!important}
+  [data-site-cursor="light"]{cursor:url(assets/pointer-light.png) 1 1,default!important}
+  [data-site-cursor="ink"]{cursor:url(assets/pointer-ink.png) 1 1,pointer!important}
+  [data-site-cursor="white"]{cursor:url(assets/pointer-white.png) 1 1,pointer!important}
+}

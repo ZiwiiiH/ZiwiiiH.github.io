@@ -4,75 +4,136 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ziyu Huang — Portfolio</title>
-<meta name="description" content="I’m Ziyu Huang, an information designer studying science communication at Tsinghua University. I make interfaces, games and installations. Sometimes the starting point is a screen. Sometimes it’s the gait of a wildebeest.">
+<meta name="description" content="I’m Ziyu Huang, a UI/UX designer studying science communication at Tsinghua University. My background in information design shapes how I approach products, animation and installations. I care about children’s rights and the environment. How can design help a child understand the law, or get someone to stop and notice wildlife?">
 <link rel="alternate" hreflang="en" href="index.html"><link rel="alternate" hreflang="zh" href="zh.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="hero.css">
 <link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="meter.css">
+<link rel="stylesheet" href="pointer.css">
+<script defer src="pointer.js"></script>
 <noscript><style>#intro{height:100svh}.stage h1{opacity:1}.terms,.meter{display:none}</style></noscript>
 <script defer src="hero.js"></script>
 <script defer src="home.js"></script>
+<script defer src="meter.js"></script>
 </head>
 <body>
 <section id="intro" data-position>
     <div class="stage">
       <img class="shadow" src="assets/silhouette.jpg" alt="" fetchpriority="high" width="736" height="1131">
       <div class="grain" aria-hidden="true"></div>
-      <header><a href="#featured">Portfolio</a><a href="mailto:1761223674@qq.com">Email</a><div class="lang"><a lang="en" aria-label="English" href="index.html" aria-current="true">EN</a><a lang="zh" aria-label="中文" href="zh.html">CN</a></div></header>
+      <header><div class="intro-links"><a href="#featured">Portfolio</a><a href="experience.html">Experience</a></div><a href="mailto:1761223674@qq.com">Email</a><div class="lang"><a lang="en" aria-label="English" href="index.html" aria-current="true">EN</a><a lang="zh" aria-label="中文" href="zh.html">CN</a></div></header>
       <div class="terms" aria-hidden="true"><span class="term d1" style="--x:26%;--y:21%;--mx:21%;--my:16%;--delay:-0s">UI/UX Design<i></i></span><span class="term d2" style="--x:72%;--y:15%;--mx:70%;--my:10%;--delay:-1.37s">Visual Design<i></i></span><span class="term d3" style="--x:17%;--y:51%;--mx:23%;--my:49%;--delay:-2.74s">Interaction Design<i></i></span><span class="term d1" style="--x:77%;--y:44%;--mx:80%;--my:36%;--delay:-4.11s">Game Design<i></i></span><span class="term d3" style="--x:62%;--y:66%;--mx:73%;--my:72%;--delay:-5.48s">Creative Coding<i></i></span><span class="term d2" style="--x:36%;--y:76%;--mx:25%;--my:81%;--delay:-6.8500000000000005s">User Research<i></i></span><span class="term d1" style="--x:55%;--y:28%;--mx:58%;--my:26%;--delay:-8.22s">HCI<i></i></span><span class="term d2" style="--x:30%;--y:39%;--mx:20%;--my:32%;--delay:-9.59s">Virtual Reality<i></i></span><span class="term d2" style="--x:71%;--y:83%;--mx:62%;--my:90%;--delay:-10.96s">Immersive Experience<i></i></span><span class="term d2" style="--x:87%;--y:62%;--mx:77%;--my:56%;--delay:-12.330000000000002s">Art & Technology<i></i></span></div>
       <canvas aria-hidden="true"></canvas>
-      <h1><span>Hi, I’m<i></i></span> <em>Ziyu Huang.<i></i></em></h1>
+      <h1 lang="en"><span>Hi, I’m<i></i></span> <em>Ziyu Huang.<i></i></em></h1>
       <a class="down" href="#about" aria-label="Scroll to introduction">↓</a>
     </div>
   </section>
 <section id="about" data-position>
-  <p>I’m Ziyu Huang, an information designer studying science communication at Tsinghua University. I make interfaces, games and installations. Sometimes the starting point is a screen. Sometimes it’s the gait of a wildebeest.</p>
+  <!-- Icon credits in skill-credits.txt -->
+  <div class="skills" role="group" tabindex="0" aria-label="Skills and tools. Hover or tap to pause. Scroll, drag or use left and right arrows to browse.">
+    <div class="skill-track"><ul><li data-skill="figma" style="--accent:#7542bc"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg><span>Figma</span></li>
+      <li data-skill="uiux" style="--accent:#365bab"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M13 25H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h21a2 2 0 0 1 2 2v9M3 10h25M10 10v15"/>
+  <path fill="currentColor" stroke-width="1.6" d="m15.5 14.5 14 5-6.4 2 5.8 5.9-1.9 1.9-5.8-5.8-1.7 5.5Z"/>
+</svg><span>UI/UX Design</span></li>
+      <li data-skill="adobephotoshop" style="--accent:#1766b3"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.85 8.42c-.37-.15-.77-.21-1.18-.2-.26 0-.49 0-.68.01-.2-.01-.34 0-.41.01v3.36c.14.01.27.02.39.02h.53c.39 0 .78-.06 1.15-.18.32-.09.6-.28.82-.53.21-.25.31-.59.31-1.03.01-.31-.07-.62-.23-.89-.17-.26-.41-.46-.7-.57zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.899c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.391 11.65c-.399.56-.959.98-1.609 1.22-.68.25-1.43.34-2.25.34-.24 0-.4 0-.5-.01s-.24-.01-.43-.01v3.209c.01.07-.04.131-.11.141H5.52c-.08 0-.12-.041-.12-.131V6.42c0-.07.03-.11.1-.11.17 0 .33 0 .56-.01.24-.01.49-.01.76-.02s.56-.01.87-.02c.31-.01.61-.01.91-.01.82 0 1.5.1 2.06.31.5.17.96.45 1.34.82.32.32.57.71.73 1.14.149.42.229.85.229 1.3.001.86-.199 1.57-.6 2.13zm7.091 3.89c-.28.4-.671.709-1.12.891-.49.209-1.09.318-1.811.318-.459 0-.91-.039-1.359-.129-.35-.061-.7-.17-1.02-.32-.07-.039-.121-.109-.111-.189v-1.74c0-.029.011-.07.041-.09.029-.02.06-.01.09.01.39.23.8.391 1.24.49.379.1.779.15 1.18.15.38 0 .65-.051.83-.141.16-.07.27-.24.27-.42 0-.141-.08-.27-.24-.4-.16-.129-.489-.279-.979-.471-.51-.18-.979-.42-1.42-.719-.31-.221-.569-.51-.761-.85-.159-.32-.239-.67-.229-1.021 0-.43.12-.84.341-1.21.25-.4.619-.72 1.049-.92.469-.239 1.059-.349 1.769-.349.41 0 .83.03 1.24.09.3.04.59.12.86.23.039.01.08.05.1.09.01.04.02.08.02.12v1.63c0 .04-.02.08-.05.1-.09.02-.14.02-.18 0-.3-.16-.62-.27-.96-.34-.37-.08-.74-.13-1.12-.13-.2-.01-.41.02-.601.07-.129.03-.24.1-.31.2-.05.08-.08.18-.08.27s.04.18.101.26c.09.11.209.2.34.27.229.12.47.23.709.33.541.18 1.061.43 1.541.73.33.209.6.49.789.83.16.318.24.67.23 1.029.011.471-.129.94-.389 1.331z"/></svg><span>Photoshop</span></li>
+      <li data-skill="blender" style="--accent:#dc6c22"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626"/></svg><span>Blender</span></li>
+      <li data-skill="unrealengine" style="--accent:#111"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0a12 12 0 1012 12A12 12 0 0012 0zm0 23.52A11.52 11.52 0 1123.52 12 11.52 11.52 0 0112 23.52zm7.13-9.791c-.206.997-1.126 3.557-4.06 4.942l-1.179-1.325-1.988 2a7.338 7.338 0 01-5.804-2.978 2.859 2.859 0 00.65.123c.326.006.678-.114.678-.66v-5.394a.89.89 0 00-1.116-.89c-.92.212-1.656 2.509-1.656 2.509a7.304 7.304 0 012.528-5.597 7.408 7.408 0 013.73-1.721c-1.006.573-1.57 1.507-1.57 2.29 0 1.262.76 1.109.984.923v7.28a1.157 1.157 0 00.148.256 1.075 1.075 0 00.88.445c.76 0 1.747-.868 1.747-.868V9.172c0-.6-.452-1.324-.905-1.572 0 0 .838-.149 1.484.346a5.537 5.537 0 01.387-.425c1.508-1.48 2.929-1.902 4.112-2.112 0 0-2.151 1.69-2.151 3.96 0 1.687.043 5.801.043 5.801.799.771 1.986-.342 3.059-1.441Z"/></svg><span>Unreal Engine 5</span></li>
+      <li data-skill="game-design" style="--accent:#a4466c"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M11 7h10c4 0 6 2.2 7.1 6.8l1.6 7.3c1 5-3.9 7.2-6.8 3.6l-3-3.6h-7.8l-3 3.6C6.2 28.3 1.3 26.1 2.3 21l1.6-7.3C5 9.2 7 7 11 7Z"/>
+  <path d="M7.8 14.4h5m-2.5-2.5v5"/>
+  <path stroke-width="3.1" d="M20 15.9h.01M23.5 12.6h.01"/>
+</svg><span>Game Design</span></li>
+      <li data-skill="python" style="--accent:#356f9f"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></svg><span>Python</span></li>
+      <li data-skill="codex" style="--accent:#136ddf"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M8.086.457a6.105 6.105 0 013.046-.415c1.333.153 2.521.72 3.564 1.7a.117.117 0 00.107.029c1.408-.346 2.762-.224 4.061.366l.063.03.154.076c1.357.703 2.33 1.77 2.918 3.198.278.679.418 1.388.421 2.126a5.655 5.655 0 01-.18 1.631.167.167 0 00.04.155 5.982 5.982 0 011.578 2.891c.385 1.901-.01 3.615-1.183 5.14l-.182.22a6.063 6.063 0 01-2.934 1.851.162.162 0 00-.108.102c-.255.736-.511 1.364-.987 1.992-1.199 1.582-2.962 2.462-4.948 2.451-1.583-.008-2.986-.587-4.21-1.736a.145.145 0 00-.14-.032c-.518.167-1.04.191-1.604.185a5.924 5.924 0 01-2.595-.622 6.058 6.058 0 01-2.146-1.781c-.203-.269-.404-.522-.551-.821a7.74 7.74 0 01-.495-1.283 6.11 6.11 0 01-.017-3.064.166.166 0 00.008-.074.115.115 0 00-.037-.064 5.958 5.958 0 01-1.38-2.202 5.196 5.196 0 01-.333-1.589 6.915 6.915 0 01.188-2.132c.45-1.484 1.309-2.648 2.577-3.493.282-.188.55-.334.802-.438.286-.12.573-.22.861-.304a.129.129 0 00.087-.087A6.016 6.016 0 015.635 2.31C6.315 1.464 7.132.846 8.086.457zm-.804 7.85a.848.848 0 00-1.473.842l1.694 2.965-1.688 2.848a.849.849 0 001.46.864l1.94-3.272a.849.849 0 00.007-.854l-1.94-3.393zm5.446 6.24a.849.849 0 000 1.695h4.848a.849.849 0 000-1.696h-4.848z"/></svg><span>Codex</span></li>
+      <li data-skill="javascript" style="--accent:#947000"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg><span>JavaScript</span></li>
+      <li data-skill="arduino" style="--accent:#00878f"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.087 6.146c-.3 0-.607.017-.907.069-2.532.367-4.23 2.239-5.18 3.674-.95-1.435-2.648-3.307-5.18-3.674a6.49 6.49 0 0 0-.907-.069C2.648 6.146 0 8.77 0 12s2.656 5.854 5.913 5.854c.3 0 .607-.017.916-.069 2.531-.376 4.23-2.247 5.18-3.683.949 1.436 2.647 3.307 5.18 3.683.299.043.607.069.915.069C21.344 17.854 24 15.23 24 12s-2.656-5.854-5.913-5.854zM6.53 15.734a3.837 3.837 0 0 1-.625.043c-2.148 0-3.889-1.7-3.889-3.777 0-2.085 1.749-3.777 3.898-3.777.208 0 .416.017.624.043 2.39.35 3.847 2.768 4.347 3.734-.508.974-1.974 3.384-4.355 3.734zm11.558.043c-.208 0-.416-.017-.624-.043-2.39-.35-3.856-2.768-4.347-3.734.491-.966 1.957-3.384 4.347-3.734.208-.026.416-.043.624-.043 2.149 0 3.89 1.7 3.89 3.777 0 2.085-1.75 3.777-3.89 3.777zm1.65-4.404v1.134h-1.205v1.182h-1.156v-1.182H16.17v-1.134h1.206V10.19h1.156v1.183h1.206zM4.246 12.498H7.82v-1.125H4.245v1.125z"/></svg><span>Arduino</span></li>
+      <li data-skill="meta" style="--accent:#056ae0"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg><span>Meta Quest VR</span></li>
+      <li data-skill="research" style="--accent:#24775a"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+  <circle cx="13.5" cy="13.5" r="10.8"/>
+  <path d="M21.6 21.6 29 29" stroke-width="3.8"/>
+  <g fill="currentColor" stroke="none">
+    <circle cx="13.5" cy="11" r="3.5"/>
+    <path d="M7.2 19.1c2.1-5.3 10.5-5.3 12.6 0-3.1 3.8-9.5 3.8-12.6 0Z"/>
+  </g>
+</svg><span>User Research</span></li>
+      <li data-skill="autodeskmaya" style="--accent:#167e88"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4.348 0 .69 2.203v16.875l3.657-2.203h17.297V1.219c0-.67-.551-1.219-1.22-1.219H4.349zm18.297 3.75v14.125H4.627l-1.943 1.17v3.736c0 .67.55 1.219 1.218 1.219H23.31V3.75h-.664zm-14.471.025h2.937l1.885 7.508 1.977-7.48-.012-.028h2.857v9.354h-2.216v-6.04l-1.565 6.026v.014h-2.203l-1.656-6.28v6.28H8.174V3.775zm1.33 14.762h1.18l1.068 3.543h-.902l-.217-.773H9.568l-.197.773h-.88l1.013-3.543zm1.918 0h.932l.648 1.494.643-1.494h.894l-1.113 2.133v1.41h-.887v-1.406l-1.117-2.137zm3.826 0h1.18l1.068 3.543h-.9l-.217-.773h-1.065l-.197.773h-.88l1.011-3.543zm-5.156.582-.362 1.53h.73l-.368-1.53zm5.744 0-.36 1.53h.73l-.37-1.53z"/></svg><span>Maya</span></li>
+      <li data-skill="zbrush" style="--accent:#c55c13"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="9 13 80 80" fill="currentColor"><path d="M54.5981 17.8811C56.0889 17.1325 58.0787 17.1325 59.6912 18.0028C62.3016 19.2444 64.6625 22.4762 65.0337 25.3367C65.5326 28.9398 62.0521 29.8101 59.0705 29.9379C57.2085 30.0597 54.8476 29.9379 53.229 28.8181C48.8783 26.2071 50.6186 19.8652 54.5981 17.8811ZM20.3707 72.146C27.5204 65.9685 42.8178 65.4816 53.9775 67.5509C63.6828 69.3525 79.0532 72.9312 82.9415 82.9065C83.1179 83.3508 83.7386 83.4299 84.0307 83.0343C87.353 78.5549 85.6614 73.6372 82.4668 69.6689C80.684 67.4536 78.4387 65.5364 76.3333 64.1487C67.6076 57.9286 58.0057 55.9445 50.0892 55.6341L56.7461 47.1438C54.9876 46.7299 53.4481 46.9246 52.1703 47.3811C50.2779 48.0567 48.9574 49.2983 48.3368 49.9678L46.0124 52.451L42.8482 55.7862C37.1163 56.2488 33.3558 57.3626 33.3558 57.3626C26.3461 59.1823 19.7622 62.6576 15.3994 67.8005C11.7424 72.1156 7.43427 83.4421 16.7015 83.1256C17.0362 83.1135 17.3344 83.1013 17.5473 83.083C17.7603 83.0648 23.4375 82.7544 32.8264 77.0394C32.8264 77.0394 33.8 76.3821 35.0109 75.5361C36.2218 74.6901 37.8404 73.3694 39.0939 72.1765C40.3473 70.9836 41.9416 69.5898 41.6739 69.3829C41.4061 69.176 40.1283 70.0037 38.9661 70.6184C38.0108 71.0627 37.5179 71.3305 36.812 71.6165C33.009 73.1868 29.066 74.757 24.9891 75.9378C23.3584 76.4612 17.7968 78.1471 17.1092 76.7229C16.5677 75.4022 18.1193 74.0754 20.3707 72.14V72.146ZM68.3439 36.438C62.3442 36.6632 57.4154 33.4558 52.1703 31.0152C46.7121 28.4103 40.5664 26.9435 34.5363 28.0025C31.8042 28.4772 28.7313 29.3476 26.4008 30.65C24.0703 31.9525 18.9164 35.6773 17.0058 44.1797C16.8658 45.044 17.8516 45.6404 18.5453 45.0988C18.5453 45.0988 23.2428 41.4957 23.6991 41.0514C24.1555 40.6071 24.6484 40.1446 24.7457 40.0046C24.8005 39.9255 24.9465 39.2012 24.9648 39.116C25.1656 38.1361 25.9871 37.3936 26.9241 37.0406C33.7392 34.46 42.3797 38.2517 48.8175 41.8852C49.1704 42.0922 49.5233 42.2991 49.8763 42.4939C49.9067 42.5121 49.9371 42.5304 49.9614 42.5426C51.8295 43.565 53.7584 44.3867 55.8151 44.7275C61.3645 45.6465 67.2181 43.7537 72.0435 40.6254C73.6681 39.5238 75.1528 38.2883 76.4854 36.9249C77.2095 36.2007 77.9214 35.3669 78.3535 34.18C78.4447 33.9305 78.1892 33.6931 77.9458 33.7966C75.0129 35.0747 71.6844 35.9146 70.6196 36.1703C69.4817 36.4441 68.3378 36.432 68.3378 36.432L68.3439 36.438Z"/></svg><span>ZBrush</span></li>
+      <li data-skill="adobeaftereffects" style="--accent:#6045bb"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M8.54 10.73c-.1-.31-.19-.61-.29-.92s-.19-.6-.27-.89c-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.13.51-.29.98-.44 1.4h2.54c-.06-.21-.14-.46-.23-.72-.09-.27-.18-.56-.27-.86zm8.58-.29c-.55-.03-1.07.26-1.33.76-.12.23-.19.47-.22.72h2.109c.26 0 .45 0 .57-.01.08-.01.16-.03.23-.08v-.1c0-.13-.021-.25-.061-.37-.178-.56-.708-.94-1.298-.92zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.04 16.511h-2.09c-.07.01-.14-.041-.16-.11l-.82-2.4H5.92l-.76 2.36c-.02.09-.1.15-.19.14H3.09c-.11 0-.14-.06-.11-.18L6.2 7.39c.03-.1.06-.19.1-.31.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.07 0 .12.03.13.08l3.65 10.25c.03.11.001.161-.1.161zm7.851-3.991c-.021.189-.031.33-.041.42-.01.07-.069.13-.14.13-.06 0-.17.01-.33.021-.159.02-.35.029-.579.029-.23 0-.471-.04-.73-.04h-3.17c.039.31.14.62.31.89.181.271.431.48.729.601.4.17.841.26 1.281.25.35-.011.699-.04 1.039-.11.311-.039.61-.119.891-.23.05-.039.08-.02.08.08v1.531c0 .039-.01.08-.021.119-.021.03-.04.051-.069.07-.32.14-.65.24-1 .3-.471.09-.94.13-1.42.12-.761 0-1.4-.12-1.92-.35-.49-.211-.921-.541-1.261-.95-.319-.39-.55-.83-.69-1.31-.14-.471-.209-.961-.209-1.461 0-.539.08-1.07.25-1.59.16-.5.41-.96.75-1.37.33-.4.739-.72 1.209-.95.471-.23 1.03-.31 1.67-.31.531-.01 1.06.09 1.55.31.41.18.77.45 1.05.8.26.34.47.72.601 1.14.129.4.189.81.189 1.22 0 .24-.01.45-.019.64z"/></svg><span>After Effects</span></li>
+      <li data-skill="adobepremierepro" style="--accent:#7541b7"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10.15 8.42a2.93 2.93 0 00-1.18-.2 13.9 13.9 0 00-1.09.02v3.36l.39.02h.53c.39 0 .78-.06 1.15-.18.32-.09.6-.28.82-.53.21-.25.31-.59.31-1.03a1.45 1.45 0 00-.93-1.46zM19.75.3H4.25A4.25 4.25 0 000 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.09 11.65c-.4.56-.96.98-1.61 1.22-.68.25-1.43.34-2.25.34l-.5-.01-.43-.01v3.21a.12.12 0 01-.11.14H5.82c-.08 0-.12-.04-.12-.13V6.42c0-.07.03-.11.1-.11l.56-.01.76-.02.87-.02.91-.01c.82 0 1.5.1 2.06.31.5.17.96.45 1.34.82.32.32.57.71.73 1.14.15.42.23.85.23 1.3 0 .86-.2 1.57-.6 2.13zm6.82-3.15v1.95c0 .08-.05.11-.16.11a4.35 4.35 0 00-1.92.37c-.19.09-.37.21-.51.37v5.1c0 .1-.04.14-.13.14h-1.97a.14.14 0 01-.16-.12v-5.58l-.01-.75-.02-.78c0-.23-.02-.45-.04-.68a.1.1 0 01.07-.11h1.78c.1 0 .18.07.2.16a3.03 3.03 0 01.13.92c.3-.35.67-.64 1.08-.86a3.1 3.1 0 011.52-.39c.07-.01.13.04.14.11v.04z"/></svg><span>Premiere Pro</span></li>
+      <li data-skill="midjourney" style="--accent:#204874"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M22.369 17.676c-1.387 1.259-3.17 2.378-5.332 3.417.044.03.086.057.13.083l.018.01.019.012c.216.123.42.184.641.184.222 0 .426-.061.642-.184l.018-.011.019-.011c.14-.084.266-.178.492-.366l.178-.148c.279-.232.426-.342.625-.456.304-.174.612-.266.949-.266.337 0 .645.092.949.266l.023.014c.188.109.334.219.602.442l.178.148c.221.184.346.278.483.36l.028.017.018.01c.21.12.407.181.62.185h.022a.31.31 0 110 .618c-.337 0-.645-.092-.95-.266a3.137 3.137 0 01-.09-.054l-.022-.014-.022-.013-.02-.014a5.356 5.356 0 01-.49-.377l-.159-.132a3.836 3.836 0 00-.483-.36l-.027-.017-.019-.01a1.256 1.256 0 00-.641-.185c-.222 0-.426.061-.641.184l-.02.011-.018.011c-.14.084-.266.178-.492.366l-.158.132a5.125 5.125 0 01-.51.39l-.022.014-.022.014-.09.054a1.868 1.868 0 01-.95.266c-.337 0-.644-.092-.949-.266a3.137 3.137 0 01-.09-.054l-.022-.014-.022-.013-.026-.017a4.881 4.881 0 01-.425-.325.308.308 0 01-.12-.1l-.098-.081a3.836 3.836 0 00-.483-.36l-.027-.017-.019-.01a1.256 1.256 0 00-.641-.185c-.222 0-.426.061-.642.184l-.018.011-.019.011c-.14.084-.266.178-.492.366l-.158.132a5.125 5.125 0 01-.51.39l-.023.014-.022.014-.09.054A1.868 1.868 0 0112 22c-.337 0-.645-.092-.949-.266a3.137 3.137 0 01-.09-.054l-.022-.014-.022-.013-.021-.014a5.356 5.356 0 01-.49-.377l-.158-.132a3.836 3.836 0 00-.483-.36l-.028-.017-.018-.01a1.256 1.256 0 00-.642-.185c-.221 0-.425.061-.641.184l-.019.011-.018.011c-.141.084-.266.178-.492.366l-.158.132a5.125 5.125 0 01-.511.39l-.022.014-.022.014-.09.054a1.868 1.868 0 01-.986.264c-.746-.09-1.319-.38-1.89-.866l-.035-.03c-.047-.041-.118-.106-.192-.174l-.196-.181-.107-.1-.011-.01a1.531 1.531 0 00-.336-.253.313.313 0 00-.095-.03h-.005c-.119.022-.238.059-.361.11a.308.308 0 01-.077.061l-.008.005a.309.309 0 01-.126.034 5.66 5.66 0 00-.774.518l-.416.324-.055.043a6.542 6.542 0 01-.324.236c-.305.207-.552.315-.8.315a.31.31 0 01-.01-.618h.01c.09 0 .235-.062.438-.198l.04-.027c.077-.054.163-.117.27-.199l.385-.301.06-.047c.268-.206.506-.373.73-.505l-.633-1.21a.309.309 0 01.254-.451l20.287-1.305a.309.309 0 01.228.537zm-1.118.14L2.369 19.03l.423.809c.128-.045.256-.078.388-.1a.31.31 0 01.052-.005c.132 0 .26.032.386.093.153.073.294.179.483.35l.016.015.092.086.144.134.097.089c.065.06.125.114.16.144.485.418.948.658 1.554.736h.011a1.25 1.25 0 00.6-.172l.021-.011.019-.011.018-.011c.141-.084.266-.178.492-.366l.178-.148c.279-.232.426-.342.625-.456.305-.174.612-.266.95-.266.336 0 .644.092.948.266l.023.014c.188.109.335.219.603.442l.177.148c.222.184.346.278.484.36l.027.017.019.01c.215.124.42.185.641.185.222 0 .426-.061.641-.184l.019-.011.018-.011c.141-.084.267-.178.493-.366l.177-.148c.28-.232.427-.342.626-.456.304-.174.612-.266.949-.266.337 0 .644.092.949.266l.025.015c.187.109.334.22.603.443 1.867-.878 3.448-1.811 4.73-2.832l.02-.016zM3.653 2.026C6.073 3.06 8.69 4.941 10.8 7.258c2.46 2.7 4.109 5.828 4.637 9.149a.31.31 0 01-.421.335c-2.348-.945-4.54-1.258-6.59-1.02-1.739.2-3.337.792-4.816 1.703-.294.182-.62-.182-.405-.454 1.856-2.355 2.581-4.99 2.343-7.794-.195-2.292-1.031-4.61-2.284-6.709a.31.31 0 01.388-.442zM10.04 4.45c1.778.543 3.892 2.102 5.782 4.243 1.984 2.248 3.552 4.934 4.347 7.582a.31.31 0 01-.401.38l-.022-.01-.386-.154a10.594 10.594 0 00-.291-.112l-.016-.006c-.68-.247-1.199-.291-1.944-.101a.31.31 0 01-.375-.218C15.378 11.123 13.073 7.276 9.775 5c-.291-.201-.072-.653.266-.55zM4.273 2.996l.008.015c1.028 1.94 1.708 4.031 1.885 6.113.213 2.513-.31 4.906-1.673 7.092l-.02.031.003-.001c1.198-.581 2.47-.969 3.825-1.132l.055-.006c1.981-.23 4.083.029 6.309.837l.066.025-.007-.039c-.593-2.95-2.108-5.737-4.31-8.179l-.07-.078c-1.785-1.96-3.944-3.6-6.014-4.65l-.057-.028zm7.92 3.238l.048.048c2.237 2.295 3.885 5.431 4.974 9.191l.038.132.022-.004c.71-.133 1.284-.063 1.963.18l.027.01.066.024.046.018-.025-.073c-.811-2.307-2.208-4.62-3.936-6.594l-.058-.065c-1.02-1.155-2.103-2.132-3.15-2.856l-.015-.011z"/></svg><span>Midjourney</span></li>
+      <li data-skill="gemini" style="--accent:#315ee0"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z"/></svg><span>Gemini 3</span></li>
+      <li data-skill="openai" style="--accent:#157860"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg><span>ChatGPT</span></li>
+      <li data-skill="dify" style="--accent:#2457da"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M7.043 6.487c1.635 0 2.241-1.003 2.241-2.243S8.681 2 7.044 2C5.405 2 4.801 3.003 4.801 4.244c0 1.24.604 2.243 2.241 2.243z"/><path d="M14.883 6.97v1.443h-3.679v3.203h3.68v8.012H8.801V8.41h-8v3.203h4.48v8.012H0v3.203h24v-3.203h-5.6v-8.012H24V8.41h-5.6V5.206H24V2.003h-4.161a4.97 4.97 0 00-4.961 4.967h.005z"/></svg><span>Dify</span></li></ul></div>
+  </div>
+  <p>I’m Ziyu Huang, a UI/UX designer studying science communication at Tsinghua University. My background in information design shapes how I approach products, animation and installations. I care about children’s rights and the environment. How can design help a child understand the law, or get someone to stop and notice wildlife?<a class="profile-link" href="about.html">About me <span aria-hidden="true">↗</span></a></p>
   <div class="portrait"><img width="406" height="502" src="assets/portrait.webp" alt="Portrait of Ziyu Huang"></div>
 </section>
 <nav>
   <a href="#intro" aria-label="Back to the top">Ziyu Huang</a>
-  <div class="tabs"><a href="#featured" aria-current="location">Project</a><span aria-hidden="true">&amp;</span><a href="#experience">Experience</a><span aria-hidden="true">&amp;</span><a href="#interest">Interest</a></div>
+  <div class="tabs"><a href="#featured" aria-current="location">Project</a><span aria-hidden="true">&amp;</span><a href="experience.html">Experience</a><span aria-hidden="true">&amp;</span><a href="about.html">About me</a></div>
   <a href="mailto:1761223674@qq.com">Email</a><div class="lang"><a lang="en" aria-label="English" href="index.html" aria-current="true">EN</a><a lang="zh" aria-label="中文" href="zh.html">CN</a></div>
 </nav>
 <main>
-  <section id="featured" data-position aria-label="Featured projects" tabindex="-1"><a href="#odyssey" class="tile" data-id="odyssey"><div class="photo"><img src="assets/odyssey.webp" loading="lazy" decoding="async" alt="A visitor in a VR headset grips the handles of the four-limb riding rig."></div>
-      <div><span>01</span><h2>Endangered Odyssey</h2><p>Run on four limbs and cross the Mara with the herd.</p></div></a><a href="#lamta" class="tile" data-id="lamta"><div class="photo"><img src="assets/lamta.webp" loading="lazy" decoding="async" alt="LAMTA advertising dashboard on a laptop"></div>
-      <div><span>02</span><h2>LAMTA</h2><p>Where should an ad agent stop and ask?</p></div></a><a href="#focusbot" class="tile" data-id="focusbot"><div class="photo"><img src="assets/focusbot.webp" loading="lazy" decoding="async" alt="A fuzzy desktop robot at its miniature keyboard"></div>
-      <div><span>03</span><h2>FocusBot</h2><p>A desk companion that types alongside you.</p></div></a><a href="#acode" class="tile" data-id="acode"><div class="photo"><img src="assets/acode.webp" loading="lazy" decoding="async" alt="A tall illuminated brocade pattern in a dark room"></div>
-      <div><span>04</span><h2>ACODE</h2><p>Weave a species into a scannable pattern.</p></div></a></section>
-  <div class="meter" inert>
-    <a href="#featured" aria-label="Back to featured projects" title="Back to featured projects"></a>
-    <div role="progressbar" aria-label="Project archive progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+  <section id="featured" data-position aria-label="Featured projects" tabindex="-1"><a href="lamta.html" class="tile" data-id="lamta" data-project="lamta"><div class="photo"><img src="assets/lamta.webp" loading="lazy" decoding="async" alt="LAMTA advertising dashboard on a laptop"></div>
+      <div><span>01</span><h2>Tamar</h2><p>AI agent product design and website design.</p></div></a><a href="odyssey.html" class="tile" data-id="odyssey" data-project="odyssey"><div class="photo"><img src="assets/odyssey.webp" loading="lazy" decoding="async" alt="A visitor in a VR headset grips the handles of the four-limb riding rig."></div>
+      <div><span>02</span><h2>Endangered Odyssey</h2><p>Move on all fours as a calf on its first migration in VR.</p></div></a><a href="focusbot.html" class="tile" data-id="focusbot" data-project="focusbot"><div class="photo"><img src="assets/focusbot.webp" loading="lazy" decoding="async" alt="A fuzzy desktop robot at its miniature keyboard"></div>
+      <div><span>03</span><h2>FocusBot</h2><p>A robot that types alongside programmers without interrupting them.</p></div></a><a href="acode.html" class="tile" data-id="acode" data-project="acode"><div class="photo"><img src="assets/acode.webp" loading="lazy" decoding="async" alt="A tall illuminated brocade pattern in a dark room"></div>
+      <div><span>04</span><h2>ACODE</h2><p>Weave a species into Dai brocade and scan its story.</p></div></a></section>
+  <div class="meter" role="navigation" aria-label="Project archive progress" inert>
+    <a class="meter-back" href="#featured" aria-label="Back to featured projects" title="Back to featured projects"></a>
+    <div class="meter-stoplist" style="--count:7">
+      <div class="meter-rail" role="progressbar" aria-label="Project archive progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="meter-ink" aria-hidden="true">
+          <svg class="meter-tip" viewBox="0 0 100 100">
+            <defs>
+              <radialGradient id="crest-tip" cx="0" cy=".5" r=".32">
+                <stop stop-opacity=".62"/>
+                <stop offset=".42" stop-opacity=".46"/>
+                <stop offset="1" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="100" height="100" fill="url(#crest-tip)"/>
+          </svg>
+        </span>
+      </div>
+      <a class="meter-stop" href="#category-1" aria-label="01 Internships &amp; Projects"><span aria-hidden="true"><i>01</i> Internships &amp; Projects</span></a><a class="meter-stop" href="#category-2" aria-label="02 UI/UX Design"><span aria-hidden="true"><i>02</i> UI/UX Design</span></a><a class="meter-stop" href="#category-3" aria-label="03 Video Games"><span aria-hidden="true"><i>03</i> Video Games</span></a><a class="meter-stop" href="#category-4" aria-label="04 HCI Design &amp; Art"><span aria-hidden="true"><i>04</i> HCI Design &amp; Art</span></a><a class="meter-stop" href="#category-5" aria-label="05 Character &amp; IP Design"><span aria-hidden="true"><i>05</i> Character &amp; IP Design</span></a><a class="meter-stop" href="#category-6" aria-label="06 Advertising"><span aria-hidden="true"><i>06</i> Advertising</span></a><a class="meter-stop" href="#category-7" aria-label="07 Visual Design"><span aria-hidden="true"><i>07</i> Visual Design</span></a>
+    </div>
   </div>
   <div id="archive">
     <section class="category" aria-labelledby="label-0">
       <div class="divider" id="category-1" data-position>
         <span aria-hidden="true">01</span>
-        <div><h2 id="label-0">INTERN &amp; PROJECT</h2><p>User Research, User Interaction, User Experience</p></div>
+        <div><h2 id="label-0">Internships &amp; Projects</h2><p>User research, interaction design, user experience</p></div>
       </div>
       <article id="lamta" data-position tabindex="-1">
       <div class="photo"><img src="assets/lamta.webp" loading="lazy" decoding="async" alt="LAMTA advertising dashboard on a laptop"></div>
       <div class="copy">
-        <h3><span>01</span> LAMTA</h3>
-        <p>Clicks are up. Orders haven’t moved. What should an Amazon seller do next? I designed a workspace that puts an ad agent’s advice beside the numbers behind it. Sellers can check a proposed bid, set spending limits and decide which tasks to hand over.</p>
+        <h3><span>01</span> Tamar</h3>
+        <p>I designed Lamta’s advertising workspace so Amazon sellers could check bid recommendations before granting access. For Tamar’s website, I built reusable agent profiles, conversation components and a five-step demo.</p>
+        <a class="case-link" href="lamta.html" data-project="lamta" aria-label="Know more about Tamar"><span aria-hidden="true">↗</span> Know more</a>
       </div>
     </article><article id="compute" data-position tabindex="-1">
-      <div class="photo"><img src="assets/compute.webp" loading="lazy" decoding="async" alt="GPU resource pool comparison"></div>
+      <div class="photo"><img src="assets/compute.webp" loading="lazy" decoding="async" alt="GPU filters and rental options in the Infinigence marketplace"></div>
       <div class="copy">
         <h3><span>02</span> Infinigence AI</h3>
-        <p>Before requesting computing time, a user has to find a pool with enough GPUs. During my internship, I mapped that decision and redesigned the request flow. The interface keeps GPU count and duration in view while less frequent settings sit one level deeper.</p>
+        <p>As a UX intern, I redesigned the AI appliance selector. Buyers can pick one of seven tasks and compare three hardware tiers without losing sight of their choice.</p>
+        <a class="case-link" href="compute.html" data-project="compute" aria-label="Know more about Infinigence AI"><span aria-hidden="true">↗</span> Know more</a>
       </div>
     </article><article id="amurta" data-position tabindex="-1">
       <div class="photo"><img src="assets/amurta.webp" loading="lazy" decoding="async" alt="Woven boat keychain on a backpack"></div>
       <div class="copy">
-        <h3><span>03</span> Amurta</h3>
-        <p>What could a woven souvenir carry besides a memory? Our team proposed a campus shop for textiles from Hualhuas, Peru. A tap on a boat-shaped keychain opens a guide to the makers and their town. The pilot proposal sets out how sales could support local artisans.</p>
+        <h3><span>03</span> AMURTA</h3>
+        <p>Visitors to Hualhuas, Peru, rarely learn who wove the textiles they buy. Our team proposed NFC tags that tell each maker’s story. I designed the interview guide and visual identity, coordinated with teammates in Peru and Indonesia, and helped develop the strategy, business model and pitch. I presented in Chile, where our team won bronze at the China–Latin America Youth Poverty Alleviation Challenge.</p>
+        <a class="case-link" href="amurta.html" data-project="amurta" aria-label="Know more about AMURTA"><span aria-hidden="true">↗</span> Know more</a>
       </div>
     </article><article id="acode" data-position tabindex="-1">
       <div class="photo"><img src="assets/acode.webp" loading="lazy" decoding="async" alt="A tall illuminated brocade pattern in a dark room"></div>
       <div class="copy">
         <h3><span>04</span> ACODE</h3>
-        <p>Choose a species, a palette and a pattern. In this installation, three physical cards guide a projected weaving sequence. The design draws on Dai brocade to turn a QR code into a textile motif. Visitors can scan the pattern for information about the species and take home a print.</p>
+        <p>How does an animal woven into Dai brocade live in the wild? I led the concept and visual design and built the AI workflow that generates the patterns. My partner and I made an interactive loom where visitors choose cards, scan a projected pattern to read about the species and take home a print.</p>
+        <a class="case-link" href="acode.html" data-project="acode" aria-label="Know more about ACODE"><span aria-hidden="true">↗</span> Know more</a>
       </div>
     </article>
     </section><section class="category" aria-labelledby="label-1">
@@ -84,49 +145,56 @@
       <div class="photo"><img src="assets/harbour.webp" loading="lazy" decoding="async" alt="Phone booth model and itinerary screens"></div>
       <div class="copy">
         <h3><span>01</span> Secret Harbour</h3>
-        <p>I kept hearing how much time travellers spent planning routes they would never follow. I designed a phone booth that offers a suggestion from someone nearby. A companion app lets travellers see the route, save a place and leave their own tip for the next person.</p>
+        <p>Independent travellers can spend weeks comparing guides and still arrive with stale information or suggestions that miss their interests. After surveys and interviews, I designed a street phone booth and companion app. Travellers hear a local story, check its location and photos on a map, then record a tip of their own.</p>
+        <a class="case-link" href="harbour.html" data-project="harbour" aria-label="Know more about Secret Harbour"><span aria-hidden="true">↗</span> Know more</a>
       </div>
     </article><article id="nimbus" data-position tabindex="-1">
       <div class="photo"><img src="assets/nimbus.webp" loading="lazy" decoding="async" alt="NIMBUS concept vehicle and booking flow"></div>
       <div class="copy">
         <h3><span>02</span> NIMBUS</h3>
-        <p>For a family visiting a theme park, the journey starts well before the entrance. Our team imagined a shared autonomous MPV that could make the ride part of the visit. I designed the in-car touchscreen experience, considering what passengers need to see from each seat.</p>
+        <p>Our team worked with GAC on an autonomous shuttle for families visiting a theme park. I helped research users, develop the concept and position the product. I mapped the journey to compare parents’ and children’s needs, then designed three displays so parents could track the trip while children explored the park guide and virtual wardrobe.</p>
+        <a class="case-link" href="nimbus.html" data-project="nimbus" aria-label="Know more about NIMBUS"><span aria-hidden="true">↗</span> Know more</a>
       </div>
     </article><article id="care" data-position tabindex="-1">
       <div class="photo"><img src="assets/care.webp" loading="lazy" decoding="async" alt="Handheld device with caregiver app screens"></div>
       <div class="copy">
         <h3><span>03</span> Family Doctor</h3>
-        <p>Parents of young children often have to reconstruct a sequence of symptoms during a consultation. Drawing on 79 questionnaires and eight interviews, this student concept pairs a handheld device with a mobile record. Caregivers could organise observations at home and share a timeline with a clinician.</p>
+        <p>Young children struggle to describe symptoms, and parents can forget what changed between visits. I analysed 79 survey responses and eight interviews to identify gaps in home records. I defined the product, designed, modelled and rendered the handheld device, then mapped features and drew wireframes for the companion app.</p>
+        <a class="case-link" href="care.html" data-project="care" aria-label="Know more about Family Doctor"><span aria-hidden="true">↗</span> Know more</a>
       </div>
     </article><article id="dining" data-position tabindex="-1">
       <div class="photo"><img src="assets/dining.webp" loading="lazy" decoding="async" alt="Yellow and blue takeaway service interface"></div>
       <div class="copy">
         <h3><span>04</span> Campus Takeaway</h3>
-        <p>What happens to the food left on a student’s plate? For a class project about dining at Columbia University, our team proposed a takeaway service. I designed the mobile flow connecting a student ID, a box purchase and the rewards students could collect over repeat visits.</p>
+        <p>My teammates’ interviews at Columbia University revealed a dilemma. Students struggled to judge portions and disliked compulsory takeaway. I designed the full experience and high-fidelity mobile screens. Students could decide after eating whether to buy a $1 box and earn a meal after six purchases in a month.</p>
+        <a class="case-link" href="dining.html" data-project="dining" aria-label="Know more about Campus Takeaway"><span aria-hidden="true">↗</span> Know more</a>
       </div>
     </article>
     </section><section class="category" aria-labelledby="label-2">
       <div class="divider" id="category-3" data-position>
         <span aria-hidden="true">03</span>
-        <div><h2 id="label-2">Video Game</h2><p>Virtual reality, multiplayer games, game art</p></div>
+        <div><h2 id="label-2">Video Games</h2><p>Virtual reality, multiplayer games, game art</p></div>
       </div>
       <article id="odyssey" data-position tabindex="-1">
       <div class="photo"><img src="assets/odyssey.webp" loading="lazy" decoding="async" alt="A visitor in a VR headset grips the handles of the four-limb riding rig."></div>
       <div class="copy">
         <h3><span>01</span> Endangered Odyssey</h3>
-        <p>You’re a wildebeest. Turn your head to steer, turn the handles and pedal to keep up with the herd. The faster you move, the stronger the wind against your face. On a four-limb riding rig, you cross a virtual savanna cut by roads and wade into the Mara River.</p>
+        <p>What does drought or a polluted river mean to a newborn wildebeest? For my graduation project, I designed a rig that supports players on all fours as they follow a herd in VR. In a controlled study with 23 participants, the movement felt more natural than using standard controllers. The game was exhibited at the Asia-Pacific Forum on Sustainable Development in Bangkok.</p>
+        <a class="case-link" href="odyssey.html" data-project="odyssey" aria-label="Know more about Endangered Odyssey"><span aria-hidden="true">↗</span> Know more</a>
       </div>
     </article><article id="breaking" data-position tabindex="-1">
       <div class="photo"><img src="assets/breaking.webp" loading="lazy" decoding="async" alt="Breaking News artwork on display at NYU Game Center"></div>
       <div class="copy">
         <h3><span>02</span> Breaking News</h3>
-        <p>A camera operator tries to keep a live speech in frame. A second player wants just one moment on television. I worked on the art for this two-player Global Game Jam entry, where the camera records the struggle and plays back the broadcast at the end.</p>
+        <p>Two players fight over one live broadcast. The camera operator tries to keep a presidential speech on screen while a young intruder jumps and dives into shot. I drew the characters and reactions so both players could read the action. The game replays the footage at the end. Our team won a 2024 Global Game Jam Game Design Award.</p>
+        <a class="case-link" href="breaking.html" data-project="breaking" aria-label="Know more about Breaking News"><span aria-hidden="true">↗</span> Know more</a>
       </div>
     </article><article id="raining" data-position tabindex="-1">
       <div class="photo"><img src="assets/raining.webp" loading="lazy" decoding="async" alt="Drawn keyboard and a yellow cat on the score screen"></div>
       <div class="copy">
         <h3><span>03</span> Raining Cat</h3>
-        <p>In a world where cats fall like rain, one person has to keep them all happy. I worked on the art for this rhythm game at the 2023 CIGA jam. We took the theme “Touch” literally, drawing cats that curl, stretch and tumble across a keyboard.</p>
+        <p>Our Global Game Jam team built a rhythm game where players pet cats by pressing the keys they land on in time with the music. I was responsible for UI art and game design.</p>
+        <a class="case-link" href="raining.html" data-project="raining" aria-label="Know more about Raining Cat"><span aria-hidden="true">↗</span> Know more</a>
       </div>
     </article>
     </section><section class="category" aria-labelledby="label-3">
@@ -138,25 +206,28 @@
       <div class="photo"><img src="assets/focusbot.webp" loading="lazy" decoding="async" alt="A fuzzy desktop robot at its miniature keyboard"></div>
       <div class="copy">
         <h3><span>01</span> FocusBot</h3>
-        <p>Can a companion help someone start coding without becoming another distraction? Our team surveyed 53 programmers and built a tomato-shaped desktop robot. Its small hands type alongside the user, while a screen signals progress and breaks. We designed a study to compare different typing rhythms.</p>
+        <p>Programmers with ADHD can struggle to get started and lose their train of thought when reminders appear. Drawing on 53 survey responses, our team built a robot that types alongside them and puts breaks and progress on a glanceable display. We designed comparisons to separate the effects of its presence and typing speed.</p>
+        <a class="case-link" href="focusbot.html" data-project="focusbot" aria-label="Know more about FocusBot"><span aria-hidden="true">↗</span> Know more</a>
       </div>
     </article><article id="mirror" data-position tabindex="-1">
       <div class="photo"><img src="assets/mirror.webp" loading="lazy" decoding="async" alt="Visitor wearing a sensor beside the reflective installation"></div>
       <div class="copy">
         <h3><span>02</span> Black Mirror</h3>
-        <p>Lean into the opening of a black cylinder and watch the light change inside. This installation maps an attention signal from an EEG headset to LEDs and a water pump. Changes in colour, brightness and the speed of water make the signal visible in the reflections.</p>
+        <p>Shifts in attention are hard to see. My teammates and I designed a viewing cylinder. I used Arduino to route an EEG device’s attention signal to lights and a pump. As visitors lean in, they see their reflection alongside changing light and water. Moving their head changes how the three overlap.</p>
+        <a class="case-link" href="mirror.html" data-project="mirror" aria-label="Know more about Black Mirror"><span aria-hidden="true">↗</span> Know more</a>
       </div>
     </article>
     </section><section class="category" aria-labelledby="label-4">
       <div class="divider" id="category-5" data-position>
         <span aria-hidden="true">05</span>
-        <div><h2 id="label-4">IP Program</h2><p>Characters, animation, public education</p></div>
+        <div><h2 id="label-4">Character &amp; IP Design</h2><p>Characters, animation, public education</p></div>
       </div>
       <article id="xiaozhi" data-position tabindex="-1">
-      <div class="photo"><img src="assets/xiaozhi.webp" loading="lazy" decoding="async" alt="Xiaozhi presenting a lesson at a blackboard"></div>
+      <div class="photo"><img src="assets/xiaozhi.webp" loading="lazy" decoding="async" alt="Xiaozhi at the blackboard in the animated series’ opening scene"></div>
       <div class="copy">
-        <h3><span>01</span> Xiaozhi</h3>
-        <p>How do you introduce a legal question to a classroom of children? Working with Tsinghua University’s School of Law, our team developed Xiaozhi for animated lessons and printed materials. I helped translate the school’s requests into production tasks and coordinated the student contributors.</p>
+        <h3><span>01</span> Xiaozhi’s Law Class</h3>
+        <p>Working with Tsinghua Law School, our team adapted legal cases into animated stories for schoolchildren. I managed animation production, helped design Xiaozhi, drew the front, side and back views and designed the family cast. By 2024, our team had reached over 48,000 students through more than 50 talks.</p>
+        <a class="case-link" href="xiaozhi.html" data-project="xiaozhi" aria-label="Know more about Xiaozhi’s Law Class"><span aria-hidden="true">↗</span> Know more</a>
       </div>
     </article>
     </section><section class="category" aria-labelledby="label-5">
@@ -168,7 +239,8 @@
       <div class="photo"><img src="assets/swipes.webp" loading="lazy" decoding="async" alt="A passerby looking at a Secret Swipes poster"></div>
       <div class="copy">
         <h3><span>01</span> Secret Swipes</h3>
-        <p>What feels easier to say anonymously? This class campaign imagines a collaboration between Tinder and The Strangers Project. A series of posters gives private preferences a public format. Scanning one takes the viewer into a phone-based experience where they choose what to share.</p>
+        <p>Some preferences are hard to discuss in public. This course proposal pairs Tinder with The Strangers Project to put anonymous stories on street posters. Passers-by can scan a poster to read privately on their phone and decide separately whether to add a response.</p>
+        <a class="case-link" href="swipes.html" data-project="swipes" aria-label="Know more about Secret Swipes"><span aria-hidden="true">↗</span> Know more</a>
       </div>
     </article>
     </section><section class="category" aria-labelledby="label-6">
@@ -180,22 +252,19 @@
       <div class="photo"><img src="assets/gelato.webp" loading="lazy" decoding="async" alt="Gigi’s Gelato mobile identity photographed outdoors"></div>
       <div class="copy">
         <h3><span>01</span> Gigi’s Gelato</h3>
-        <p>How can a screen suggest the taste of a frozen treat? For this interaction design project, I drew on fruit slices and the colours of fresh produce. The resulting visual language carries through from the Gigi’s Gelato wordmark to the sign-in screen and flavour browser.</p>
+        <p>On a phone, shoppers cannot taste an ice pop and flavour names blur together. I used the colours, seeds and outlines of sliced produce to design Gigi’s Gelato’s wordmark and mobile screens. On the selection screen the graphics move to the edge so each flavour and its name stand out.</p>
+        <a class="case-link" href="gelato.html" data-project="gelato" aria-label="Know more about Gigi’s Gelato"><span aria-hidden="true">↗</span> Know more</a>
       </div>
     </article>
     </section>
   </div>
-  <section id="experience" data-position>
-    <h2>Experience</h2>
-    <div><span>2025 – 2028</span><h3>Tsinghua University</h3><p>Master’s programme in science communication</p></div><div><span>2025 – 2026</span><h3>Infinigence AI</h3><p>UX product design intern</p></div><div><span>2024</span><h3>School of Visual Arts, New York</h3><p>Exchange in advertising and design</p></div><div><span>2023 – 2025</span><h3>Tsinghua University</h3><p>Chair, Future Animation and Game interest group</p></div><div><span>2021 – 2025</span><h3>Tsinghua University</h3><p>Bachelor’s degree in information design</p></div>
-  </section>
   <section id="interest" data-position>
-    <h2>Interest</h2>
-    <p><a href="#odyssey">Ecology</a> <i>&amp;</i> <a href="#mirror">Media art</a> <i>&amp;</i> <a href="#focusbot">Human–robot interaction</a> <i>&amp;</i> <a href="#raining">Play</a></p>
+    <h2><a href="about.html">About me <span aria-hidden="true">↗</span></a></h2>
+    <p><a href="about.html#journey">Timeline</a> <i>&amp;</i> <a href="about.html#interests">Interests</a> <i>&amp;</i> <a href="about.html#ideas">Ideas</a></p>
   </section>
 </main>
 <footer id="contact" data-position>
-  <div><h2>Collaborate</h2>Environmental projects<br>Media art<br>Human–computer interaction<br>Interaction design</div>
+  <div><h2>Collaborate</h2>UI/UX design<br>Children’s rights<br>Environmental protection<br>Interactive media</div>
   <div><h2>Contact me</h2><a href="mailto:1761223674@qq.com">1761223674@qq.com</a></div>
   <div><h2>Based in</h2>Beijing, China<br>Shenzhen, China</div>
   <small>© Ziyu Huang · Please request permission before reproducing any work.</small>

@@ -1,0 +1,87 @@
+:root{--paper:#f5f5ed;--ink:#142e28;--detail:#205746;--accent:#d2f99c;--mint:#e2ebdd}
+.cover .copy{display:flex;justify-content:space-between;align-items:flex-start;transform:none;top:12.2%;width:89%}
+.cover h1{font-size:11.6cqw;font-weight:330;margin:1.2cqw 0 0 -.65cqw}
+.cover p{width:36%}
+.road{position:absolute;inset:30% 0 0}
+.road .zoom{height:100%;clip-path:url(#glass)}
+.road img{height:100%;object-position:center 54%}
+.road a{position:absolute;bottom:3%;left:0;display:flex;align-items:center;min-height:45px;height:5cqw;padding:0 7cqw 0 var(--side);clip-path:polygon(0 0,87% 0,100% 100%,0 100%);background:var(--ink);color:var(--paper);font-size:.83rem;transition:padding-right .3s}
+.road a:hover,.road a:focus-visible{padding-right:9cqw;color:var(--accent)}
+#cabin{grid-template-columns:.64fr 1fr;outline:none}
+.sketches{display:grid;grid-template-columns:1fr 1fr;gap:.8cqw;clip-path:polygon(0 0,88% 0,100% 12%,100% 100%,0 100%)}
+.sketches .zoom:first-child{grid-column:1/-1}
+#passengers,#booking{background:var(--mint)}
+#passengers{padding-block:4cqw;gap:4cqw}
+.passenger{display:grid;grid-template-columns:32% 1fr;gap:2cqw;align-items:center}
+.passenger img{height:100%;max-height:20cqw;object-position:50% 50%}
+.passenger small{margin:.7em 0}
+.passenger p,.rides p,#spec p{font-size:.91rem}
+.interior{display:grid;grid-template-columns:1.6fr 1fr;gap:1.25cqw;border-radius:0 8cqw 8cqw 0;overflow:hidden}
+.interior img,.interior .zoom{height:100%}
+.interior div:first-child img{object-position:right center}
+.interior div:last-child img{object-position:25% center}
+#displays .choices{margin-top:5cqw;gap:2.4cqw}
+#displays .choices button{text-align:left;display:flex;flex-direction:column;font-size:clamp(16px,1.75cqw,36px)}
+.choices img{aspect-ratio:1.8;opacity:.66;transition:opacity .3s}
+.choices button:hover img,.choices [aria-pressed=true] img{opacity:1}
+.choices span{display:flex;align-items:center;padding-block:1.4cqw;gap:1.2cqw}
+.choices em{font-size:3.2cqw;font-weight:300;color:var(--accent)}
+.focus-screen{display:grid;grid-template-columns:1fr .8fr;gap:6cqw;align-items:center;padding-top:3cqw}
+.focus-screen h3{margin-top:1.2cqw}
+.focus-screen small{color:var(--accent)}
+.focus-screen ol{list-style:none;margin:0;padding:0 0 0 2cqw}
+.focus-screen li{position:relative;border-left:1px solid var(--accent);padding:0 0 1.3rem 2rem;line-height:1.45}
+.focus-screen li:last-child{border-color:transparent;padding-bottom:0}
+.focus-screen li::before{position:absolute;content:"";width:11px;height:11px;background:var(--accent);border-radius:50%;left:-6px;top:.4em}
+@keyframes board{from{opacity:.35;transform:translateX(-9px)}}
+.focus-screen li{animation:board .45s both}
+.focus-screen li:nth-child(2){animation-delay:.1s}
+.focus-screen li:nth-child(3){animation-delay:.2s}
+#cabin .story h2:lang(zh){font-size:3.23cqw}
+#booking>figure .zoom{clip-path:polygon(0 0,100% 0,100% 83%,91% 100%,0 100%)}
+.rides{margin-top:5cqw;padding-top:4cqw;border-top:1px solid #20574640;display:grid;grid-template-columns:repeat(4,1fr);gap:4cqw}
+.rides h3{margin-top:1em;font-size:clamp(19px,1.8cqw,37px)}
+.rides p{margin-top:.7em}
+#spec{background:#fafaf6;grid-template-columns:1.8fr .78fr;gap:8cqw}
+#spec small{color:var(--detail)}
+.palette,.lettering{display:grid;grid-template-columns:repeat(5,1fr);margin-block:4cqw;font-size:clamp(10px,.95cqw,16px)}
+.palette span{display:block;height:9cqw;margin-bottom:1em}
+.lettering{grid-template-columns:repeat(3,1fr);margin:1.5cqw 0 3cqw;gap:1.2cqw}
+.lettering svg{display:block;width:100%;margin-bottom:.6em}
+@media(min-width:701px) and (max-width:960px){
+ .cover .copy{top:13%}
+ .cover p{width:42%;font-size:13px}
+ .road{top:35%}
+ .passenger{grid-template-columns:1fr}
+ .passenger img{width:20cqw;height:20cqw}
+}
+@media(max-width:700px){
+ .cover{padding-bottom:0;gap:4.5cqw}
+ .cover .copy{display:contents}
+ .cover h1{font-size:22.7cqw;margin-top:4cqw}
+ .cover .copy p{width:100%;order:0}
+ .road{position:relative;inset:auto;height:76cqw;margin-inline:calc(-1 * var(--side))}
+ .road img{object-position:67% center}
+ .road a{font-size:13px}
+ #passengers{gap:7cqw;padding-block:8cqw}
+ .passenger{align-items:start;gap:4cqw}
+ .passenger img{height:34cqw;max-height:none}
+ .interior{height:59cqw;grid-template-columns:1.15fr 1fr}
+ .interior div{min-width:0}
+ .interior img{height:59cqw}
+ #displays .choices{margin-top:9cqw}
+ #displays .choices button{font-size:14px}
+ .choices span{flex-direction:column;align-items:start;line-height:1.3;padding-block:3cqw}
+ .choices em{font-size:6cqw}
+ .focus-screen{display:flex;flex-direction:column;align-items:stretch;padding-top:6cqw}
+ #cabin .story h2:lang(zh){font-size:clamp(27px,7.4cqw,38px)}
+ .rides{grid-template-columns:1fr 1fr;gap:6cqw;padding-top:8cqw}
+ .palette{margin-block:7cqw;font-size:9px}
+ .palette span{height:17cqw}
+ .lettering{grid-template-columns:1fr;gap:2.8cqw;margin:5cqw 0}
+ .lettering>div{display:flex;align-items:center;gap:4cqw;font-size:13px}
+ .lettering svg{width:52cqw}
+ #spec figure{width:60%;margin:auto}
+}
+#passengers .passenger img{height:auto;width:100%;max-width:200px;max-height:none;aspect-ratio:1;object-fit:contain;border-radius:5%}
+#passengers .avatar-note{grid-column:1/-1;margin-top:0}

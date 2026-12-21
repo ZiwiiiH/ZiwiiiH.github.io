@@ -1,0 +1,55 @@
+/* Shared grid for the approved v3 studies. Each case defines its own image layout. */
+:root{--side:5.35cqw}
+.cover .copy{top:54%;width:40%}
+.cover h1{font-size:11.5cqw;margin:4cqw 0 4.6cqw -.6cqw}
+.cover h1 em{color:var(--display,inherit);margin-left:3.4cqw}
+.cover .art{position:absolute;right:var(--side);width:46%;top:54%;transform:translateY(-50%)}
+.cover .copy p{width:94%}
+.cover .copy p+small{margin-top:3.3cqw}
+.project-credits+section.pair{grid-template-columns:1fr 1.42fr}
+section.pair.image-left,.project-credits+section.pair.image-left{grid-template-columns:1.42fr 1fr}
+section.pair.image-left>.story{grid-column:2}
+section.pair.image-left>figure{grid-column:1;grid-row:1}
+.pair .story h2{font-size:clamp(28px,3.32cqw,72px)}
+#outcome{border-top:1px solid color-mix(in srgb,var(--ink) 17%,transparent)}
+.night small,.night figcaption{color:var(--accent)}
+.cap,.caption{display:block;letter-spacing:.05em;font-size:var(--small)}
+.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3cqw}
+.sequence{position:relative}
+.sequence .choices{margin-top:1.1em}
+.sequence .choices button{font-size:clamp(14px,1.23cqw,24px);text-align:left;padding-block:.75em}
+.sequence .options p{font-size:.9rem;margin-top:1em;min-height:1.65em}
+.sequence .frames>div{transition:opacity .38s,scale .38s}
+.sequence:has([data-choice="0"][aria-pressed=true]) [data-frame]:not([data-frame="0"]),
+.sequence:has([data-choice="1"][aria-pressed=true]) [data-frame]:not([data-frame="1"]),
+.sequence:has([data-choice="2"][aria-pressed=true]) [data-frame]:not([data-frame="2"]){opacity:.78;scale:.94}
+.sequence .frames>div:is(:hover,:focus-within){scale:1!important;opacity:1!important}
+.sequence .frames .zoom{height:100%}
+.spark{pointer-events:none;display:block;position:absolute;font:normal 5.3cqw/1 Georgia,serif;color:var(--star,var(--accent));z-index:1}
+.brackets{pointer-events:none;position:absolute;inset:6%;z-index:1;color:white;--stroke:linear-gradient(currentColor,currentColor);--x:11% 2px;--y:2px 15%;background:
+ var(--stroke) top left/var(--x),var(--stroke) top left/var(--y),var(--stroke) top right/var(--x),var(--stroke) top right/var(--y),
+ var(--stroke) bottom left/var(--x),var(--stroke) bottom left/var(--y),var(--stroke) bottom right/var(--x),var(--stroke) bottom right/var(--y);background-repeat:no-repeat;transition:inset .5s}
+.choices button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.zoom:focus-visible{outline-offset:-4px}
+@media(min-width:701px) and (max-width:960px){
+  .cover .copy{top:55%;width:42%}
+  .cover .copy p{width:100%}
+  .cover h1{margin-block:3cqw}
+  .cover .art{width:43%}
+}
+@media(max-width:700px){
+ .cover{gap:5.8cqw}
+ .cover h1{font-size:22cqw;margin:0 0 0 -.7cqw}
+ .cover .art{position:relative;inset:auto;width:100%;transform:none}
+ .cover .copy p{width:100%}
+ .cover .copy p+small{order:6;margin:0}
+ .pair .story h2{font-size:clamp(27px,7.6cqw,42px)}
+ .spark{font-size:9cqw}
+ .frames{gap:1.65cqw}
+ .sequence .choices button{font-size:13px;line-height:1.5}
+ .sequence .choices span{white-space:normal}
+ .sequence .options p{min-height:3.3em}
+ .case-nav.reading{height:60px;padding-right:4.4vw}
+ .case-nav.reading a{font-size:clamp(10px,2.8vw,14px)}
+ .case-nav.reading .brand{font-size:clamp(15px,4.2vw,20px)}
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN" class="raining">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raining Cat · Ziyu Huang</title>
+<meta name="description" content="我们在 Global Game Jam 做了一款用键盘摸猫的节奏游戏。猫落在哪个键上，玩家就跟着音乐按哪个键。我负责 UI 美术和游戏设计。">
+<link rel="alternate" hreflang="en" href="raining.html">
+<link rel="alternate" hreflang="zh" href="raining-zh.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="case.css">
+<link rel="stylesheet" href="studies.css"><script src="studies.js" defer></script>
+<link rel="stylesheet" href="collection.css"><script src="collection.js" defer></script>
+<link rel="stylesheet" href="raining.css">
+<link rel="stylesheet" href="reading.css">
+<link rel="stylesheet" href="meter.css">
+<link rel="stylesheet" href="pointer.css">
+<script defer src="pointer.js"></script>
+<script src="case.js" defer></script>
+<script src="meter.js" defer></script>
+</head>
+<body>
+
+<nav class="case-nav" aria-label="项目导航">
+  <a class="brand" href="zh.html#intro">黄子瑜</a>
+  <a class="return" data-return href="zh.html#featured"><span aria-hidden="true">←</span> 作品目录</a>
+  <div><a data-language lang="en" href="raining.html" aria-label="English">EN</a><i>/</i><a data-language lang="zh" href="raining-zh.html" aria-label="中文" aria-current="page">CN</a></div>
+</nav>
+<main><section id="top"><div class="stage"><div class="cover">
+      <div class="copy"><small>Global Game Jam　/　UI 美术与游戏设计</small><h1>Raining<em>Cat</em></h1><p>一款用键盘摸猫的节奏游戏。猫咪落在哪个键上，玩家就跟着音乐按哪个键。</p></div>
+      <div class="art cats"><button class="pet" data-pet="0" aria-label="摸摸PAT PAT 型"><img class="" width="306" height="428" src="assets/raining-pat0.png" alt="PAT PAT 型 · 动作 1" fetchpriority="high" decoding="async"></button><button class="pet" data-pet="1" aria-label="摸摸揉面团型"><img class="" width="304" height="324" src="assets/raining-knead0.png" alt="揉面团型 · 动作 1" fetchpriority="high" decoding="async"></button><button class="pet" data-pet="2" aria-label="摸摸慢条斯理型"><img class="" width="234" height="324" src="assets/raining-slow0.png" alt="慢条斯理型 · 动作 1" fetchpriority="high" decoding="async"></button><i class="spark" aria-hidden="true">✦</i><i class="spark" aria-hidden="true">✦</i><i class="spark" aria-hidden="true">✦</i></div><div class="keys" aria-hidden="true"><i class=""></i><i class="black"></i><i class="black"></i><i class=""></i><i class="black"></i><i class="black"></i><i class="black"></i><i class=""></i><i class="black"></i><i class="black"></i><i class=""></i><i class="black"></i><i class="black"></i><i class="black"></i><i class=""></i><i class="black"></i></div></div></div></section>
+    <dl id="credits" class="project-credits" aria-label="角色与分工">
+    <div><dt>我的角色</dt><dd>UI 美术与游戏设计</dd></div>
+    <div><dt>合作形式</dt><dd>Global Game Jam · 团队创作</dd></div>
+    <div><dt>个人贡献</dt><dd>我负责 UI 美术和游戏设计。</dd></div>
+  </dl>
+ <section class="pair" id="play"><div class="story"><small>01　/　游戏规则</small><h2>跟着节拍摸猫</h2><p>这次创作的主题是 TOUCH。我们把电脑键盘画成猫咪的落脚点。猫落下时，跟着音乐按它身下的键。摸对一次加 10 分，错过一次就少一颗心。</p></div><figure><i class="spark" aria-hidden="true">✦</i><button class="zoom " data-full="assets/raining-437.webp" data-caption="跟随节拍按键的教程" aria-label="放大 · 跟随节拍按键的教程" aria-haspopup="dialog"><img class="" width="2000" height="1125" src="assets/raining-437.webp" srcset="assets/raining-437-s.webp 780w, assets/raining-437.webp 2000w" sizes="(max-width: 620px) 100vw, 85vw" alt="跟随节拍按键的教程" loading="lazy" decoding="async"></button><i class="spark" aria-hidden="true">✦</i><figcaption>团队 Demo　/　按键教程</figcaption></figure></section>
+ <section id="poses"><div class="lead pair"><div><small>02　/　节奏与角色原画</small><h2>三只猫，三种节奏</h2></div><p>三只黄猫对应三种节奏。看尾巴上的翅膀、身侧的花纹，或背上的折纸，就能在按键前认出它们。点一下猫，看看它怎么回应触摸。</p></div>
+   <div class="demo"><div class="choices" role="group" aria-label="点击猫咪切换动作"><button data-group="pose" data-choice="0" aria-pressed="true" aria-controls="pose-0"><span class="beat"><i>01</i> 单点</span><span class="cat-poses" data-pose="0"><img class="drawing" width="306" height="428" src="assets/raining-pat0.png" alt="PAT PAT 型 · 动作 1" loading="lazy" decoding="async"><img class="drawing" width="753" height="372" src="assets/raining-pat1.png" alt="PAT PAT 型 · 动作 2" loading="lazy" decoding="async"><img class="drawing" width="593" height="635" src="assets/raining-pat2.png" alt="PAT PAT 型 · 动作 3" loading="lazy" decoding="async"><img class="drawing" width="436" height="665" src="assets/raining-pat3.png" alt="PAT PAT 型 · 动作 4" loading="lazy" decoding="async"><b aria-hidden="true">✦</b></span>
+    <span class="cat-name">PAT PAT 型</span><span class="mark">尾巴上的翅膀</span></button><button data-group="pose" data-choice="1" aria-pressed="false" aria-controls="pose-1"><span class="beat"><i>02</i> 长按</span><span class="cat-poses" data-pose="0"><img class="drawing" width="304" height="324" src="assets/raining-knead0.png" alt="揉面团型 · 动作 1" loading="lazy" decoding="async"><img class="drawing" width="309" height="344" src="assets/raining-knead1.png" alt="揉面团型 · 动作 2" loading="lazy" decoding="async"><img class="drawing" width="276" height="376" src="assets/raining-knead2.png" alt="揉面团型 · 动作 3" loading="lazy" decoding="async"><img class="drawing" width="304" height="358" src="assets/raining-knead3.png" alt="揉面团型 · 动作 4" loading="lazy" decoding="async"><b aria-hidden="true">✦</b></span>
+    <span class="cat-name">揉面团型</span><span class="mark">身侧的花纹</span></button><button data-group="pose" data-choice="2" aria-pressed="false" aria-controls="pose-2"><span class="beat"><i>03</i> 看准时机</span><span class="cat-poses" data-pose="0"><img class="drawing" width="234" height="324" src="assets/raining-slow0.png" alt="慢条斯理型 · 动作 1" loading="lazy" decoding="async"><img class="drawing" width="205" height="330" src="assets/raining-slow1.png" alt="慢条斯理型 · 动作 2" loading="lazy" decoding="async"><img class="drawing" width="239" height="354" src="assets/raining-slow2.png" alt="慢条斯理型 · 动作 3" loading="lazy" decoding="async"><img class="drawing" width="273" height="202" src="assets/raining-slow3.png" alt="慢条斯理型 · 动作 4" loading="lazy" decoding="async"><b aria-hidden="true">✦</b></span>
+    <span class="cat-name">慢条斯理型</span><span class="mark">背上的折纸</span></button></div>
+    <div class="play-note"><small>点击猫咪切换原画动作</small><div class="options" aria-live="polite"><div data-panel id="pose-0" ><p>按一下对应键，带翅膀的尾巴跟着身体一起飞起来。</p></div><div data-panel id="pose-1" hidden><p>按住对应键，看花纹猫从蜷成一团到伸长身体。</p></div><div data-panel id="pose-2" hidden><p>等提示出现再按键，慢悠悠的猫也有自己的节拍。</p></div></div></div>
+   </div>
+ </section>
+ <section class="pair image-left" id="score"><div class="story"><small>03　/　游戏与结算</small><h2>把舞台留给动作</h2><p>游戏时，分数和爱心放在键盘上方，把中间的空间留给猫。一轮结束，结算画面会把其中一个动作放大，和最终得分一起留在纸页上。</p></div><figure><button class="zoom " data-full="assets/raining-438.webp" data-caption="游戏中的键盘画面" aria-label="放大 · 游戏中的键盘画面" aria-haspopup="dialog"><img class="" width="1897" height="1074" src="assets/raining-438.webp" srcset="assets/raining-438-s.webp 780w, assets/raining-438.webp 1897w" sizes="(max-width: 620px) 100vw, 85vw" alt="游戏中的键盘画面" loading="lazy" decoding="async"></button><button class="zoom " data-full="assets/raining-426.webp" data-caption="一轮游戏后的结算画面" aria-label="放大 · 一轮游戏后的结算画面" aria-haspopup="dialog"><img class="" width="1920" height="1080" src="assets/raining-426.webp" srcset="assets/raining-426-s.webp 780w, assets/raining-426.webp 1920w" sizes="(max-width: 620px) 100vw, 85vw" alt="一轮游戏后的结算画面" loading="lazy" decoding="async"></button><figcaption>进行中的键盘与结算画面</figcaption><i class="spark" aria-hidden="true">✦</i></figure></section><section class="closing" id="outcome"><div class="lead pair"><div><small>成果与反思</small><h2>从按键画到结算</h2></div><p>猫的动作会回应玩家的触摸。下一轮测试可以暂时遮住分数，看看玩家能否单凭姿态判断刚才有没有按对。</p></div></section></main>
+<footer>
+  <a data-return href="zh.html#featured">←　全部作品</a>
+  <a data-go class="prev" href="breaking-zh.html"><small>上一个项目</small><span>Breaking News <b aria-hidden="true">↖</b></span></a><a data-go class="next" href="mirror-zh.html"><small>下一个项目</small><span>Black Mirror 黑镜 <b aria-hidden="true">↗</b></span></a>
+</footer>
+<div class="meter case-meter" role="navigation" aria-label="项目章节" inert>
+    <a class="meter-back" href="#top" aria-label="返回项目顶部" title="返回项目顶部"></a>
+    <div class="meter-stoplist" style="--count:5">
+      <div class="meter-rail" role="progressbar" aria-label="项目章节" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="meter-ink" aria-hidden="true">
+          <svg class="meter-tip" viewBox="0 0 100 100">
+            <defs>
+              <radialGradient id="crest-tip" cx="0" cy=".5" r=".32">
+                <stop stop-opacity=".62"/>
+                <stop offset=".42" stop-opacity=".46"/>
+                <stop offset="1" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="100" height="100" fill="url(#crest-tip)"/>
+          </svg>
+        </span>
+      </div>
+      <a class="meter-stop" href="#credits" aria-label="01 角色与分工"><span aria-hidden="true"><i>01</i> 角色与分工</span></a><a class="meter-stop" href="#play" aria-label="02 游戏规则"><span aria-hidden="true"><i>02</i> 游戏规则</span></a><a class="meter-stop" href="#poses" aria-label="03 节奏与动作"><span aria-hidden="true"><i>03</i> 节奏与动作</span></a><a class="meter-stop" href="#score" aria-label="04 游戏结算"><span aria-hidden="true"><i>04</i> 游戏结算</span></a><a class="meter-stop" href="#outcome" aria-label="05 成果与反思"><span aria-hidden="true"><i>05</i> 成果与反思</span></a>
+    </div>
+  </div>
+<dialog aria-label="媒体查看器">
+  <div class="viewer"><div class="image-stage"><img alt=""></div>
+  <div class="tools">
+    <button data-close aria-label="关闭">×</button>
+    <button data-back aria-label="上一张">←</button>
+    <div aria-live="polite"></div>
+    <button data-forward aria-label="下一张">→</button>
+    <button data-magnify aria-label="缩放" aria-pressed="false">＋</button>
+  </div></div>
+</dialog>
+</body></html>

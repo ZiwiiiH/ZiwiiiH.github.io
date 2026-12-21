@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" class="acode">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACODE · Ziyu Huang</title>
+<meta name="description" content="How does an animal woven into Dai brocade live in the wild? I led the concept and visual design and built the AI workflow that generates the patterns. My partner and I made an interactive loom where visitors choose cards, scan a projected pattern to read about the species and take home a print.">
+<link rel="alternate" hreflang="en" href="acode.html">
+<link rel="alternate" hreflang="zh" href="acode-zh.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="case.css">
+
+
+<link rel="stylesheet" href="acode.css">
+<link rel="stylesheet" href="reading.css">
+<link rel="stylesheet" href="meter.css">
+<link rel="stylesheet" href="pointer.css">
+<script defer src="pointer.js"></script>
+<script src="case.js" defer></script>
+<script src="meter.js" defer></script>
+</head>
+<body>
+<script type="application/json" id="origins">{"masters":{"id":"masters","award":false,"education":true,"intro":"For my master’s in science communication at Tsinghua, I used an interactive loom to tell stories about endangered species.","photos":[],"prev":{"url":"odyssey.html?via=bachelors","title":"Academy of Arts & Design, Tsinghua University"},"next":{"url":"odyssey.html?via=innovation","title":"Tsinghua Disruptive Innovation Talent Training Program"}}}</script>
+<nav class="case-nav" aria-label="Project navigation">
+  <a class="brand" href="index.html#intro">Ziyu Huang</a>
+  <a class="return" data-return href="index.html#featured"><span aria-hidden="true">←</span> Projects</a>
+  <div><a data-language lang="en" href="acode.html" aria-label="English" aria-current="page">EN</a><i>/</i><a data-language lang="zh" href="acode-zh.html" aria-label="中文">CN</a></div>
+</nav>
+<main>
+<svg class="defs" aria-hidden="true">
+  <clipPath id="loom-edge" clipPathUnits="objectBoundingBox"><path transform="scale(.003247 .001055) translate(-525 -103)" d="M525 103H754V147H785V175H809V205H833V244H806V275H781V299H752V329H726V356H751V386H779V415H807V440H833V485H805V512H780V537H755V563H729V590H755V619H780V644H808V670H833V713H807V741H781V768H756V795H730V819H756V844H782V872H806V901H833V942H806V968H779V996H754V1021H729V1050H525Z"/></clipPath>
+  <clipPath id="loom-type" clipPathUnits="objectBoundingBox"><path transform="scale(.00156 .00105) translate(0 -100)" d="M0 100H564V148H590V177H617V205H641V248H616V275H590V303H565V332H539V359H564V387H565V415H577V440H590V482H577V513H565V540H552V566H538V591H564V620H590V648H616V675H641V718H615V745H589V772H564V801H538V827H564V853H564V880H577V906H590V948H577V977H565V1001H552V1027H538V1052H0Z"/></clipPath>
+  <clipPath id="loom-mobile" clipPathUnits="objectBoundingBox"><path transform="scale(.00645 .002119) translate(0 -263)" d="M0 263H155V288H143V300H131V312H119V324H107V349H119V361H131V373H143V385H155V415H143V427H131V439H119V451H107V469H119V481H131V493H143V505H155V539H143V551H131V563H119V575H107V594H119V606H131V618H143V630H155V665H143V677H131V689H119V701H107V723H119V735H0Z"/></clipPath>
+</svg>
+<section id="top" class="ac-intro">
+  <div class="ac-title">
+    <small>Interactive Installation</small>
+    <h1>ACODE <span>司南</span></h1>
+  </div>
+  <div class="hall"><img class="" width="1800" height="1200" src="assets/acode-156.webp" srcset="assets/acode-156-s.webp 780w, assets/acode-156.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="Installation view" fetchpriority="high" decoding="async">
+    <div class="brocade"><div data-parallax="44"><img class="" width="1100" height="1010" src="assets/acode-115.webp" srcset="assets/acode-115-s.webp 780w, assets/acode-115.webp 1100w" sizes="(max-width: 620px) 100vw, 85vw" alt="Asian golden cat in amber" fetchpriority="high" decoding="async"><img class="" width="1100" height="1010" src="assets/acode-115.webp" srcset="assets/acode-115-s.webp 780w, assets/acode-115.webp 1100w" sizes="(max-width: 620px) 100vw, 85vw" alt="Asian golden cat in amber" fetchpriority="high" decoding="async"></div></div>
+    <small>Installation view</small>
+  </div>
+  <div class="ac-lead">
+    <h2>A wild cat,<em>woven in.</em></h2>
+    <p>Visitors weave a species into a Dai brocade projection with three cards, then scan the pattern to learn how it lives in the wild.</p>
+    <button data-play class="ac-watch" aria-haspopup="dialog" aria-label="ACODE installation demo">
+      <i aria-hidden="true"></i>Play installation demo<span>01:38</span>
+    </button>
+  </div>
+  <small class="date">2026.04 <span> / Dai brocade</span></small>
+</section>
+<dl id="credits" class="project-credits" aria-label="Role &amp; Collaboration">
+    <div><dt>My role</dt><dd>Creative &amp; visual design lead</dd></div>
+    <div><dt>Collaboration</dt><dd>Two-person team</dd></div>
+    <div><dt>My contribution</dt><dd>I led the concept and visual design, built the AI workflow for generating Dai brocade patterns and programmed the hardware with AI assistance. My partner and I built the interactive loom together.</dd></div>
+  </dl>
+<section id="cards">
+  <div class="pair">
+    <div><small class="mark">The cards</small>
+    <h2>Three cards,<em>one weave.</em></h2>
+    <p>Visitors might recognise the cat woven into a textile without knowing what threatens it. We designed three sets of cards for choosing a species, a palette and a pattern. Placing them on the sensor produces this projection of an Asian golden cat.</p></div>
+    <div class="deck"><figure><button class="zoom " data-full="assets/acode-97.webp" data-caption="Asian golden cat" aria-label="Enlarge · Asian golden cat" aria-haspopup="dialog"><img class="" width="1100" height="1100" src="assets/acode-97.webp" srcset="assets/acode-97-s.webp 780w, assets/acode-97.webp 1100w" sizes="(max-width: 620px) 100vw, 85vw" alt="Asian golden cat" loading="lazy" decoding="async"></button>
+      <figcaption><small>01　/　Species</small>Asian golden cat</figcaption></figure><figure><button class="zoom " data-full="assets/acode-100.webp" data-caption="Fire" aria-label="Enlarge · Fire" aria-haspopup="dialog"><img class="" width="1004" height="591" src="assets/acode-100.webp" srcset="assets/acode-100-s.webp 780w, assets/acode-100.webp 1004w" sizes="(max-width: 620px) 100vw, 85vw" alt="Fire" loading="lazy" decoding="async"></button>
+      <figcaption><small>02　/　Palette</small>Fire</figcaption></figure><figure><button class="zoom " data-full="assets/acode-106.webp" data-caption="Diamond" aria-label="Enlarge · Diamond" aria-haspopup="dialog"><img class="" width="1100" height="1062" src="assets/acode-106.webp" srcset="assets/acode-106-s.webp 780w, assets/acode-106.webp 1100w" sizes="(max-width: 620px) 100vw, 85vw" alt="Diamond" loading="lazy" decoding="async"></button>
+      <figcaption><small>03　/　Ground</small>Diamond</figcaption></figure></div>
+  </div>
+  <div class="sensor"><button class="zoom " data-full="assets/acode-112.webp" data-caption="The sensor and cards on the loom" aria-label="Enlarge · The sensor and cards on the loom" aria-haspopup="dialog"><img class="" width="1800" height="1200" src="assets/acode-112.webp" srcset="assets/acode-112-s.webp 780w, assets/acode-112.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="The sensor and cards on the loom" loading="lazy" decoding="async"></button><small>Loom / Sensor area</small></div>
+</section>
+<section id="motif" class="paper">
+  <div class="pair">
+    <div><small class="mark">Motif study</small>
+      <h2>A cat,<em>one stitch at a time.</em></h2></div>
+    <p>We traced the outlines in Dai brocade and looked at how its motifs repeat. The cat’s arched tail and pointed ears fit the same grid as the stepped diamonds around it.</p>
+  </div>
+  <div class="drawing">
+    <figure class="tracing"><button class="zoom " data-full="assets/acode-145.webp" data-caption="Tracing the silhouette" aria-label="Enlarge · Tracing the silhouette" aria-haspopup="dialog"><img class="" width="1075" height="768" src="assets/acode-145.webp" srcset="assets/acode-145-s.webp 780w, assets/acode-145.webp 1075w" sizes="(max-width: 620px) 100vw, 85vw" alt="Tracing the silhouette" loading="lazy" decoding="async"></button><figcaption>01   /   Tracing the silhouette</figcaption></figure>
+    <span aria-hidden="true"></span>
+    <figure class="diamond"><button class="zoom " data-full="assets/acode-106.webp" data-caption="Diamond" aria-label="Enlarge · Diamond" aria-haspopup="dialog"><img class="" width="1100" height="1062" src="assets/acode-106.webp" srcset="assets/acode-106-s.webp 780w, assets/acode-106.webp 1100w" sizes="(max-width: 620px) 100vw, 85vw" alt="Diamond" loading="lazy" decoding="async"></button><figcaption>02   /   The repeating diamond</figcaption></figure>
+  </div>
+  <div class="repeat"><em>03</em><h3>A repeating pair.</h3><p>The cards supply the subject, colours and pattern for image generation. In the finished repeat, the golden cat and the code sit in alternating diamonds.</p></div>
+  <div class="samples">
+    <small>Explore the patterns</small>
+    <button data-sample="115" aria-pressed="true" aria-label="Asian golden cat in amber"><img class="" width="1100" height="1010" src="assets/acode-115.webp" srcset="assets/acode-115-s.webp 780w, assets/acode-115.webp 1100w" sizes="(max-width: 620px) 100vw, 85vw" alt="Asian golden cat in amber" loading="lazy" decoding="async"></button><button data-sample="116" aria-pressed="false" aria-label="Asian golden cat in green"><img class="" width="1100" height="1009" src="assets/acode-116.webp" srcset="assets/acode-116-s.webp 780w, assets/acode-116.webp 1100w" sizes="(max-width: 620px) 100vw, 85vw" alt="Asian golden cat in green" loading="lazy" decoding="async"></button><button data-sample="114" aria-pressed="false" aria-label="Asian golden cat in magenta"><img class="" width="1100" height="1009" src="assets/acode-114.webp" srcset="assets/acode-114-s.webp 780w, assets/acode-114.webp 1100w" sizes="(max-width: 620px) 100vw, 85vw" alt="Asian golden cat in magenta" loading="lazy" decoding="async"></button><button data-sample="113" aria-pressed="false" aria-label="Bengal slow loris"><img class="" width="1100" height="991" src="assets/acode-113.webp" srcset="assets/acode-113-s.webp 780w, assets/acode-113.webp 1100w" sizes="(max-width: 620px) 100vw, 85vw" alt="Bengal slow loris" loading="lazy" decoding="async"></button><button data-sample="117" aria-pressed="false" aria-label="Asian elephant in pink"><img class="" width="1100" height="1048" src="assets/acode-117.webp" srcset="assets/acode-117-s.webp 780w, assets/acode-117.webp 1100w" sizes="(max-width: 620px) 100vw, 85vw" alt="Asian elephant in pink" loading="lazy" decoding="async"></button><button data-sample="118" aria-pressed="false" aria-label="Asian elephant in red"><img class="" width="1100" height="1049" src="assets/acode-118.webp" srcset="assets/acode-118-s.webp 780w, assets/acode-118.webp 1100w" sizes="(max-width: 620px) 100vw, 85vw" alt="Asian elephant in red" loading="lazy" decoding="async"></button>
+    <output aria-live="polite">Asian golden cat in amber</output>
+  </div>
+  <div class="sample-detail" aria-hidden="true" hidden></div>
+</section>
+<section id="projection">
+  <div class="projector">
+    <figure class="fabric"><button class="zoom " data-full="assets/acode-77.webp" data-caption="Projection on fabric" aria-label="Enlarge · Projection on fabric" aria-haspopup="dialog"><img class="" width="1734" height="2600" src="assets/acode-77.webp" srcset="assets/acode-77-s.webp 780w, assets/acode-77.webp 1734w" sizes="(max-width: 620px) 100vw, 85vw" alt="Projection on fabric" loading="lazy" decoding="async"></button><figcaption>01   /   Projection on fabric</figcaption></figure>
+    <div class="warp"><button class="zoom strip" data-full="assets/acode-152.webp" data-caption="Digital pattern" aria-label="Enlarge · Digital pattern" aria-haspopup="dialog"><img class="weaving" width="1088" height="2600" src="assets/acode-152.webp" srcset="assets/acode-152-s.webp 780w, assets/acode-152.webp 1088w" sizes="(max-width: 620px) 100vw, 85vw" alt="Digital pattern" loading="lazy" decoding="async"></button></div>
+  </div>
+  <div class="weft">
+    <small class="mark">The projection</small>
+    <h2>From palm<em>to wall.</em></h2>
+    <p>As the cards reach the sensor, the image begins to build. Light moves up a hanging length of fabric, one row at a time. You look up from the small cards to see the same animal at the scale of the room.</p>
+    <div class="embroidery"></div>
+    <small>02　/　Digital pattern</small>
+  </div>
+</section>
+<section id="code" class="paper">
+  <div class="pair">
+    <div>
+      <small class="mark">Reading the pattern</small>
+      <h2>Can a phone<em>read the weave?</em></h2>
+      <p>When we drew the motif through the code, similar tones and distorted shapes slowed recognition. We kept the finder patterns distinct and moved more of the decoration to the border.</p>
+      <div class="tests"><button class="zoom " data-full="assets/acode-126.webp" data-caption="Code study I" aria-label="Enlarge · Code study I" aria-haspopup="dialog"><img class="" width="1152" height="1152" src="assets/acode-126.webp" srcset="assets/acode-126-s.webp 780w, assets/acode-126.webp 1152w" sizes="(max-width: 620px) 100vw, 85vw" alt="Code study I" loading="lazy" decoding="async"></button><button class="zoom " data-full="assets/acode-129.webp" data-caption="Code study II" aria-label="Enlarge · Code study II" aria-haspopup="dialog"><img class="" width="1152" height="1152" src="assets/acode-129.webp" srcset="assets/acode-129-s.webp 780w, assets/acode-129.webp 1152w" sizes="(max-width: 620px) 100vw, 85vw" alt="Code study II" loading="lazy" decoding="async"></button><button class="zoom " data-full="assets/acode-130.webp" data-caption="Code study III" aria-label="Enlarge · Code study III" aria-haspopup="dialog"><img class="" width="1152" height="1152" src="assets/acode-130.webp" srcset="assets/acode-130-s.webp 780w, assets/acode-130.webp 1152w" sizes="(max-width: 620px) 100vw, 85vw" alt="Code study III" loading="lazy" decoding="async"></button></div>
+      <small>Code studies  /  Colour and shape</small>
+    </div>
+    <figure class="specimen"><button class="zoom " data-full="assets/acode-150.webp" data-caption="Asian golden cat code study" aria-label="Enlarge · Asian golden cat code study" aria-haspopup="dialog"><img class="" width="1800" height="1800" src="assets/acode-150.webp" srcset="assets/acode-150-s.webp 780w, assets/acode-150.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="Asian golden cat code study" loading="lazy" decoding="async"></button><figcaption>Asian golden cat code study</figcaption></figure>
+  </div>
+  <div class="range">
+    <button class="zoom " data-full="assets/acode-149.webp" data-caption="Asian golden cat, IUCN Red List archive" aria-label="Enlarge · Asian golden cat, IUCN Red List archive" aria-haspopup="dialog"><img class="" width="1800" height="886" src="assets/acode-149.webp" srcset="assets/acode-149-s.webp 780w, assets/acode-149.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="Asian golden cat, IUCN Red List archive" loading="lazy" decoding="async"></button><div><h3>Back to the wild.</h3><p>The code is designed to open the species entry on the IUCN Red List. For the Asian golden cat, the range map puts the animal back in its habitat.</p></div>
+  </div>
+</section>
+<section id="print">
+  <button class="zoom " data-full="assets/acode-153.webp" data-caption="Bluetooth printer" aria-label="Enlarge · Bluetooth printer" aria-haspopup="dialog"><img class="" width="771" height="1062" src="assets/acode-153.webp" alt="Bluetooth printer" loading="lazy" decoding="async"></button><button class="zoom " data-full="assets/acode-120.webp" data-caption="A printed souvenir" aria-label="Enlarge · A printed souvenir" aria-haspopup="dialog"><img class="" width="1200" height="1800" src="assets/acode-120.webp" srcset="assets/acode-120-s.webp 780w, assets/acode-120.webp 1200w" sizes="(max-width: 620px) 100vw, 85vw" alt="A printed souvenir" loading="lazy" decoding="async"></button>
+  <div class="receipt"><small class="mark">The keepsake</small>
+    <h2>Take the<em>pattern home.</em></h2>
+    <p>Visitors can take home the printed pattern and scan it again. That made the readability of a small printed code just as important to us as the clarity of the cat on the projection.</p><div class="embroidery"></div>
+  </div>
+</section>
+<section id="poster">
+  <div>
+    <small class="mark">Project poster</small>
+    <h2>From a pattern <em>to a species profile.</em></h2>
+    <p>I built a workflow that uses Stable Diffusion to generate brocade patterns and ControlNet to preserve the structure of the code. The poster traces the process from the three cards to the printed receipt, then explores how the same pattern might live on in everyday objects.</p>
+    <button data-play class="ac-watch" aria-haspopup="dialog">
+      <i aria-hidden="true"></i>Play installation demo<span>01:38</span>
+    </button>
+  </div>
+  <figure class="board"><button class="zoom " data-full="assets/acode-poster.webp" data-caption="ACODE project poster in Chinese, showing the design process and proposed applications" aria-label="Enlarge · ACODE project poster in Chinese, showing the design process and proposed applications" aria-haspopup="dialog"><img class="" width="1812" height="2559" src="assets/acode-poster.webp" srcset="assets/acode-poster-s.webp 780w, assets/acode-poster.webp 1812w" sizes="(max-width: 620px) 100vw, 85vw" alt="ACODE project poster in Chinese, showing the design process and proposed applications" loading="lazy" decoding="async"></button><figcaption>View full poster in Chinese  ↗</figcaption></figure>
+</section></main>
+<footer>
+  <a data-return href="index.html#featured">←　All projects</a>
+  <a data-go class="prev" href="focusbot.html"><small>Previous project</small><span>FocusBot <b aria-hidden="true">↖</b></span></a><a data-go class="next" href="compute.html"><small>Next project</small><span>Infinigence AI <b aria-hidden="true">↗</b></span></a>
+</footer>
+<div class="meter case-meter" role="navigation" aria-label="Project chapters" inert>
+    <a class="meter-back" href="#top" aria-label="Back to top" title="Back to top"></a>
+    <div class="meter-stoplist" style="--count:7">
+      <div class="meter-rail" role="progressbar" aria-label="Project chapters" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="meter-ink" aria-hidden="true">
+          <svg class="meter-tip" viewBox="0 0 100 100">
+            <defs>
+              <radialGradient id="crest-tip" cx="0" cy=".5" r=".32">
+                <stop stop-opacity=".62"/>
+                <stop offset=".42" stop-opacity=".46"/>
+                <stop offset="1" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="100" height="100" fill="url(#crest-tip)"/>
+          </svg>
+        </span>
+      </div>
+      <a class="meter-stop" href="#credits" aria-label="01 Role &amp; collaboration"><span aria-hidden="true"><i>01</i> Role &amp; collaboration</span></a><a class="meter-stop" href="#cards" aria-label="02 The cards"><span aria-hidden="true"><i>02</i> The cards</span></a><a class="meter-stop" href="#motif" aria-label="03 Motif design"><span aria-hidden="true"><i>03</i> Motif design</span></a><a class="meter-stop" href="#projection" aria-label="04 Projection"><span aria-hidden="true"><i>04</i> Projection</span></a><a class="meter-stop" href="#code" aria-label="05 Scan tests"><span aria-hidden="true"><i>05</i> Scan tests</span></a><a class="meter-stop" href="#print" aria-label="06 Printed sample"><span aria-hidden="true"><i>06</i> Printed sample</span></a><a class="meter-stop" href="#poster" aria-label="07 Species poster"><span aria-hidden="true"><i>07</i> Species poster</span></a>
+    </div>
+  </div>
+<dialog aria-label="Media viewer">
+  <div class="viewer"><div class="image-stage"><img alt=""></div><video controls preload="none" playsinline data-file="assets/acode-film.mp4" aria-label="ACODE installation demo"></video>
+    <script type="application/json" id="captions">[[0.7,6.4,"司南 · 把濒危物种织进傣锦","ACODE · A digital brocade for endangered species."],[7,12.3,"织机前摆着三组卡片。","Three sets of cards sit in front of the loom."],[13,17.3,"织带在展厅里垂下。","A strip of brocade hangs in the exhibition space."],[18,24.3,"先选物种，亚洲金猫出现在投影中。","Choose a species. The Asian golden cat appears."],[24.4,31.1,"放入色彩卡，选定一组配色。","Place the colour card to set the palette."],[31.5,38.3,"再放入一张底纹卡。","Add a card for the background motif."],[39.4,46.9,"图案从织物底部向上铺开。","The pattern rises from the foot of the fabric."],[47.6,53.5,"用手机扫描织带中的图形码。","Scan the code in the projected pattern."],[54,60.5,"打开 IUCN 红色名录中的亚洲金猫档案。","The IUCN Red List opens to the Asian golden cat."],[61.1,70.7,"桌上的打印机印出一张小票。","A small printer on the table prints a receipt."],[72,80,"撕下小票，带走这组纹样。","Tear off the receipt and take the pattern home."],[81,90.6,"再扫一次，纸上的码也能打开物种档案。","Scan the printed code to revisit the species profile."]]</script>
+  <div class="tools">
+    <button data-close aria-label="Close">×</button>
+    <button data-back aria-label="Previous image">←</button>
+    <div aria-live="polite"></div>
+    <button data-forward aria-label="Next image">→</button>
+    <button data-magnify aria-label="Zoom" aria-pressed="false">＋</button>
+  </div></div>
+</dialog>
+</body></html>

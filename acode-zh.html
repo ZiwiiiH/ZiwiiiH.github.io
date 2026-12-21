@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN" class="acode">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACODE 司南 · Ziyu Huang</title>
+<meta name="description" content="傣锦里的动物在野外过得怎么样？我主导创意与视觉设计，搭建生成纹样的 AI 工作流，和搭档一起制作了一台交互织机。观众选卡生成织锦投影，扫码就能查看物种档案，还可以带走一张印有纹样的小票。">
+<link rel="alternate" hreflang="en" href="acode.html">
+<link rel="alternate" hreflang="zh" href="acode-zh.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="case.css">
+
+
+<link rel="stylesheet" href="acode.css">
+<link rel="stylesheet" href="reading.css">
+<link rel="stylesheet" href="meter.css">
+<link rel="stylesheet" href="pointer.css">
+<script defer src="pointer.js"></script>
+<script src="case.js" defer></script>
+<script src="meter.js" defer></script>
+</head>
+<body>
+<script type="application/json" id="origins">{"masters":{"id":"masters","award":false,"education":true,"intro":"在清华读科普硕士期间，我尝试用交互织机讲述濒危动物的故事。","photos":[],"prev":{"url":"odyssey-zh.html?via=bachelors","title":"清华大学美术学院"},"next":{"url":"odyssey-zh.html?via=innovation","title":"清华大学颠覆性人才创新培养项目"}}}</script>
+<nav class="case-nav" aria-label="项目导航">
+  <a class="brand" href="zh.html#intro">黄子瑜</a>
+  <a class="return" data-return href="zh.html#featured"><span aria-hidden="true">←</span> 作品目录</a>
+  <div><a data-language lang="en" href="acode.html" aria-label="English">EN</a><i>/</i><a data-language lang="zh" href="acode-zh.html" aria-label="中文" aria-current="page">CN</a></div>
+</nav>
+<main>
+<svg class="defs" aria-hidden="true">
+  <clipPath id="loom-edge" clipPathUnits="objectBoundingBox"><path transform="scale(.003247 .001055) translate(-525 -103)" d="M525 103H754V147H785V175H809V205H833V244H806V275H781V299H752V329H726V356H751V386H779V415H807V440H833V485H805V512H780V537H755V563H729V590H755V619H780V644H808V670H833V713H807V741H781V768H756V795H730V819H756V844H782V872H806V901H833V942H806V968H779V996H754V1021H729V1050H525Z"/></clipPath>
+  <clipPath id="loom-type" clipPathUnits="objectBoundingBox"><path transform="scale(.00156 .00105) translate(0 -100)" d="M0 100H564V148H590V177H617V205H641V248H616V275H590V303H565V332H539V359H564V387H565V415H577V440H590V482H577V513H565V540H552V566H538V591H564V620H590V648H616V675H641V718H615V745H589V772H564V801H538V827H564V853H564V880H577V906H590V948H577V977H565V1001H552V1027H538V1052H0Z"/></clipPath>
+  <clipPath id="loom-mobile" clipPathUnits="objectBoundingBox"><path transform="scale(.00645 .002119) translate(0 -263)" d="M0 263H155V288H143V300H131V312H119V324H107V349H119V361H131V373H143V385H155V415H143V427H131V439H119V451H107V469H119V481H131V493H143V505H155V539H143V551H131V563H119V575H107V594H119V606H131V618H143V630H155V665H143V677H131V689H119V701H107V723H119V735H0Z"/></clipPath>
+</svg>
+<section id="top" class="ac-intro">
+  <div class="ac-title">
+    <small>Interactive Installation</small>
+    <h1>司南 <span>ACODE</span></h1>
+  </div>
+  <div class="hall"><img class="" width="1800" height="1200" src="assets/acode-156.webp" srcset="assets/acode-156-s.webp 780w, assets/acode-156.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="展览现场" fetchpriority="high" decoding="async">
+    <div class="brocade"><div data-parallax="44"><img class="" width="1100" height="1010" src="assets/acode-115.webp" srcset="assets/acode-115-s.webp 780w, assets/acode-115.webp 1100w" sizes="(max-width: 620px) 100vw, 85vw" alt="金橙色亚洲金猫" fetchpriority="high" decoding="async"><img class="" width="1100" height="1010" src="assets/acode-115.webp" srcset="assets/acode-115-s.webp 780w, assets/acode-115.webp 1100w" sizes="(max-width: 620px) 100vw, 85vw" alt="金橙色亚洲金猫" fetchpriority="high" decoding="async"></div></div>
+    <small>展览现场</small>
+  </div>
+  <div class="ac-lead">
+    <h2>把亚洲金猫<em>织进傣锦。</em></h2>
+    <p>观众选卡生成傣锦纹样，再扫码了解纹样中动物的野外生存现状。</p>
+    <button data-play class="ac-watch" aria-haspopup="dialog" aria-label="司南装置演示">
+      <i aria-hidden="true"></i>播放装置演示<span>01:38</span>
+    </button>
+  </div>
+  <small class="date">2026.04 <span> / 交互展示设计研究</span></small>
+</section>
+<dl id="credits" class="project-credits" aria-label="角色与分工">
+    <div><dt>我的角色</dt><dd>创意与视觉设计主导</dd></div>
+    <div><dt>合作形式</dt><dd>双人项目</dd></div>
+    <div><dt>个人贡献</dt><dd>我主导创意和视觉设计，搭建了生成傣锦纹样的 AI 工作流，在 AI 辅助下完成硬件编程，并和搭档一起制作交互织机。</dd></div>
+  </dl>
+<section id="cards">
+  <div class="pair">
+    <div><small class="mark">桌面选卡</small>
+    <h2>三张卡，<em>一幅织锦。</em></h2>
+    <p>在展厅里，观众能认出织物上的动物，却不一定了解它的生存处境。我们把选物种、配色、挑底纹做成三个动手参与的步骤。把卡放进感应区，织机就会投出这只亚洲金猫。</p></div>
+    <div class="deck"><figure><button class="zoom " data-full="assets/acode-97.webp" data-caption="亚洲金猫" aria-label="放大 · 亚洲金猫" aria-haspopup="dialog"><img class="" width="1100" height="1100" src="assets/acode-97.webp" srcset="assets/acode-97-s.webp 780w, assets/acode-97.webp 1100w" sizes="(max-width: 620px) 100vw, 85vw" alt="亚洲金猫" loading="lazy" decoding="async"></button>
+      <figcaption><small>01　/　生物卡</small>亚洲金猫</figcaption></figure><figure><button class="zoom " data-full="assets/acode-100.webp" data-caption="火热" aria-label="放大 · 火热" aria-haspopup="dialog"><img class="" width="1004" height="591" src="assets/acode-100.webp" srcset="assets/acode-100-s.webp 780w, assets/acode-100.webp 1004w" sizes="(max-width: 620px) 100vw, 85vw" alt="火热" loading="lazy" decoding="async"></button>
+      <figcaption><small>02　/　色彩卡</small>火热</figcaption></figure><figure><button class="zoom " data-full="assets/acode-106.webp" data-caption="绕线板纹" aria-label="放大 · 绕线板纹" aria-haspopup="dialog"><img class="" width="1100" height="1062" src="assets/acode-106.webp" srcset="assets/acode-106-s.webp 780w, assets/acode-106.webp 1100w" sizes="(max-width: 620px) 100vw, 85vw" alt="绕线板纹" loading="lazy" decoding="async"></button>
+      <figcaption><small>03　/　底纹卡</small>绕线板纹</figcaption></figure></div>
+  </div>
+  <div class="sensor"><button class="zoom " data-full="assets/acode-112.webp" data-caption="织机感应区与卡片" aria-label="放大 · 织机感应区与卡片" aria-haspopup="dialog"><img class="" width="1800" height="1200" src="assets/acode-112.webp" srcset="assets/acode-112-s.webp 780w, assets/acode-112.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="织机感应区与卡片" loading="lazy" decoding="async"></button><small>织机 / 感应区</small></div>
+</section>
+<section id="motif" class="paper">
+  <div class="pair">
+    <div><small class="mark">纹样研究</small>
+      <h2>一格一格，<em>画出一只金猫。</em></h2></div>
+    <p>我们描摹傣锦中的图案，观察一组纹样怎样重复、相接。把金猫尖尖的耳朵、上卷的尾巴拆成一格格色块，轮廓便能和周围的菱形底纹接在一起。</p>
+  </div>
+  <div class="drawing">
+    <figure class="tracing"><button class="zoom " data-full="assets/acode-145.webp" data-caption="提取金猫轮廓" aria-label="放大 · 提取金猫轮廓" aria-haspopup="dialog"><img class="" width="1075" height="768" src="assets/acode-145.webp" srcset="assets/acode-145-s.webp 780w, assets/acode-145.webp 1075w" sizes="(max-width: 620px) 100vw, 85vw" alt="提取金猫轮廓" loading="lazy" decoding="async"></button><figcaption>01   /   提取金猫轮廓</figcaption></figure>
+    <span aria-hidden="true"></span>
+    <figure class="diamond"><button class="zoom " data-full="assets/acode-106.webp" data-caption="绕线板纹" aria-label="放大 · 绕线板纹" aria-haspopup="dialog"><img class="" width="1100" height="1062" src="assets/acode-106.webp" srcset="assets/acode-106-s.webp 780w, assets/acode-106.webp 1100w" sizes="(max-width: 620px) 100vw, 85vw" alt="绕线板纹" loading="lazy" decoding="async"></button><figcaption>02   /   绕线板纹的重复结构</figcaption></figure>
+  </div>
+  <div class="repeat"><em>03</em><h3>两个菱形，一组循环。</h3><p>三张卡分别为图像生成提供主体、色彩和底纹。金猫和图形码各占一个菱形，上下交替，连成一条可以不断延伸的织带。</p></div>
+  <div class="samples">
+    <small>查看纹样变化</small>
+    <button data-sample="115" aria-pressed="true" aria-label="金橙色亚洲金猫"><img class="" width="1100" height="1010" src="assets/acode-115.webp" srcset="assets/acode-115-s.webp 780w, assets/acode-115.webp 1100w" sizes="(max-width: 620px) 100vw, 85vw" alt="金橙色亚洲金猫" loading="lazy" decoding="async"></button><button data-sample="116" aria-pressed="false" aria-label="绿色亚洲金猫"><img class="" width="1100" height="1009" src="assets/acode-116.webp" srcset="assets/acode-116-s.webp 780w, assets/acode-116.webp 1100w" sizes="(max-width: 620px) 100vw, 85vw" alt="绿色亚洲金猫" loading="lazy" decoding="async"></button><button data-sample="114" aria-pressed="false" aria-label="紫红色亚洲金猫"><img class="" width="1100" height="1009" src="assets/acode-114.webp" srcset="assets/acode-114-s.webp 780w, assets/acode-114.webp 1100w" sizes="(max-width: 620px) 100vw, 85vw" alt="紫红色亚洲金猫" loading="lazy" decoding="async"></button><button data-sample="113" aria-pressed="false" aria-label="孟加拉懒猴"><img class="" width="1100" height="991" src="assets/acode-113.webp" srcset="assets/acode-113-s.webp 780w, assets/acode-113.webp 1100w" sizes="(max-width: 620px) 100vw, 85vw" alt="孟加拉懒猴" loading="lazy" decoding="async"></button><button data-sample="117" aria-pressed="false" aria-label="粉色亚洲象"><img class="" width="1100" height="1048" src="assets/acode-117.webp" srcset="assets/acode-117-s.webp 780w, assets/acode-117.webp 1100w" sizes="(max-width: 620px) 100vw, 85vw" alt="粉色亚洲象" loading="lazy" decoding="async"></button><button data-sample="118" aria-pressed="false" aria-label="红色亚洲象"><img class="" width="1100" height="1049" src="assets/acode-118.webp" srcset="assets/acode-118-s.webp 780w, assets/acode-118.webp 1100w" sizes="(max-width: 620px) 100vw, 85vw" alt="红色亚洲象" loading="lazy" decoding="async"></button>
+    <output aria-live="polite">金橙色亚洲金猫</output>
+  </div>
+  <div class="sample-detail" aria-hidden="true" hidden></div>
+</section>
+<section id="projection">
+  <div class="projector">
+    <figure class="fabric"><button class="zoom " data-full="assets/acode-77.webp" data-caption="织物上的投影" aria-label="放大 · 织物上的投影" aria-haspopup="dialog"><img class="" width="1734" height="2600" src="assets/acode-77.webp" srcset="assets/acode-77-s.webp 780w, assets/acode-77.webp 1734w" sizes="(max-width: 620px) 100vw, 85vw" alt="织物上的投影" loading="lazy" decoding="async"></button><figcaption>01   /   织物上的投影</figcaption></figure>
+    <div class="warp"><button class="zoom strip" data-full="assets/acode-152.webp" data-caption="数字织带" aria-label="放大 · 数字织带" aria-haspopup="dialog"><img class="weaving" width="1088" height="2600" src="assets/acode-152.webp" srcset="assets/acode-152-s.webp 780w, assets/acode-152.webp 1088w" sizes="(max-width: 620px) 100vw, 85vw" alt="数字织带" loading="lazy" decoding="async"></button></div>
+  </div>
+  <div class="weft">
+    <small class="mark">织锦投影</small>
+    <h2>从手心，<em>到长卷。</em></h2>
+    <p>卡片放定，图案开始合成。投影沿垂下的织物一行行向上铺开，模拟织机的动作。观众从桌面抬起头，刚才托在掌心的金猫，已经出现在面前的长卷上。</p>
+    <div class="embroidery"></div>
+    <small>02　/　数字织带</small>
+  </div>
+</section>
+<section id="code" class="paper">
+  <div class="pair">
+    <div>
+      <small class="mark">识别实验</small>
+      <h2>纹样再复杂，<em>手机还读得懂吗？</em></h2>
+      <p>我们试着把花纹织进码里。两种颜色太接近，或图形变形太多，手机读起来就慢。于是我们保留定位图案的明暗关系，把更多装饰移到外框。</p>
+      <div class="tests"><button class="zoom " data-full="assets/acode-126.webp" data-caption="图形码试验一" aria-label="放大 · 图形码试验一" aria-haspopup="dialog"><img class="" width="1152" height="1152" src="assets/acode-126.webp" srcset="assets/acode-126-s.webp 780w, assets/acode-126.webp 1152w" sizes="(max-width: 620px) 100vw, 85vw" alt="图形码试验一" loading="lazy" decoding="async"></button><button class="zoom " data-full="assets/acode-129.webp" data-caption="图形码试验二" aria-label="放大 · 图形码试验二" aria-haspopup="dialog"><img class="" width="1152" height="1152" src="assets/acode-129.webp" srcset="assets/acode-129-s.webp 780w, assets/acode-129.webp 1152w" sizes="(max-width: 620px) 100vw, 85vw" alt="图形码试验二" loading="lazy" decoding="async"></button><button class="zoom " data-full="assets/acode-130.webp" data-caption="图形码试验三" aria-label="放大 · 图形码试验三" aria-haspopup="dialog"><img class="" width="1152" height="1152" src="assets/acode-130.webp" srcset="assets/acode-130-s.webp 780w, assets/acode-130.webp 1152w" sizes="(max-width: 620px) 100vw, 85vw" alt="图形码试验三" loading="lazy" decoding="async"></button></div>
+      <small>形态测试   /   色彩与变形</small>
+    </div>
+    <figure class="specimen"><button class="zoom " data-full="assets/acode-150.webp" data-caption="亚洲金猫图形码样张" aria-label="放大 · 亚洲金猫图形码样张" aria-haspopup="dialog"><img class="" width="1800" height="1800" src="assets/acode-150.webp" srcset="assets/acode-150-s.webp 780w, assets/acode-150.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="亚洲金猫图形码样张" loading="lazy" decoding="async"></button><figcaption>亚洲金猫图形码样张</figcaption></figure>
+  </div>
+  <div class="range">
+    <button class="zoom " data-full="assets/acode-149.webp" data-caption="IUCN 红色名录中的亚洲金猫档案" aria-label="放大 · IUCN 红色名录中的亚洲金猫档案" aria-haspopup="dialog"><img class="" width="1800" height="886" src="assets/acode-149.webp" srcset="assets/acode-149-s.webp 780w, assets/acode-149.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="IUCN 红色名录中的亚洲金猫档案" loading="lazy" decoding="async"></button><div><h3>回到它的栖息地。</h3><p>扫码后，观众可以查看 IUCN 红色名录里的亚洲金猫档案。织锦上的一只猫，在分布图上有了具体的栖息地。</p></div>
+  </div>
+</section>
+<section id="print">
+  <button class="zoom " data-full="assets/acode-153.webp" data-caption="蓝牙打印机" aria-label="放大 · 蓝牙打印机" aria-haspopup="dialog"><img class="" width="771" height="1062" src="assets/acode-153.webp" alt="蓝牙打印机" loading="lazy" decoding="async"></button><button class="zoom " data-full="assets/acode-120.webp" data-caption="在长卷前拿起小票" aria-label="放大 · 在长卷前拿起小票" aria-haspopup="dialog"><img class="" width="1200" height="1800" src="assets/acode-120.webp" srcset="assets/acode-120-s.webp 780w, assets/acode-120.webp 1200w" sizes="(max-width: 620px) 100vw, 85vw" alt="在长卷前拿起小票" loading="lazy" decoding="async"></button>
+  <div class="receipt"><small class="mark">离开展厅</small>
+    <h2>带走一张<em>会变旧的纸。</em></h2>
+    <p>观众能把纹样小票带回家，日后再扫一次。对我们来说，打印出来的码能否一直被读到，和长卷上能否看清金猫一样重要。</p><div class="embroidery"></div>
+  </div>
+</section>
+<section id="poster">
+  <div>
+    <small class="mark">项目海报</small>
+    <h2>纹样里的 <em>物种档案。</em></h2>
+    <p>我搭建了生成傣锦纹样的 AI 工作流，用 Stable Diffusion 生成图案，再用 ControlNet 保留图形码的结构。海报记录了从三张卡片到一张小票的过程，也收录了把这套纹样延伸到日常用品的设想。</p>
+    <button data-play class="ac-watch" aria-haspopup="dialog">
+      <i aria-hidden="true"></i>播放装置演示<span>01:38</span>
+    </button>
+  </div>
+  <figure class="board"><button class="zoom " data-full="assets/acode-poster.webp" data-caption="司南项目海报，包含设计过程、技术实现与衍生应用设想" aria-label="放大 · 司南项目海报，包含设计过程、技术实现与衍生应用设想" aria-haspopup="dialog"><img class="" width="1812" height="2559" src="assets/acode-poster.webp" srcset="assets/acode-poster-s.webp 780w, assets/acode-poster.webp 1812w" sizes="(max-width: 620px) 100vw, 85vw" alt="司南项目海报，包含设计过程、技术实现与衍生应用设想" loading="lazy" decoding="async"></button><figcaption>查看海报大图　↗</figcaption></figure>
+</section></main>
+<footer>
+  <a data-return href="zh.html#featured">←　全部作品</a>
+  <a data-go class="prev" href="focusbot-zh.html"><small>上一个项目</small><span>FocusBot 打字机器人 <b aria-hidden="true">↖</b></span></a><a data-go class="next" href="compute-zh.html"><small>下一个项目</small><span>无问芯穹 <b aria-hidden="true">↗</b></span></a>
+</footer>
+<div class="meter case-meter" role="navigation" aria-label="项目章节" inert>
+    <a class="meter-back" href="#top" aria-label="返回项目顶部" title="返回项目顶部"></a>
+    <div class="meter-stoplist" style="--count:7">
+      <div class="meter-rail" role="progressbar" aria-label="项目章节" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="meter-ink" aria-hidden="true">
+          <svg class="meter-tip" viewBox="0 0 100 100">
+            <defs>
+              <radialGradient id="crest-tip" cx="0" cy=".5" r=".32">
+                <stop stop-opacity=".62"/>
+                <stop offset=".42" stop-opacity=".46"/>
+                <stop offset="1" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="100" height="100" fill="url(#crest-tip)"/>
+          </svg>
+        </span>
+      </div>
+      <a class="meter-stop" href="#credits" aria-label="01 角色与分工"><span aria-hidden="true"><i>01</i> 角色与分工</span></a><a class="meter-stop" href="#cards" aria-label="02 卡片交互"><span aria-hidden="true"><i>02</i> 卡片交互</span></a><a class="meter-stop" href="#motif" aria-label="03 纹样设计"><span aria-hidden="true"><i>03</i> 纹样设计</span></a><a class="meter-stop" href="#projection" aria-label="04 投影装置"><span aria-hidden="true"><i>04</i> 投影装置</span></a><a class="meter-stop" href="#code" aria-label="05 扫码测试"><span aria-hidden="true"><i>05</i> 扫码测试</span></a><a class="meter-stop" href="#print" aria-label="06 纸质印样"><span aria-hidden="true"><i>06</i> 纸质印样</span></a><a class="meter-stop" href="#poster" aria-label="07 物种海报"><span aria-hidden="true"><i>07</i> 物种海报</span></a>
+    </div>
+  </div>
+<dialog aria-label="媒体查看器">
+  <div class="viewer"><div class="image-stage"><img alt=""></div><video controls preload="none" playsinline data-file="assets/acode-film.mp4" aria-label="司南装置演示"></video>
+    <script type="application/json" id="captions">[[0.7,6.4,"司南 · 把濒危物种织进傣锦","ACODE · A digital brocade for endangered species."],[7,12.3,"织机前摆着三组卡片。","Three sets of cards sit in front of the loom."],[13,17.3,"织带在展厅里垂下。","A strip of brocade hangs in the exhibition space."],[18,24.3,"先选物种，亚洲金猫出现在投影中。","Choose a species. The Asian golden cat appears."],[24.4,31.1,"放入色彩卡，选定一组配色。","Place the colour card to set the palette."],[31.5,38.3,"再放入一张底纹卡。","Add a card for the background motif."],[39.4,46.9,"图案从织物底部向上铺开。","The pattern rises from the foot of the fabric."],[47.6,53.5,"用手机扫描织带中的图形码。","Scan the code in the projected pattern."],[54,60.5,"打开 IUCN 红色名录中的亚洲金猫档案。","The IUCN Red List opens to the Asian golden cat."],[61.1,70.7,"桌上的打印机印出一张小票。","A small printer on the table prints a receipt."],[72,80,"撕下小票，带走这组纹样。","Tear off the receipt and take the pattern home."],[81,90.6,"再扫一次，纸上的码也能打开物种档案。","Scan the printed code to revisit the species profile."]]</script>
+  <div class="tools">
+    <button data-close aria-label="关闭">×</button>
+    <button data-back aria-label="上一张">←</button>
+    <div aria-live="polite"></div>
+    <button data-forward aria-label="下一张">→</button>
+    <button data-magnify aria-label="缩放" aria-pressed="false">＋</button>
+  </div></div>
+</dialog>
+</body></html>

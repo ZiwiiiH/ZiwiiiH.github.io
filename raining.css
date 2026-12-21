@@ -1,0 +1,79 @@
+:root{--paper:#fffdf6;--ink:#30281f;--accent:#ffcb37;--detail:#814720}
+.cover .copy{width:100%;left:0;top:46%}
+.cover .copy small{margin-left:var(--side)}
+.cover h1{font-size:14.8cqw;margin:4cqw 0 2.2cqw 19cqw}
+.cover h1 em{font-size:1.12em;margin-left:16cqw}
+.cover .copy p{max-width:51%;text-align:center;margin:auto;font-size:clamp(14px,1.34cqw,22px)}
+.cover .cats{width:100%;inset:0;transform:none}
+.cats .pet{position:absolute;z-index:2;aspect-ratio:.88;transition:rotate .4s}
+.cats .pet img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cats .pet:focus-visible{outline-offset:0}
+.cover .copy{pointer-events:none}
+.cover .copy>*{pointer-events:auto}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.cover .cats .pet:hover{rotate:0deg}}
+.cats .pet:first-child{width:13%;top:30%;left:4%;rotate:-12deg}
+.cats .pet:nth-child(2){width:16%;right:11%;top:15%;rotate:11deg}
+.cats .pet:nth-child(3){width:13%;right:4%;bottom:19%;rotate:-22deg}
+.cats i:nth-child(4){top:43%;right:24%}
+.cats i:nth-child(5){top:16%;left:17%;font-size:3.8cqw}
+.cats i:last-child{top:52%;left:30%;font-size:2.7cqw}
+#top{background:repeating-linear-gradient(110deg,transparent 0 3cqw,#30281f12 3cqw calc(3cqw + 1px),transparent calc(3cqw + 1px) 9cqw)}
+.stage{background:linear-gradient(90deg,transparent 0%,var(--paper) 22% 78%,transparent)}
+.keys{height:8.3cqw;display:flex;width:100%;position:absolute;bottom:0;left:0;border-top:2px solid;background:var(--paper)}
+.keys i{flex:1;position:relative;border-left:1px solid}
+.keys .black::before{content:"";position:absolute;left:0;top:0;translate:-50% 0;background:var(--ink);height:85%;width:48%;border-radius:0 0 .65cqw .65cqw}
+#play i:first-child{top:-8%;right:3%}
+#play i:nth-last-child(2){bottom:0;left:3%}
+#poses{background:#fff1c7}
+#score .zoom{width:88%;rotate:-4deg}
+#score .zoom+.zoom{margin-left:auto;rotate:4deg}
+#score i{top:45%;left:3%}
+#score figcaption{margin-top:3cqw}
+@media(min-width:701px) and (max-width:960px){
+ .cover h1{margin-top:2cqw}
+}
+@media(max-width:700px){
+ .cover{padding-bottom:18cqw}
+ .cover h1{margin:0;font-size:23cqw}
+ .cover h1 em{margin-left:27cqw}
+ .cover .copy small{margin:0}
+ .cover .copy p{max-width:none;text-align:left;margin:0;font-size:16px}
+ .cover .cats{height:39cqw}
+ .cats .pet:first-child{width:24%;top:0;left:2%}
+ .cats .pet:nth-child(2){width:32%;right:35%;top:3%}
+ .cats .pet:nth-child(3){width:28%;right:1%;bottom:6%}
+ .cats i:nth-child(4){top:-12%;right:23%}
+ .cats i:nth-child(5){top:-24%;left:12%;font-size:7cqw}
+ .keys{height:12cqw}
+ #score figcaption{margin-top:7cqw}
+}
+
+#poses .demo{border-top:1px solid var(--line);margin-top:3cqw}
+.demo .choices{gap:0}
+.demo button{display:flex;flex-direction:column;align-items:center;border-right:1px solid var(--line);min-width:0;padding:1.6cqw 2.5cqw 2.6cqw}
+.demo button:last-child{border-right:0}
+.demo .choices button[aria-pressed=true]{color:inherit;background:#ffcd4b33}
+.demo .choices button::after{background:#ad500a}
+.beat{align-self:stretch;display:flex;align-items:center;justify-content:space-between;font-size:.9rem}
+.beat i{font:italic 300 clamp(24px,3cqw,48px) var(--title)}
+.cat-poses{display:grid;place-items:center;height:19cqw;width:100%;margin:1.8cqw 0;position:relative}
+.cat-poses img{object-fit:contain;grid-area:1/1;width:100%;height:19cqw;opacity:0;transition:scale .24s}
+.cat-poses[data-pose="0"] img:nth-child(1),.cat-poses[data-pose="1"] img:nth-child(2),.cat-poses[data-pose="2"] img:nth-child(3),.cat-poses[data-pose="3"] img:nth-child(4){opacity:1}
+.cat-poses b{position:absolute;right:3%;top:1%;color:#bd5906;font-size:2.8cqw;opacity:0}
+.cat-name{font:430 clamp(22px,2.55cqw,49px)/1.25 var(--title)}
+.mark{margin-top:.6em;font-size:.88rem;color:var(--detail)}
+.play-note{display:flex;align-items:baseline;gap:4cqw;margin-top:1.6em}
+.play-note small{color:var(--detail);flex:none}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.demo button:hover img{scale:1.045}}
+@media(max-width:700px){
+ #poses .demo{margin-top:6vw}
+ .demo button{padding:3vw 1vw 5vw}
+ .beat{flex-direction:column;gap:.5rem;font-size:clamp(11px,2.65vw,14px)}
+ .cat-poses,.cat-poses img{height:31vw}
+ .cat-poses{margin:5vw 0}
+ .cat-poses b{font-size:5vw}
+ .cat-name{font-size:clamp(14px,3.6vw,20px);white-space:nowrap}
+ .mark{font-size:clamp(11px,2.6vw,15px)}
+ .play-note{display:block}
+ .play-note p{margin:.5em 0;min-height:5em;font-size:.92rem}
+}

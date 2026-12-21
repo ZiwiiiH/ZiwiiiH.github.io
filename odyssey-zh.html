@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN" class="odyssey">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>迁徙 · Ziyu Huang</title>
+<meta name="description" content="野生动物迁徙时，干旱、污染和人类活动会怎样改变它们的处境？我的毕业设计《迁徙》让玩家戴上 VR 头显，在支撑装置上手脚并用，跟着角马群奔跑。23 人对照研究中，参与者认为这种动作比用手柄更自然。作品在曼谷亚太可持续发展论坛展出。">
+<link rel="alternate" hreflang="en" href="odyssey.html">
+<link rel="alternate" hreflang="zh" href="odyssey-zh.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="case.css">
+
+
+<link rel="stylesheet" href="odyssey.css">
+<link rel="stylesheet" href="reading.css">
+<link rel="stylesheet" href="meter.css">
+<link rel="stylesheet" href="pointer.css">
+<script defer src="pointer.js"></script>
+<script src="case.js" defer></script>
+<script src="meter.js" defer></script>
+</head>
+<body>
+<script type="application/json" id="origins">{"summit":{"id":"summit","award":false,"intro":"在 2025 两岸青年峰会，我向两岸师生演示了四足 VR 装置。","photos":[{"full":"assets/cv-summit-show.webp","caption":"北京中关村国际创新中心，《迁徙》展位"},{"full":"assets/cv-summit-rig.webp","caption":"讲解用的四足交互装置"},{"full":"assets/cv-summit-stage.webp","caption":"2025 两岸青年峰会现场"},{"full":"assets/cv-summit-cert.webp","caption":"峰会参展证书"}],"prev":{"url":"compute-zh.html?via=experience","title":"无问芯穹"},"next":{"url":"lamta-zh.html?via=tap","title":"天马边缘有限公司"}},"innovation":{"id":"innovation","award":false,"education":true,"intro":"在清华颠班，我搭建了四足装置，并邀请 23 人对比两种操控方式。","photos":[{"full":"assets/cv-hall.webp","caption":"2025 中关村毕业季科技艺术融合展，《迁徙》展位"},{"full":"assets/cv-run.webp","caption":"参与者戴上头显，手脚同时发力"},{"full":"assets/cv-gallery.webp","caption":"展览现场的装置与体验者"},{"full":"assets/cv-snow.webp","caption":"外部屏幕同步展示游戏画面"}],"prev":{"url":"acode-zh.html?via=masters","title":"清华大学美术学院"},"next":{"url":"dining-zh.html?via=sva","title":"纽约视觉艺术学院"}},"bachelors":{"id":"bachelors","award":false,"education":true,"intro":"我在清华美院信息设计专业的本科毕设，探索身体动作如何影响生态叙事。","photos":[],"prev":{"url":"dining-zh.html?via=sva","title":"纽约视觉艺术学院"},"next":{"url":"acode-zh.html?via=masters","title":"清华大学美术学院"}},"kunpeng":{"id":"kunpeng","award":true,"intro":"《迁徙》获 2025 深圳环球设计大赛「鲲鹏奖」数字设计概念类未来奖。","photos":[{"full":"assets/cv-kunpeng.webp","caption":"鲲鹏奖未来奖奖杯"},{"full":"assets/cv-kunpeng-cert.webp","caption":"未来奖证书，数字设计概念类"}],"prev":{"url":"amurta-zh.html?via=bronze","title":"中拉青年应对全球挑战 · 减贫营"},"next":{"url":"record-raicom-zh.html","title":"睿抗机器人开发者大赛 · RAICOM"}}}</script>
+<nav class="case-nav" aria-label="项目导航">
+  <a class="brand" href="zh.html#intro">黄子瑜</a>
+  <a class="return" data-return href="zh.html#featured"><span aria-hidden="true">←</span> 作品目录</a>
+  <div><a data-language lang="en" href="odyssey.html" aria-label="English">EN</a><i>/</i><a data-language lang="zh" href="odyssey-zh.html" aria-label="中文" aria-current="page">CN</a></div>
+</nav>
+<main>
+<svg class="defs" aria-hidden="true">
+  <clipPath id="savanna" clipPathUnits="objectBoundingBox"><path d="M29 708Q29 665 72 665H387Q423 665 423 630V604Q423 568 459 568H698Q736 568 736 530V499Q736 461 774 461H1014C1114 461 1123 394 1224 394H1371Q1411 394 1411 434V946Q1411 978 1375 978H1066Q1030 978 1030 940V926Q1030 894 996 894H686Q652 894 652 934V969Q652 1006 615 1006H68Q29 1006 29 967Z" transform="scale(.000694444 .0009901)"/></clipPath>
+  <clipPath id="savannaMob" clipPathUnits="objectBoundingBox"><path d="M0 492Q0 466 26 466H84Q106 466 106 444V426Q106 403 129 403H390V687Q390 716 361 716H259Q241 716 241 698V690Q241 671 222 671H148Q129 671 129 690V698Q129 716 111 716H29Q0 716 0 687Z" transform="scale(.0025641 .00139665)"/></clipPath>
+  <clipPath id="horizon" clipPathUnits="objectBoundingBox"><path d="M0 35C320 -99 651 202 935 111S1303 -3 1440 15V610H0Z" transform="scale(.00069444 .00163934)"/></clipPath>
+  <clipPath id="depth" clipPathUnits="objectBoundingBox"><path d="M0 82Q0 0 82 0H369Q409 0 409 40T449 80H564Q601 80 601 40T638 0H1358Q1440 0 1440 82V331C1150 320 900 615 490 451Q180 325 0 335Z" transform="scale(.00069444 .002)"/></clipPath>
+  <clipPath id="dusk" clipPathUnits="objectBoundingBox"><path d="M0 156C590 -55 590 159 1000 54Q1300 0 1440 0V700H0Z" transform="scale(.00069444 .00142857)"/></clipPath>
+</svg>
+<section id="top" class="crossing">
+  <div class="savanna"><img class="" width="1800" height="671" src="assets/odyssey-98.webp" srcset="assets/odyssey-98-s.webp 780w, assets/odyssey-98.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="草原上的角马群" fetchpriority="high" decoding="async"></div>
+  <small class="hoof">个人毕业设计 · 多感官 VR 游戏　/　2025</small>
+  <h1>迁徙<span>Endangered<em>Odyssey</em></span></h1>
+  <svg class="animal" aria-hidden="true" viewBox="760 40 700 710">
+    <clipPath id="horns"><path d="M1080 129H1250V75H1432V430H1398A294 294 0 1 1 1080 130Z"/></clipPath>
+    <clipPath id="bull"><path d="M915 70 Q926 81 884 143 L897 140L896 138L917 140L948 137L967 135Q994 126 1017 78 Q1027 79 1008 122 Q998 142 986 147Q998 152 1001 168Q1006 178 1017 168Q1010 181 1003 176L994 170 Q1014 213 1019 252L1026 286L1024 323 L1026 315 L1024 347L1016 369L1018 391L1012 385Q1017 429 983 430Q966 434 935 422Q919 417 914 394L910 411L908 398L904 411L892 413L891 384L884 377L868 375L859 383L864 373L850 383L853 373L841 386L833 367L823 379L821 373L804 384L772 394L781 447Q801 477 797 506L810 558L816 583L834 614L846 650L820 645L790 578L761 484L749 437L731 399L710 397C713 423 748 449 736 481L729 539L721 564L721 612Q699 613 680 580L686 568L703 564L713 484Q707 455 696 439L649 364L623 360L630 397Q633 411 626 417L613 421L610 416L613 406L609 397L611 356L577 334L562 435L569 463L578 494L567 504L550 491L558 474L558 440L557 380L550 300L549 274C536 220 570 195 611 174L662 146L669 116L674 123L682 107L681 118L704 92L705 101L714 89L721 93L723 81L730 86L733 77L750 83L762 75L762 87L779 80L774 96L793 80L790 94L810 85L802 98L822 94L815 102L844 101L841 106L877 114Q897 95 908 75Z"/></clipPath>
+    <path id="arc" d="M854 190 A341 341 0 0 1 1379 222" fill="none"/>
+    <text font-size="13" letter-spacing="2.2"><textPath href="#arc">MAASAI MARA　 /　 WILDEBEEST　 /　 2025</textPath></text>
+    <circle cx="1104" cy="423" r="294" fill="currentColor"/>
+    <circle cx="1104" cy="423" r="302" fill="none" stroke="currentColor" opacity=".65"/><circle cx="1104" cy="423" r="308" fill="none" stroke="currentColor" opacity=".65"/><circle cx="1104" cy="423" r="314" fill="none" stroke="currentColor" opacity=".65"/><circle cx="1104" cy="423" r="320" fill="none" stroke="currentColor" opacity=".65"/><circle cx="1104" cy="423" r="326" fill="none" stroke="currentColor" opacity=".65"/>
+    <g clip-path="url(#horns)"><g transform="translate(778 125) scale(1.195) translate(-545 -70)">
+      <g class="gaze"><image href="assets/odyssey-28.webp" width="1304" height="718.55" clip-path="url(#bull)"/></g>
+    </g></g>
+  </svg>
+  <button class="watch" data-play aria-haspopup="dialog" aria-label="播放实录"><i></i><span>播放实录　/　</span>00:56</button>
+  <small class="route">5–7 分钟　/　三个关卡</small>
+  <p>戴上 VR 头显，手脚并用，像新生的小角马一样随群迁徙。</p>
+</section>
+<dl id="credits" class="project-credits" aria-label="角色与分工">
+    <div><dt>我的角色</dt><dd>主创 · 设计与开发</dd></div>
+    <div><dt>合作形式</dt><dd>个人毕设 · 3 位伙伴参与</dd></div>
+    <div><dt>个人贡献</dt><dd>从用户调研到现场布展，我全程主导《迁徙》。我把四足奔跑的构想做成游戏，搭建场景、编写代码、配置 VR，也亲手设计和组装了硬件。</dd></div>
+  </dl>
+<section id="river">
+  <div class="pair"><div><small class="hoof">动物的视野</small>
+    <h2>小角马的<em>第一次迁徙</em></h2></div><p>读到物种濒危的消息时，我们很难想象一头幼兽得跑多远才能找到水。做毕业设计时，我想缩短人与野生动物之间的心理距离。如果玩家也得手脚并用，才能跟上前面的族群，他们会怎样看待这段寻找水源的路？</p>
+  </div>
+  <svg class="trail" viewBox="0 0 1440 200" aria-hidden="true"><path d="M144 138Q310 13 558 100T841 79T1052 40T1330 16" fill="none" stroke="currentColor" stroke-dasharray="4 9" stroke-width="2"/></svg>
+  <button class="zoom water" data-full="assets/odyssey-61.webp" data-caption="角马视角的马拉河水线" aria-label="放大 · 角马视角的马拉河水线" aria-haspopup="dialog"><img class="" width="1800" height="957" src="assets/odyssey-61.webp" srcset="assets/odyssey-61-s.webp 780w, assets/odyssey-61.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="角马视角的马拉河水线" loading="lazy" decoding="async"></button>
+</section>
+<section id="views">
+  <div class="pair"><h2>跟着首领，<em>别掉队。</em></h2>
+    <div><p>我把小角马的第一次迁徙设计成三个关卡，在虚幻引擎 5 中搭建场景、编写游戏代码并配置 VR。玩家要先学会跟着首领奔跑，再躲避沿途的危险。高温和干旱让水源越来越难找，追到河边，还得面对水污染。</p><p class="collaboration-note">两位伙伴协助编写了部分角色代码，其中一位还参与了游戏策划、场景设计和跳转逻辑开发。</p></div>
+  </div>
+  <div class="route-notes"><div><em>01</em>学习奔跑</div><div><em>02</em>躲避危险</div><div><em>03</em>随群求生</div></div>
+  <div class="under"><button class="zoom " data-full="assets/odyssey-94.webp" data-caption="水下的角马群" aria-label="放大 · 水下的角马群" aria-haspopup="dialog"><img class="" width="1800" height="669" src="assets/odyssey-94.webp" srcset="assets/odyssey-94-s.webp 780w, assets/odyssey-94.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="水下的角马群" loading="lazy" decoding="async"></button><small>潜入水下</small>
+    <svg viewBox="0 0 1440 570" preserveAspectRatio="none" aria-hidden="true"><path d="M0 335C180 325 240 350 490 451C900 615 1150 320 1440 331" fill="none" stroke="#829d91" transform="translate(0 9)"/><path d="M0 335C180 325 240 350 490 451C900 615 1150 320 1440 331" fill="none" stroke="#829d91" transform="translate(0 16)"/><path d="M0 335C180 325 240 350 490 451C900 615 1150 320 1440 331" fill="none" stroke="#829d91" transform="translate(0 23)"/><path d="M0 335C180 325 240 350 490 451C900 615 1150 320 1440 331" fill="none" stroke="#829d91" transform="translate(0 30)"/><path d="M0 335C180 325 240 350 490 451C900 615 1150 320 1440 331" fill="none" stroke="#829d91" transform="translate(0 37)"/><path d="M0 335C180 325 240 350 490 451C900 615 1150 320 1440 331" fill="none" stroke="#829d91" transform="translate(0 44)"/><path d="M0 335C180 325 240 350 490 451C900 615 1150 320 1440 331" fill="none" stroke="#829d91" transform="translate(0 51)"/></svg>
+  </div>
+</section>
+<section id="stride">
+  <div class="pair">
+    <div><small class="hoof">装置推导</small>
+      <h2>怎么跑得<em>像一头角马？</em></h2></div>
+    <p>第一版把大部分重量压在胸腹，前后轮盘转一圈，身体也跟着上下起伏。我试着给肘、膝加支撑，让四肢沿横向椭圆运动。</p>
+    <figure class="sketch"><button class="zoom " data-full="assets/odyssey-121.webp" data-caption="步态与支撑草图" aria-label="放大 · 步态与支撑草图" aria-haspopup="dialog"><img class="" width="1800" height="841" src="assets/odyssey-121.webp" srcset="assets/odyssey-121-s.webp 780w, assets/odyssey-121.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="步态与支撑草图" loading="lazy" decoding="async"></button><figcaption>01　/　步态与支撑草图</figcaption></figure>
+    <figure class="support"><button class="zoom " data-full="assets/odyssey-41.webp" data-caption="早期受力测试" aria-label="放大 · 早期受力测试" aria-haspopup="dialog"><img class="" width="1800" height="1431" src="assets/odyssey-41.webp" srcset="assets/odyssey-41-s.webp 780w, assets/odyssey-41.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="早期受力测试" loading="lazy" decoding="async"></button><figcaption>02　/　早期受力测试</figcaption></figure>
+    <div class="frames"><button class="zoom " data-full="assets/odyssey-44.webp" data-caption="早期车架" aria-label="放大 · 早期车架" aria-haspopup="dialog"><img class="" width="1800" height="1012" src="assets/odyssey-44.webp" srcset="assets/odyssey-44-s.webp 780w, assets/odyssey-44.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="早期车架" loading="lazy" decoding="async"></button><button class="zoom " data-full="assets/odyssey-115.webp" data-caption="改装转把后的车架" aria-label="放大 · 改装转把后的车架" aria-haspopup="dialog"><img class="" width="886" height="553" src="assets/odyssey-115.webp" alt="改装转把后的车架" loading="lazy" decoding="async"></button><small>03　/　从车架到转把</small></div>
+    <p>组装下一版时，我在车架上加了一对转把。玩家身体前倾，双手摇动转把，双脚踩踏。头朝向哪里，角马就往哪里跑，手脚配合的节奏决定速度。</p>
+  </div>
+  <button data-play class="film" aria-haspopup="dialog" aria-label="播放实录">
+    <img class="" width="1800" height="1145" src="assets/odyssey-46.webp" srcset="assets/odyssey-46-s.webp 780w, assets/odyssey-46.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="展览现场" loading="lazy" decoding="async"><img class="" width="1800" height="860" src="assets/odyssey-film.webp" srcset="assets/odyssey-film-s.webp 780w, assets/odyssey-film.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="转动手把的体验者" loading="lazy" decoding="async"><small>播放实录　/　00:56</small><i></i>
+    <small>04　/　展览现场</small>
+  </button>
+</section>
+<section id="wind">
+  <svg class="wind" viewBox="0 0 660 260" aria-hidden="true"><path d="M0 100C180 115 202 -60 386 31S557 68 660 50" fill="none" stroke="currentColor"/><path d="M0 108C180 120 202 -56 386 35S557 75 660 56" fill="none" stroke="currentColor"/><path d="M0 116C180 125 202 -52 386 39S557 82 660 62" fill="none" stroke="currentColor"/><path d="M0 124C180 130 202 -48 386 43S557 89 660 68" fill="none" stroke="currentColor"/><path d="M0 132C180 135 202 -44 386 47S557 96 660 74" fill="none" stroke="currentColor"/><path d="M0 140C180 140 202 -40 386 51S557 103 660 80" fill="none" stroke="currentColor"/><path d="M0 148C180 145 202 -36 386 55S557 110 660 86" fill="none" stroke="currentColor"/><path d="M0 156C180 150 202 -32 386 59S557 117 660 92" fill="none" stroke="currentColor"/><path d="M0 164C180 155 202 -28 386 63S557 124 660 98" fill="none" stroke="currentColor"/><path d="M0 172C180 160 202 -24 386 67S557 131 660 104" fill="none" stroke="currentColor"/><path d="M0 180C180 165 202 -20 386 71S557 138 660 110" fill="none" stroke="currentColor"/><path d="M0 188C180 170 202 -16 386 75S557 145 660 116" fill="none" stroke="currentColor"/><path d="M0 196C180 175 202 -12 386 79S557 152 660 122" fill="none" stroke="currentColor"/><path d="M0 204C180 180 202 -8 386 83S557 159 660 128" fill="none" stroke="currentColor"/><path d="M0 212C180 185 202 -4 386 87S557 166 660 134" fill="none" stroke="currentColor"/><path d="M0 220C180 190 202 0 386 91S557 173 660 140" fill="none" stroke="currentColor"/><path d="M0 228C180 195 202 4 386 95S557 180 660 146" fill="none" stroke="currentColor"/><path d="M0 236C180 200 202 8 386 99S557 187 660 152" fill="none" stroke="currentColor"/><path d="M0 244C180 205 202 12 386 103S557 194 660 158" fill="none" stroke="currentColor"/></svg>
+  <div class="wind-copy"><h2>跑得越快，<em>风就越强。</em></h2><p>我把奔跑的速度和迎面的风联系起来。玩家踩踏得越快，画面里的角马跑得越快，风扇送出的风也越强。嗅觉模块还会模拟沿途的气味。</p>
+    <p class="collaboration-note">另一位伙伴负责电路板设计和蓝牙通信，让装置能把玩家的动作传给游戏。</p>
+  </div>
+  <div class="fans"><figure class=""><button class="zoom " data-full="assets/odyssey-33.webp" data-caption="迎面风场" aria-label="放大 · 迎面风场" aria-haspopup="dialog"><img class="" width="1800" height="1012" src="assets/odyssey-33.webp" srcset="assets/odyssey-33-s.webp 780w, assets/odyssey-33.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="迎面风场" loading="lazy" decoding="async"></button><figcaption>迎面风场</figcaption></figure><figure class=""><button class="zoom " data-full="assets/odyssey-34.webp" data-caption="传动结构" aria-label="放大 · 传动结构" aria-haspopup="dialog"><img class="" width="1800" height="1012" src="assets/odyssey-34.webp" srcset="assets/odyssey-34-s.webp 780w, assets/odyssey-34.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="传动结构" loading="lazy" decoding="async"></button><figcaption>传动结构</figcaption></figure></div>
+  <small class="tech">Meta Quest 3 <span>⟶</span> SimpleBLE <span>⟶</span> Unreal Engine 5</small>
+</section>
+<section id="study">
+  <small class="hoof">对比研究</small>
+  <div class="pair">
+    <div class="count"><em>23</em><small>位参与者</small></div>
+    <div class="evidence"><h2>四肢奔跑的体验</h2>
+      <p>我们邀请 23 位参与者分别使用四足装置和标准 VR 手柄完成对照体验。用户体验问卷（UEQ）的结果显示，模拟四足奔跑时，参与者认为装置带来的动作体验更自然、更真实。</p>
+      <h3>半结构化访谈</h3><p>在后续的半结构化访谈中，参与者提到，身体前倾、悬空，手脚还要同时发力，跟上族群变得更有挑战。他们能感觉到是自己在控制每一步，也更投入角马的角色。</p><p>背景故事和沿途的生态线索让参与者理解角马为什么要跑、为什么不能掉队。结合问卷和访谈，我发现四肢发力和迎面的风让人更投入，而理解动物的处境，才让他们开始从角马的视角感受迁徙的艰难。</p>
+      <h3>下一轮装置迭代</h3><p>转向仍不够顺手。下一版我想下调前握把，让身体更自然地保持爬行姿势，在视野里加入可见的前肢，并让同伴对玩家的动作作出回应。这样可以分别检验动作、视角和族群协作对代入感的影响。</p>
+    </div>
+  </div>
+  <div class="bangkok" id="apfsd"><small class="hoof">展览手记　/　曼谷</small><h2 lang="en">APFSD<em>2026</em></h2><p>《迁徙》后来在曼谷的亚太可持续发展论坛展出。让我印象最深的是，年轻的体验者开始想象，真实的动物会怎样走过这段路。做这件作品时，我最希望激发的就是这份好奇心。</p></div>
+  <button class="zoom sunset" data-full="assets/odyssey-39.webp" data-caption="草原日落" aria-label="放大 · 草原日落" aria-haspopup="dialog"><img class="" width="1800" height="790" src="assets/odyssey-39.webp" srcset="assets/odyssey-39-s.webp 780w, assets/odyssey-39.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="草原日落" loading="lazy" decoding="async"></button>
+</section></main>
+<footer>
+  <a data-return href="zh.html#featured">←　全部作品</a>
+  <a data-go class="prev" href="lamta-zh.html"><small>上一个项目</small><span>Tamar <b aria-hidden="true">↖</b></span></a><a data-go class="next" href="focusbot-zh.html"><small>下一个项目</small><span>FocusBot 打字机器人 <b aria-hidden="true">↗</b></span></a>
+</footer>
+<div class="meter case-meter" role="navigation" aria-label="项目章节" inert>
+    <a class="meter-back" href="#top" aria-label="返回项目顶部" title="返回项目顶部"></a>
+    <div class="meter-stoplist" style="--count:7">
+      <div class="meter-rail" role="progressbar" aria-label="项目章节" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="meter-ink" aria-hidden="true">
+          <svg class="meter-tip" viewBox="0 0 100 100">
+            <defs>
+              <radialGradient id="crest-tip" cx="0" cy=".5" r=".32">
+                <stop stop-opacity=".62"/>
+                <stop offset=".42" stop-opacity=".46"/>
+                <stop offset="1" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="100" height="100" fill="url(#crest-tip)"/>
+          </svg>
+        </span>
+      </div>
+      <a class="meter-stop" href="#credits" aria-label="01 角色与分工"><span aria-hidden="true"><i>01</i> 角色与分工</span></a><a class="meter-stop" href="#river" aria-label="02 迁徙视角"><span aria-hidden="true"><i>02</i> 迁徙视角</span></a><a class="meter-stop" href="#views" aria-label="03 三关体验"><span aria-hidden="true"><i>03</i> 三关体验</span></a><a class="meter-stop" href="#stride" aria-label="04 四足装置"><span aria-hidden="true"><i>04</i> 四足装置</span></a><a class="meter-stop" href="#wind" aria-label="05 风场反馈"><span aria-hidden="true"><i>05</i> 风场反馈</span></a><a class="meter-stop" href="#study" aria-label="06 对照研究"><span aria-hidden="true"><i>06</i> 对照研究</span></a><a class="meter-stop" href="#apfsd" aria-label="07 曼谷展览"><span aria-hidden="true"><i>07</i> 曼谷展览</span></a>
+    </div>
+  </div>
+<dialog aria-label="媒体查看器">
+  <div class="viewer"><div class="image-stage"><img alt=""></div><video controls preload="none" playsinline data-file="assets/odyssey-film.mp4" aria-label="迁徙装置与玩法解说"></video>
+    <script type="application/json" id="captions">[[0.7,4.5,"在游玩时，玩家通过佩戴头显并转动头部朝向，","To play, put on the headset and turn your head."],[4.5,7.65,"即可控制游戏中角色的移动方向。","This steers your character in the game."],[7.65,10.85,"面部的朝向即为角色的前行方向。","You travel in the direction you face."],[11.1,13.55,"双手握把，双脚踩踏，","Grip the handles and pedal with both feet."],[13.55,17,"通过四肢骑行动作模拟动物奔跑的节奏。","Moving all four limbs mimics the rhythm of a running animal."],[17,19.8,"移动速度随身体节奏实时变化，","Your speed follows the rhythm of your body in real time."],[19.8,22.3,"构成本项目主要的交互方式。","This is the main way you interact with the game."],[22.65,25.9,"装置由四肢骑行交互系统、","The installation combines the four-limb cycling rig,"],[25.9,30.85,"风场模拟装置、嗅觉模块与 VR 头显系统组成。","wind simulation, a scent module and a VR headset."],[30.95,35.3,"结合多感官反馈，构建高度沉浸的叙事体验。","Together, these sensory cues draw you into the story."],[35.4,38,"[蹄声渐远]","[Hoofbeats fade]"],[38,55.73,"[器乐声]","[Instrumental music]"]]</script>
+  <div class="tools">
+    <button data-close aria-label="关闭">×</button>
+    <button data-back aria-label="上一张">←</button>
+    <div aria-live="polite"></div>
+    <button data-forward aria-label="下一张">→</button>
+    <button data-magnify aria-label="缩放" aria-pressed="false">＋</button>
+  </div></div>
+</dialog>
+</body></html>
