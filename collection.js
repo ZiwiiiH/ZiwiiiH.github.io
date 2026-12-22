@@ -125,32 +125,6 @@
       if(button.dataset[group]===selected)select(button)
     })
   }
-  const remembered=new URLSearchParams(location.hash.slice(1)).get('poses')||''
-  for(const [index,cat] of [...document.querySelectorAll('.cat-poses')].entries()){
-    const drawings=[...cat.querySelectorAll('img')]
-    const button=cat.closest('button')
-    const hero=document.querySelector('[data-pet="'+index+'"]')
-    if(hero)hero.onclick=()=>button.click()
-    const pose=n=>{
-      cat.dataset.pose=String(n)
-      if(hero){
-        const im=hero.querySelector('img')
-        im.src=drawings[n].src
-        im.alt=drawings[n].alt
-      }
-      drawings.forEach((im,i)=>im.setAttribute('aria-hidden',String(i!==n)))
-    }
-    if(/^[0-3]$/.test(remembered[index]))pose(Number(remembered[index]))
-    else pose(0)
-    button.addEventListener('click',()=>{
-      const n=(Number(cat.dataset.pose)+1)%drawings.length
-      pose(n)
-      if(!reduced.matches){
-        drawings[n].animate([{transform:'translateY(4%) scale(.9)'},{transform:'translateY(-3%) scale(1.035)',offset:.55},{transform:'none'}],{duration:285,easing:'ease-out'})
-        cat.querySelector('b').animate([{opacity:0,transform:'scale(.3)'},{opacity:1,offset:.32},{opacity:0,transform:'translateY(-55%) rotate(38deg)'}],420)
-      }
-    })
-  }
   const dial=document.querySelector('.aperture')
   if(dial){
     let pending=false

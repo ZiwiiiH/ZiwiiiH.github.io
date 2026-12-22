@@ -117,11 +117,8 @@
     const points=[]
     for(let j=0;j<coords.length;j+=2){
       let x=coords[j],y=coords[j+1]
-      // Mirror the travel, but keep the diagonal leaning the same way.
-      if(reverse){
-        const tilt=(y-28)*1.95-14
-        x+=tilt*((1-ease(t/88))*ease((x-90)/80)+ease((t-132)/151)*(1-ease((x-249)/95)))
-      }
+      // Start with the left face widening toward the bottom, then mirror the entire flow.
+      x+=((y-28)*1.95-14)*(1-ease(t/88))*ease((x-90)/80)
       const dip=press*Math.exp(-(((x-213)/33)**2)-(((y-27)/20)**2))
       x+=dip*2.3
       let px=(reverse?400-x:x)*width/400
@@ -143,6 +140,7 @@
       document.documentElement.classList.add('tamar-arrival')
     }
     const right=other===tabs.firstElementChild
+    const side=right?1:-1
     const style=tabs.style
     let start=null,navigationTimer,hoverEdge=edge
     let preview,fadeStart,discardTimer
@@ -150,31 +148,41 @@
     let x=0,y=0,tx=0,ty=0,strength=0,hover=false
     const bell=t=>Math.exp(-t*t)
 
-    // A shallow bow along the diagonal and a small rounded foot at the bottom.
+    // Keep the diagonal straight until it rounds into the bottom edge.
     function edge(t){
-      return width/2+run*(.65-t-.08*t*(1-t))
+      return width/2+side*run*(.65-t)
     }
     function cut(at=edge){
-      const r=Math.min(6,run*.14)
+      // Start the fillet far enough up the seam to keep a soft radius on small screens.
+      const depth=height*.14
       let d='M'+at(0)+' 0'
-      const end=1-r/height
+      const end=1-depth/height
       if(at===edge){
-        const control=2*at(end/2)-(at(0)+at(end))/2
-        d+=' Q'+control+' '+(height-r)/2+' '+at(end)+' '+(height-r)
+        d+=' L'+at(end)+' '+(height-depth)
       }else{
         for(let i=1;i<=24;i++){
           const t=i/24*end
           d+=' L'+at(t).toFixed(2)+' '+(t*height).toFixed(2)
         }
       }
-      return d+' Q'+(at(1)-r*.4)+' '+height+' '+(at(1)+r*.66)+' '+height+' H'+(right?width:0)+' V0 Z'
+      // Match the incoming tangent even when the pointer bends the seam.
+      const slope=side*(at(end-end/24)-at(end))/(height*end/24)
+      const length=Math.hypot(1,slope)
+      const radius=depth/(1+slope/length)
+      const foot=at(end)+side*radius/length
+      return d+' A'+radius+' '+radius+' 0 0 '+(right?0:1)+' '+foot+' '+height+' H'+(right?width:0)+' V0 Z'
     }
     function draw(now){
       frame=0
       if(start!==null){
         const ms=reduce.matches?duration:Math.min(duration,Math.max(0,now-start))
-        style.setProperty('--cut','path("'+flowPath(ms,right,width,height,edge,hoverEdge)+'")')
+        const blend=ease((ms-40)/235)
+        style.setProperty('--agent',100*(right?blend:1-blend)+'%')
+        const flow=flowPath(ms,right,width,height,t=>width-edge(t),hoverEdge)
+        style.setProperty('--cut','path("'+flow+'")')
+        style.setProperty('--outside',`path(evenodd,"M0 0 H${width} V${height} H0 Z ${flow}")`)
         style.setProperty('--light',.18*strength*(1-ease((ms-15)/155)))
+        style.setProperty('--angle',seamAngle(-side))
         style.setProperty('--shade',.11*ease((ms-235)/85))
         // V5: start as the stream leaves the seam, settle just before the cut.
         if(fadeStart!=null)preview.style.opacity=ease((ms-fadeStart)/(296-fadeStart))
@@ -198,6 +206,7 @@
       style.setProperty('--light',strength*.18)
       style.setProperty('--soft',near*3+'px')
 
+      style.setProperty('--angle',seamAngle(side))
       style.setProperty('--shade',.11*(1-near))
       style.setProperty('--cut','path("'+cut(hoverEdge)+'")')
       if(strength!==goal||(hover&&Math.hypot(tx-x,ty-y)>.1))schedule()
@@ -206,15 +215,17 @@
     function schedule(){
       if(!frame)frame=requestAnimationFrame(draw)
     }
+    function seamAngle(direction){
+      return direction*(90+Math.atan(run/height)*180/Math.PI)+'deg'
+    }
     function resize(){
       const rect=tabs.getBoundingClientRect()
       width=rect.width
       height=rect.height
       if(!width||!height)return
-      run=Math.min(height,Math.max(13,(width-155)*.33))
+      run=Math.min(height*1.08,Math.max(13,(width-155)*.33))
       // Leave room for the text in narrow layouts, even with a mouse attached.
       maxPull=Math.min(14,Math.max(3,(width-176)*.14))
-      style.setProperty('--angle',90+Math.atan(run/height)*180/Math.PI+'deg')
       // Use the resting seam for hit testing so the moving edge cannot retrigger itself.
       style.setProperty('--hit','path("'+cut()+'")')
       schedule()
@@ -283,6 +294,8 @@
       hover=false
       strength=last=0
       tabs.classList.remove('moving','filled')
+      style.removeProperty('--agent')
+      style.removeProperty('--outside')
       cancelAnimationFrame(frame)
       draw(performance.now())
     })

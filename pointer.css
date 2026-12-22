@@ -6,7 +6,9 @@
 
 @media (any-hover:hover) and (any-pointer:fine) and (forced-colors:none){
   /* Only hide the OS cursor while the matching layer is actually in use. */
-  [data-site-cursor="custom"]{cursor:none!important}
+  html[data-site-cursor="custom"],
+  html[data-site-cursor="custom"] *,
+  html[data-site-cursor="custom"] dialog::backdrop{cursor:none!important}
   .site-pointer{
     position:fixed;left:0;top:0;width:22px;height:22px;z-index:2147483647;
     pointer-events:none;will-change:transform;color:#6d6d6d;
@@ -19,6 +21,9 @@
   .site-pointer.white{color:white;mix-blend-mode:normal}
 
   /* Remote mode never creates a follow layer or hides the OS cursor. */
+  /* Inherit the previous triangle even before pointerover selects a new tone. */
+  html[data-site-cursor]:not([data-site-cursor="custom"]) *,
+  html[data-site-cursor]:not([data-site-cursor="custom"]) dialog::backdrop{cursor:inherit!important}
   [data-site-cursor="grey"]{cursor:url(assets/pointer-grey.png) 1 1,default!important}
   [data-site-cursor="light"]{cursor:url(assets/pointer-light.png) 1 1,default!important}
   [data-site-cursor="ink"]{cursor:url(assets/pointer-ink.png) 1 1,pointer!important}

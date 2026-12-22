@@ -38,21 +38,51 @@
   track.style.setProperty('--wash',wash)
   let pigment=0,diffusion=0,heldPigment=0,heldDiffusion=0
 
-  // Straight sides with a fixed, rounded pointer tangent to the left edge.
+  let press=null,wing=0,suppressClick=false
+  // Mirror the left curve only while dragging.
   function outline(y){
     const x=width/2
     const cap=Math.min(x,height/stops.length*.25)
     const root=Math.min(width*.38,height/stops.length*.5-cap)
     const tip=width*.025
+    const right=3*x+(x-tip)*wing
+    const mirror=wing ?
+      `V${y+root} C${3*x} ${y+root*.35} ${right} ${y+root*.33} ${right} ${y} `+
+      `C${right} ${y-root*.33} ${3*x} ${y-root*.35} ${3*x} ${y-root} ` : ''
     ink.style.clipPath=`path("M${x} ${cap} V${y-root} `+
       `C${x} ${y-root*.35} ${tip} ${y-root*.33} ${tip} ${y} `+
       `C${tip} ${y+root*.33} ${x} ${y+root*.35} ${x} ${y+root} `+
       `V${height-cap} A${x} ${cap} 0 0 0 ${3*x} ${height-cap} `+
-      `V${cap} A${x} ${cap} 0 0 0 ${x} ${cap} Z")`
+      mirror+`V${cap} A${x} ${cap} 0 0 0 ${x} ${cap} Z")`
+  }
+
+  // Spread only the labels on short rails. The ticks and their hit areas stay put.
+  function placeLabels(){
+    const step=height/stops.length
+    const pitch=press.labelHeight+8
+    const limited=step<pitch
+    list.classList.toggle('limited',limited)
+    if(!limited)return
+    const current=Math.round(position)
+    const first=Math.max(0,current-1),last=Math.min(stops.length-1,current+1)
+    const half=press.labelHeight/2
+    const preferredTop=(current+.5)*step-(current-first)*pitch-half
+    // On very short screens use the space above the rail as well.
+    const maxTop=height-press.labelHeight-(last-first)*pitch
+    const top=Math.min(maxTop,Math.max(0,preferredTop))
+    stops.forEach((stop,i)=>{
+      const visible=i>=first&&i<=last
+      stop.classList.toggle('near-label',visible)
+      if(visible){
+        const offset=top+half+(i-first)*pitch-(i+.5)*step
+        stop.style.setProperty('--label-offset',offset+'px')
+      }
+    })
   }
 
   function draw(){
     const at=(position+.5)/stops.length
+    if(press?.dragging)placeLabels()
     track.style.setProperty('--at',at*100+'%')
     outline(at*height)
     stops.forEach((stop,i)=>{
@@ -65,6 +95,7 @@
       stop.style.setProperty('--pull',delta*near*(compact.matches ? 1 : 1.4))
       stop.style.setProperty('--fade',shade*(1-near*.85)*100+'%')
       stop.classList.toggle('close',distance<.18)
+      stop.classList.toggle('nearest',i===Math.round(position))
     })
   }
 
@@ -105,7 +136,10 @@
   function animate(now){
     frame=0
     const dt=lastTime?clamp((now-lastTime)/1000,.001,.05):1/60
-    const redraw=dirty||position!==goal
+    const target=press?.dragging?1:0
+    const redraw=dirty||position!==goal||wing!==target
+    wing=reduced.matches?target:mix(wing,target,dt,.05)
+    if(Math.abs(wing-target)<.002)wing=target
     if(dirty){
       dirty=false
       update(now,dt)
@@ -117,7 +151,7 @@
 
     if(redraw)draw()
     tint(now,dt)
-    if(dirty||position!==goal||pigment){
+    if(dirty||position!==goal||pigment||wing!==target){
       lastTime=now
       frame=requestAnimationFrame(animate)
     }else lastTime=0
@@ -142,6 +176,54 @@
     }
     return offsets
   }
+  list.addEventListener('dragstart',event=>event.preventDefault())
+  list.addEventListener('pointerdown',event=>{
+    if(press||!event.isPrimary||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+    suppressClick=false
+    list.classList.remove('released')
+    const rect=track.getBoundingClientRect()
+    const step=rect.height/stops.length
+    const offset=event.clientY-rect.top-(position+.5)*step
+    press={id:event.pointerId,y:event.clientY,offset:Math.abs(offset)<=rect.width?offset:0,dragging:false}
+    event.target.setPointerCapture(event.pointerId)
+  })
+  list.addEventListener('pointermove',event=>{
+    if(!press){
+      list.classList.remove('released')
+      return
+    }
+    if(press?.id!==event.pointerId)return
+    if(!press.dragging){
+      if(Math.abs(event.clientY-press.y)<4)return
+      press.dragging=true
+      press.labelHeight=stops[0].querySelector('span').offsetHeight
+      list.classList.add('dragging')
+    }
+    // Invert the same chapter interpolation used by update(), including short final chapters.
+    const rect=track.getBoundingClientRect()
+    const at=clamp((event.clientY-press.offset-rect.top)*stops.length/rect.height-.5,0,stops.length-1)
+    const i=Math.floor(at),offsets=destinations()
+    const delta=offsets[i]+(at-i)*((offsets[i+1]??offsets[i])-offsets[i])
+    scrollTo({top:scrollY+delta,behavior:'instant'})
+    schedule()
+  })
+  function release(event){
+    if(!press||event.pointerId!==undefined&&press.id!==event.pointerId)return
+    suppressClick=press.dragging
+    // Pointer capture can leave a link hovered under the stationary cursor.
+    list.classList.toggle('released',press.dragging)
+    press=null
+    list.classList.remove('dragging')
+    schedule()
+  }
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])list.addEventListener(type,release)
+  addEventListener('blur',release)
+  list.addEventListener('click',event=>{
+    if(!suppressClick||!event.detail)return
+    suppressClick=false
+    event.preventDefault()
+    event.stopImmediatePropagation()
+  },true)
   function update(now,dt){
     const offsets=destinations()
     const bounds=archive?.getBoundingClientRect()
@@ -225,6 +307,7 @@
   addEventListener('resize',schedule)
   reduced.addEventListener('change',schedule)
   const observer=new ResizeObserver(schedule)
+  observer.observe(track)
   observer.observe(archive||chapters)
   for(const heading of headings)observer.observe(heading)
   addEventListener('pageshow',schedule)

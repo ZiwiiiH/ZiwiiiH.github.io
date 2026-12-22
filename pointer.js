@@ -80,7 +80,7 @@
 
   let current,photo,interactive,base,dark,pointer
   function clear(){
-    current?.removeAttribute('data-site-cursor')
+    document.documentElement.removeAttribute('data-site-cursor')
     current=photo=null
     pointer?.remove()
   }
@@ -90,14 +90,16 @@
       pointer.setAttribute('aria-hidden','true')
     }
     if(el!==current){
-      current?.removeAttribute('data-site-cursor')
       current=el
       const container=el.closest('dialog[open]')||document.body
-      if(pointer.parentNode!==container)container.append(pointer)
+      if(pointer.parentNode!==container){
+        container.append(pointer)
+        // Keep the OS cursor hidden across hit-target changes, including links.
+        document.documentElement.dataset.siteCursor='custom'
+      }
       const active=el.closest(action)&&!el.closest('[aria-disabled=true]')
       const white=active?el.closest('.case-nav .switch a:not([aria-current])'):background(el)<145
       pointer.className='site-pointer'+(active?' action':'')+(white?' white':'')
-      el.dataset.siteCursor='custom'
     }
     pointer.style.transform='translate3d('+x+'px,'+y+'px,0)'
   }
@@ -107,7 +109,6 @@
     if(el!==current&&(!(el instanceof Element)||el.closest(native)))return clear()
     if(!useNative)return showCustom(el,e.clientX,e.clientY)
     if(el!==current){
-      clear()
       current=el
       interactive=!!el.closest(action)&&!el.closest('[aria-disabled=true]')
       base=background(el)
@@ -119,7 +120,8 @@
     // Separate thresholds prevent flicker over midtones.
     dark=tone==null?base<145:tone<(dark?162:128)
     const name=interactive?(dark?'white':'ink'):(dark?'light':'grey')
-    if(el.dataset.siteCursor!==name)el.dataset.siteCursor=name
+    const root=document.documentElement
+    if(root.dataset.siteCursor!==name)root.dataset.siteCursor=name
   }
   for(const type of ['pointerover','pointermove']){
     document.addEventListener(type,update,{capture:true,passive:true})

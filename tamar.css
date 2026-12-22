@@ -51,12 +51,13 @@ footer a span{font:400 clamp(20px,2.5vw,46px)/1.3 var(--ui);letter-spacing:-.025
 .case-nav .languages i{margin:0 .3em}
 .case-nav .switch{
   --spot:50% 50%;--light:0;--soft:0px;
-  --cut:polygon(0 0,60% 0,45% 100%,0 100%);
+  --cut:polygon(0 0,40% 0,55% 100%,0 100%);
   position:relative;align-self:start;justify-self:center;top:0;
-  width:clamp(288px,27.3vw,410px);height:clamp(44px,3.85vw,54px);
-  border-radius:0 0 100px 100px;isolation:isolate;overflow:hidden;color:white;
-  background:radial-gradient(circle 78px at var(--spot),rgb(245 250 255 / var(--light)),transparent) #505050;
-  box-shadow:0 5px 18px #15151a09;
+  width:clamp(350px,31vw,568px);height:clamp(49px,4.37vw,80px);
+  border-radius:0 0 100px 100px;isolation:isolate;overflow:hidden;color:#d0d0d0;
+  background:radial-gradient(circle 78px at var(--spot),rgb(245 250 255 / var(--light)),transparent),
+    linear-gradient(var(--angle,135deg),transparent calc(50% - 15px),rgb(23 23 32 / var(--shade,0)) calc(50% + 7px),transparent calc(50% + 29px)) #515151;
+  box-shadow:0 8px 22px #15151a12;
   transition:top .25s,height .25s,width .25s,border-radius .25s,box-shadow .25s
 }
 .Website .switch{--cut:polygon(60% 0,100% 0,100% 100%,45% 100%)}
@@ -76,29 +77,46 @@ footer a span{font:400 clamp(20px,2.5vw,46px)/1.3 var(--ui);letter-spacing:-.025
   opacity:.001;will-change:opacity;pointer-events:none
 }
 .case-nav .switch.moving{z-index:2}
-/* The light face and its hit area share the same curved edge. */
+/* Blend the two palettes on the same timeline as the moving edge. */
+.Agent .switch{--agent:100%}
+.Website .switch{--agent:0%}
 .switch::before,.switch::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
 .switch::before{
   clip-path:var(--cut);
-  background:linear-gradient(var(--angle,45deg),transparent calc(50% - 3px),rgb(23 23 32 / var(--shade,0)) calc(50% + 4px),transparent calc(50% + 11px)),
-             linear-gradient(96deg,#fbf9f5 16%,#ebf5f6 84%)
+  background:linear-gradient(106deg,
+    color-mix(in srgb,#4959d5 var(--agent),#faf8f4),
+    color-mix(in srgb,#837df0 var(--agent),#f5f7f5) 54%,#ebf5f6)
 }
 .switch::after{
   -webkit-backdrop-filter:blur(var(--soft));backdrop-filter:blur(var(--soft));
   mask-image:radial-gradient(circle 39px at var(--spot),black 15%,transparent)
 }
-.case-nav .switch a{flex:1;min-width:0;min-height:0;height:100%;padding:0;margin:0;font-size:clamp(12px,.94vw,14px);text-decoration:none;outline-offset:-6px;pointer-events:none}
+.case-nav .switch a{flex:1;min-width:0;min-height:0;height:100%;padding:0;margin:0;font:400 clamp(13px,.94vw,16px)/1.2 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;letter-spacing:0;text-decoration:none;outline-offset:-6px;pointer-events:none}
+@media(min-width:821px){
+  .case-nav:not(.reading) .switch a:first-child{padding-left:3%;flex:0 0 50%;box-sizing:border-box}
+  .case-nav:not(.reading) .switch a:last-child{padding-right:4%;flex:0 0 50%;box-sizing:border-box}
+  .case-nav:not(.reading) .switch.moving a:first-child{--left:3%}
+  .case-nav:not(.reading) .switch.moving a:last-child{--right:4%}
+}
 .switch a::before{content:"";position:absolute;inset:0;pointer-events:auto}
 .switch a[aria-current]::before{z-index:1;clip-path:var(--hit,var(--cut))}
 .switch a[aria-current]{color:#17171b}
-.switch.moving a{color:white}
-/* Clip the dark copy to the moving fill, keeping both labels stationary. */
-.switch.moving a::after{
-  content:attr(data-label) / "";position:absolute;inset:0;pointer-events:none;
-  display:grid;place-items:center;color:#17171b;clip-path:var(--cut)
+.Agent .switch:not(.moving) a[aria-current]{color:white;font-weight:700}
+.switch:not(.moving) a:not([aria-current]):is(:hover,:focus-visible){color:white}
+@media(prefers-reduced-motion:no-preference){
+  .switch:not(.moving) a:not([aria-current]){transition:color .2s}
 }
-.switch.moving a:first-child::after{padding-right:50%}
-.switch.moving a:last-child::after{padding-left:50%}
+.switch.moving a{color:transparent;transition:none}
+/* Keep the two weights on opposite sides of the liquid boundary. */
+.switch.moving a::before,.switch.moving a::after{
+  content:attr(data-label) / "";position:absolute;inset:0;pointer-events:none;
+  display:grid;place-items:center;padding:0 var(--right,0%) 0 var(--left,0%);
+  color:#17171b;clip-path:var(--cut)
+}
+.switch.moving a::before{color:#d0d0d0;clip-path:var(--outside,inset(100%))}
+.switch.moving a:first-child{--right:50%}
+.switch.moving a:last-child{--left:50%}
+.switch.moving a:first-child::after{font-weight:700;color:color-mix(in srgb,white var(--agent),#17171b)}
 .case-nav .switch a:hover{opacity:1}
 @media (hover:hover){
   .cover-links a:hover,.continue a:hover,.continue button:hover{opacity:.75}
@@ -210,7 +228,7 @@ button.inspect{cursor:zoom-in}
   .two{display:block}
   .two>p,h2+p,h3+p{margin-top:17px}
   .case-nav,.case-nav.reading{font-size:12px;height:58px;left:0;right:0;padding:0 4%}
-  .case-nav .switch,.case-nav.reading .switch{width:clamp(192px,100vw - 172px,276px)}
+  .case-nav .switch,.case-nav.reading .switch{width:clamp(192px,100vw - 172px,276px);height:44px}
   .case-nav:not(.reading) .switch,.case-nav .switch.moving{border-bottom-left-radius:min(44px,7vw);border-bottom-right-radius:min(44px,7vw)}
   .case-nav .switch a{font-size:clamp(10px,2.78vw,11px)}
   .case-nav .languages{gap:5px}

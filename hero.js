@@ -130,6 +130,46 @@
     if(resizeFrame) cancelAnimationFrame(resizeFrame)
     resizeFrame=requestAnimationFrame(measure)
   }
+
+  // Advance the real scroll position so the first gesture picks up at this frame.
+  function playIntroOnce(measured) {
+    if(reduce.matches || location.hash || scrollY ||
+       performance.getEntriesByType('navigation')[0]?.type==='back_forward') return
+    const holdMs=800, playMs=3200
+    const controller=new AbortController()
+    const {signal}=controller
+    const stop=()=>controller.abort()
+    const options={signal,passive:true}
+    for(const type of ['wheel','touchmove','pagehide','hashchange']){
+      addEventListener(type,stop,options)
+    }
+    addEventListener('keydown',e=>{
+      if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' ','Tab','Escape'].includes(e.key)) stop()
+    },options)
+    area.addEventListener('click',e=>{
+      if(e.target.closest('a')) stop()
+    },options)
+    reduce.addEventListener('change',stop,options)
+
+    let elapsed=0, previousTime=null, progress=0
+    document.addEventListener('visibilitychange',()=>{previousTime=null},options)
+    function advance(now) {
+      if(signal.aborted) return
+      // Also yield to scrollbar dragging, history restoration and other scrolls.
+      if(!particles.length || duration<=0 || Math.abs(scrollY-progress*duration)>1) return stop()
+      if(!document.hidden){
+        if(previousTime!==null) elapsed+=now-previousTime
+        previousTime=now
+        if(elapsed>holdMs){
+          progress=clamp((elapsed-holdMs)/playMs)
+          scrollTo({top:progress*duration,behavior:'instant'})
+          if(progress===1) return stop()
+        }
+      }
+      requestAnimationFrame(advance)
+    }
+    measured.then(()=>requestAnimationFrame(advance))
+  }
   stage.addEventListener('pointermove',e=>{
     if(last>.03 || reduce.matches || e.pointerType!=='mouse')return
     pointer=[e.clientX/w-.5,e.clientY/h-.5]
@@ -144,13 +184,14 @@
   if(!reduce.matches && location.hash.startsWith('#intro=')) {
     savedProgress=clamp(Number(location.hash.slice(7))||0)
   }
-  Promise.all([
+  const measured=Promise.all([
     document.fonts.load('300 100px Fraunces'),
     document.fonts.load('italic 300 100px Fraunces'),
     document.fonts.load('300 14px Poppins'),
     document.fonts.load('400 14px Poppins'),
     document.fonts.ready
   ]).then(measure,measure)
+  playIntroOnce(measured)
   document.fonts.addEventListener('loadingdone',layout)
 })()
 

@@ -19,6 +19,7 @@
 .meter-back::before{background:var(--meter-tone);width:var(--diameter);aspect-ratio:1;transition:scale .34s cubic-bezier(.3,.8,.5,1)}
 .meter-back:is(:hover,:focus-visible)::before{scale:1.18}
 .meter-stoplist{
+  touch-action:pinch-zoom;user-select:none;-webkit-user-select:none;
   position:relative;display:grid;grid-auto-rows:1fr;
   height:min(var(--count) * clamp(40px,5svh,57px),100svh - var(--start) - var(--cap) - 12px)
 }
@@ -26,10 +27,10 @@
   position:absolute;top:0;bottom:0;left:var(--axis);translate:-50% 0;
   width:var(--diameter);border-radius:999px;pointer-events:none;color:var(--meter-tone)
 }
-/* The extra half-width contains the point. The same wash fills the entire curve. */
+/* Leave room for both points while keeping the original tint and SVG dimensions. */
 .meter-ink{
-  position:absolute;inset:0 0 0 -50%;overflow:hidden;isolation:isolate;
-  background:var(--pale);clip-path:inset(0 0 0 33.333% round 999px)
+  position:absolute;inset:0 -50%;overflow:hidden;isolation:isolate;
+  background:var(--pale);clip-path:inset(0 25% round 999px)
 }
 .meter-ink::before{
   content:"";position:absolute;inset:0;
@@ -44,7 +45,7 @@
 }
 /* A faint, feathered tint spreads from the tip inside the fixed rail outline. */
 .meter-ink::after{
-  content:"";position:absolute;inset:0;transform-origin:left center;
+  content:"";position:absolute;inset:0 25% 0 0;transform-origin:left center;
   --dye:color-mix(in srgb,currentColor 50%,black);
   background:radial-gradient(ellipse 100% 50% at left center,
     var(--dye),color-mix(in srgb,var(--dye) 84%,transparent) 22%,
@@ -55,7 +56,7 @@
     scale(calc(1.9 + 1.1 * var(--diffusion,0)),calc(.18 + .6 * var(--diffusion,0)))
 }
 .meter-tip{
-  position:absolute;z-index:1;width:130%;left:66.6667%;top:var(--at);translate:-50% -50%;
+  position:absolute;z-index:1;width:97.5%;left:50%;top:var(--at);translate:-50% -50%;
   transition:opacity .2s
 }
 .over-dark .meter-tip{opacity:.42}
@@ -74,17 +75,25 @@
   transform-origin:center;transition:scale .28s cubic-bezier(.2,.8,.4,1)
 }
 .meter-stop span{
-  position:absolute;right:calc(100% + 8px);top:50%;translate:9px -50%;padding:.65em .95em;
+  position:absolute;right:calc(100% + 8px);top:50%;translate:9px -50%;
+  display:flex;align-items:center;height:32px;padding:0 12px;box-sizing:border-box;
   color:#fff;background:var(--tip,#222);border-radius:2em;white-space:nowrap;pointer-events:none;
-  font:400 13px/1.25 var(--body,var(--sans));opacity:0;transition:opacity .14s,translate .28s cubic-bezier(.2,.8,.35,1)
+  font:400 13px/1.25 var(--nav-sans,var(--sans,var(--body)));opacity:0;transition:opacity .14s,translate .28s cubic-bezier(.2,.8,.35,1)
 }
 .meter-stop i{font:italic 350 1.2em/1 Fraunces,serif;margin-right:.38em}
+.meter-stoplist.dragging .meter-stop span{opacity:.48;translate:0 -50%}
+.meter-stoplist.dragging .meter-stop.nearest span{opacity:1}
+.meter-stoplist.dragging.limited .meter-stop span{top:calc(50% + var(--label-offset,0px))}
+.meter-stoplist.dragging.limited .meter-stop:not(.near-label) span{visibility:hidden;opacity:0}
+.meter-stoplist.released.limited .meter-stop span{transition:none}
+.meter-stoplist.dragging .meter-stop::before{scale:1}
+.meter-stoplist.dragging,.meter-stoplist.dragging a{cursor:grabbing}
 .meter-stop:focus-visible::before{scale:1.18}
 .meter-stop:focus-visible span{opacity:1;translate:0 -50%}
 @media(hover:hover){
   .meter-stop:hover::before{scale:1.2}
   .meter-stop:hover:not(.close)::before{scale:1.6 1.24}
-  .meter-stop:hover span{opacity:1;translate:0 -50%}
+  :where(.meter-stoplist:not(.released)) .meter-stop:hover span{opacity:1;translate:0 -50%}
 }
 @media(forced-colors:active){
   .meter-rail{border:1px solid CanvasText}
@@ -123,7 +132,6 @@
 }
 .case-meter .meter-back,.case-meter .meter-stoplist{transition:--meter-tone .2s}
 .case-meter .over-dark{--meter-tone:color-mix(in srgb,var(--deep) 56%,white)}
-.case-meter .meter-stop span{font-family:var(--sans)}
 .case-meter a:focus-visible{outline:2px solid var(--deep);outline-offset:-2px}
 @media(max-width:700px){
   .meter{--diameter:clamp(8.5px,2.15vw,14px);--axis:calc(50% + .22 * var(--diameter))}

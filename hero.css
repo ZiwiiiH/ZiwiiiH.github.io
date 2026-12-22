@@ -4,9 +4,8 @@
 @font-face{font-family:Poppins;src:url(fonts/poppins-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:"Noto Serif SC";src:url(fonts/noto-serif-sc.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:"Noto Sans SC";src:url(fonts/noto-sans-sc.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Zhuque Fangsong";src:url(fonts/zhuque-name.woff2) format("woff2");font-weight:400;font-display:swap}
 :root{--paper:#ededed;--ink:#090909;--serif:Fraunces,Georgia,serif;--body:Poppins,Arial,sans-serif;--edge:clamp(20px,5vw,114px)}
-:root:lang(zh){--serif:Fraunces,"Noto Serif SC","Songti SC",SimSun,serif;--body:Poppins,"Noto Sans SC","PingFang SC","Microsoft YaHei UI",sans-serif;--signature:"Zhuque Fangsong",FangSong,serif}
+:root:lang(zh){--serif:Fraunces,"Noto Serif SC","Songti SC",SimSun,serif;--body:Poppins,"Noto Sans SC","PingFang SC","Microsoft YaHei UI",sans-serif}
 *{box-sizing:border-box}
 html{background:var(--paper);color:var(--ink);scroll-behavior:smooth}
 body,h1,h2,h3,p,figure{margin:0}
@@ -39,7 +38,8 @@ header .lang a+a:before{content:'/';margin:0 12px 0 -4px;display:inline-block;te
 .stage h1{font:300 12vw/1.11 Fraunces,Georgia,serif;letter-spacing:0;white-space:nowrap;text-align:center;position:relative;font-optical-sizing:none;font-variation-settings:"opsz" 144;opacity:0;pointer-events:none}
 .stage h1 span,.stage h1 em{display:inline-block}
 .stage h1 em{font-weight:300}
-:lang(zh) .stage header{font-family:var(--serif);font-weight:500;letter-spacing:.05em}
+:root:lang(zh){--nav-sans:Poppins,"Microsoft YaHei UI","PingFang SC","Noto Sans SC",sans-serif}
+:root:lang(zh) .stage header{font-family:var(--nav-sans);font-weight:400}
 .stage h1.readable{opacity:1;pointer-events:auto}
 .down{position:absolute;bottom:2vh;left:50%;transform:translateX(-50%);width:44px;height:44px;text-align:center;font:300 24px/44px Fraunces,serif;transition:translate .25s}
 .down:hover{translate:0 4px}
