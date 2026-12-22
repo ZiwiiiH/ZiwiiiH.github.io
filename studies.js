@@ -72,5 +72,16 @@
       }
     },{rootMargin:'0px 0px -5% 0px'})
     document.querySelectorAll('[data-reveal]').forEach(el=>observer.observe(el))
+    const survey=document.querySelector('.survey-stage')
+    if(survey){
+      // Wait until readers can see the data before starting the timed sequence.
+      survey.classList.add('waiting')
+      const reveal=new IntersectionObserver(([entry])=>{
+        if(!entry.isIntersecting)return
+        survey.classList.replace('waiting','arrived')
+        reveal.disconnect()
+      },{rootMargin:'0px 0px -22% 0px'})
+      reveal.observe(survey.querySelector('.graphs'))
+    }
   }
 })()

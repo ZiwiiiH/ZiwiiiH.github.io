@@ -24,7 +24,7 @@ section.pair.image-left>figure{grid-column:1;grid-row:1}
 .sequence:has([data-choice="1"][aria-pressed=true]) [data-frame]:not([data-frame="1"]),
 .sequence:has([data-choice="2"][aria-pressed=true]) [data-frame]:not([data-frame="2"]){opacity:.78;scale:.94}
 .sequence .frames>div:is(:hover,:focus-within){scale:1!important;opacity:1!important}
-.sequence .frames .zoom{height:100%}
+.sequence .frames .image-frame{height:100%}
 .spark{pointer-events:none;display:block;position:absolute;font:normal 5.3cqw/1 Georgia,serif;color:var(--star,var(--accent));z-index:1}
 .brackets{pointer-events:none;position:absolute;inset:6%;z-index:1;color:white;--stroke:linear-gradient(currentColor,currentColor);--x:11% 2px;--y:2px 15%;background:
  var(--stroke) top left/var(--x),var(--stroke) top left/var(--y),var(--stroke) top right/var(--x),var(--stroke) top right/var(--y),

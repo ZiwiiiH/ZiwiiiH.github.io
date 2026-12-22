@@ -24,16 +24,18 @@ h2 em,.ac-intro span,.date,.mark{color:var(--gold)}
 #cards>.pair{grid-template-columns:32% 1fr;gap:3cqw;margin:0 4.25cqw;padding:6.3cqw 0}
 @media(min-width:701px){.project-credits{margin-inline:4.25cqw}}
 .deck{display:grid;grid-template-columns:1fr 1.16fr .97fr;gap:1cqw}
-.deck button{rotate:-6deg;aspect-ratio:1;transition:rotate .4s,translate .4s}
+.deck .image-frame{rotate:-6deg;aspect-ratio:1;transition:rotate .4s,translate .4s}
 .deck img{height:100%;object-fit:contain}
-.deck figure:nth-child(2) button{rotate:3deg;width:98%;margin-top:-1.4cqw}
-.deck figure:nth-child(3) button{rotate:7deg}
-.deck figure:hover button,.deck button:focus-visible{rotate:0deg;translate:0 -5%}
-.deck figure:hover figcaption,.deck figure:focus-within figcaption{color:var(--gold)}
+.deck figure:nth-child(2) .image-frame{rotate:3deg;width:98%;margin-top:-1.4cqw}
+.deck figure:nth-child(3) .image-frame{rotate:7deg}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .deck figure:hover .image-frame{rotate:0deg;translate:0 -5%;transition-timing-function:cubic-bezier(.2,1.4,.38,1)}
+  .deck figure:hover figcaption{color:var(--gold)}
+}
 .deck figcaption{font:400 1.7cqw var(--title);text-align:center;letter-spacing:0;text-transform:none;margin-top:3cqw}
 .deck small{font-family:var(--sans);color:var(--gold);margin-bottom:1cqw}
 .sensor{position:relative;isolation:isolate}
-.sensor .zoom{height:54cqw;clip-path:polygon(0 15%,4% 15%,4% 10%,7% 10%,7% 5%,11% 5%,11% 0,100% 0,100% 100%,0 100%)}
+.sensor .image-frame{height:54cqw;clip-path:polygon(0 15%,4% 15%,4% 10%,7% 10%,7% 5%,11% 5%,11% 0,100% 0,100% 100%,0 100%)}
 .sensor img{height:100%;object-position:50% 58%}
 .sensor small{position:absolute;right:6cqw;top:0;background:var(--paper);padding:1cqw 3cqw}
 .sensor:before{content:"";position:absolute;z-index:1;bottom:-1px;left:0;width:100%;height:12cqw;background:var(--linen);clip-path:polygon(0 99%,8% 99%,8% 77%,11% 77%,11% 55%,14% 55%,14% 33%,17% 33%,17% 11%,20% 11%,20% 0,23% 0,23% 11%,26% 11%,26% 33%,29% 33%,29% 55%,32% 55%,32% 77%,35% 77%,35% 99%,100% 99%,100% 100%,0 100%)}
@@ -44,10 +46,10 @@ h2 em,.ac-intro span,.date,.mark{color:var(--gold)}
 #motif .pair p{margin-top:3cqw}
 #motif h2:lang(en){font-size:4.65cqw}
 .drawing{display:grid;grid-template-columns:40% 10% 40%;align-items:center;justify-content:space-between;margin:3cqw 0 6cqw}
-.drawing .zoom,.tests{mix-blend-mode:multiply}
-.diamond .zoom{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
-.diamond .zoom img{scale:1.06}
-.tracing .zoom,.specimen button{padding:1cqw;background:linear-gradient(var(--clay),var(--clay)) top left/6% 1px,linear-gradient(var(--clay),var(--clay)) top left/1px 8%,linear-gradient(var(--clay),var(--clay)) top right/6% 1px,linear-gradient(var(--clay),var(--clay)) top right/1px 8%,linear-gradient(var(--clay),var(--clay)) bottom left/6% 1px,linear-gradient(var(--clay),var(--clay)) bottom left/1px 8%,linear-gradient(var(--clay),var(--clay)) bottom right/6% 1px,linear-gradient(var(--clay),var(--clay)) bottom right/1px 8%;background-repeat:no-repeat}
+.drawing .image-frame,.tests{mix-blend-mode:multiply}
+.diamond .image-frame{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.diamond .image-frame img{scale:1.06}
+.tracing .image-frame,.specimen .image-frame{padding:1cqw;background:linear-gradient(var(--clay),var(--clay)) top left/6% 1px,linear-gradient(var(--clay),var(--clay)) top left/1px 8%,linear-gradient(var(--clay),var(--clay)) top right/6% 1px,linear-gradient(var(--clay),var(--clay)) top right/1px 8%,linear-gradient(var(--clay),var(--clay)) bottom left/6% 1px,linear-gradient(var(--clay),var(--clay)) bottom left/1px 8%,linear-gradient(var(--clay),var(--clay)) bottom right/6% 1px,linear-gradient(var(--clay),var(--clay)) bottom right/1px 8%;background-repeat:no-repeat}
 .drawing span{height:11cqw;background:radial-gradient(var(--clay) 21%,transparent 24%) 0 0/.62cqw .62cqw;clip-path:polygon(0 50%,100% 0,100% 100%)}
 .drawing figcaption,.specimen figcaption{margin-top:2.1cqw}
 .diamond figcaption,.specimen figcaption{text-align:center}
@@ -68,7 +70,7 @@ h2 em,.ac-intro span,.date,.mark{color:var(--gold)}
 #projection:after{bottom:-1px;top:auto}
 .projector{display:flex;align-items:center;gap:0;height:100%}
 .fabric{width:45cqw}
-.fabric .zoom{height:76cqw;mask-image:linear-gradient(transparent,black 12% 85%,transparent)}
+.fabric .image-frame{height:76cqw;mask-image:linear-gradient(transparent,black 12% 85%,transparent)}
 .fabric img{height:100%}
 .fabric figcaption{margin-left:var(--side);color:var(--gold)}
 .warp{position:relative;width:19cqw;height:100%}
@@ -86,7 +88,7 @@ h2 em,.ac-intro span,.date,.mark{color:var(--gold)}
 .tests+small{color:var(--clay)}
 .range{display:grid;grid-template-columns:46% 1fr;gap:5cqw;align-items:center;padding-top:5.4cqw;margin-top:6cqw}
 #print{display:grid;grid-template-columns:1fr 1fr;gap:4cqw;padding:4.5cqw 0 0;place-items:center}
-#print .zoom{height:60cqw}
+#print .image-frame{height:60cqw}
 #print img{height:100%}
 .receipt{position:absolute;text-align:center;width:39%;padding:8cqw 4.3cqw 4cqw;background:#ffefd7;color:var(--paper);margin-top:4.5cqw;box-shadow:0 2cqw 4cqw #0002;mask:linear-gradient(#000,#000) center / 100% calc(100% - 1.8cqw) no-repeat,conic-gradient(from 135deg at 50% 0%,black 90deg,transparent 0) 0 0/2cqw 2cqw repeat-x,conic-gradient(from -45deg at 50% 100%,black 90deg,transparent 0) 0 100%/2cqw 2cqw repeat-x}
 .receipt .mark,.receipt h2 em,.receipt .embroidery{color:var(--clay)}
@@ -126,6 +128,7 @@ h2 em,.ac-intro span,.date,.mark{color:var(--gold)}
   #poster{display:flex;flex-direction:column;gap:10vw;margin-top:13vw;padding:12vw 0}
   #poster h2,#poster h2:lang(en){font-size:9vw}
   #poster h2:lang(zh) em{display:inline;margin:0}
+  .board{width:100%}
   .board figcaption{font-size:12px}
   .ac-intro{display:block;padding:25vw 0 16vw}
   .ac-intro>*:not(.hall){max-width:none;margin:0 var(--side)}
@@ -146,17 +149,17 @@ h2 em,.ac-intro span,.date,.mark{color:var(--gold)}
   .deck{display:flex;flex-direction:column;gap:6vw}
   .deck figure{display:flex;align-items:center;gap:8vw}
   .deck figure:nth-child(2){flex-direction:row-reverse;justify-content:space-between}
-  .deck figure button,.deck figure:nth-child(2) button{width:40vw;margin:0}
+  .deck figure .image-frame,.deck figure:nth-child(2) .image-frame{width:40vw;margin:0}
   .deck figcaption{text-align:left;font-size:5.5vw;margin:0;max-width:42vw}
   .deck small{margin-bottom:4vw}
-  .sensor .zoom{height:85vw}
+  .sensor .image-frame{height:85vw}
   .sensor small{padding:2.5vw 5vw}
   .paper{padding:17vw var(--side)}
   #motif h2:lang(en){font-size:11.2vw}
   #motif h2 em,#code h2 em{margin-left:0}
   .drawing{margin:19vw 0 10vw;grid-template-columns:43% 6% 43%;align-items:end}
   .drawing span{align-self:center}
-  .drawing .zoom{height:39vw}
+  .drawing .image-frame{height:39vw}
   .drawing img{height:100%;object-fit:contain}
   .drawing figcaption,.specimen figcaption{margin-top:5vw;letter-spacing:0}
   .repeat{grid-template-columns:36% 1fr;padding:9vw 0 12vw}
@@ -173,7 +176,7 @@ h2 em,.ac-intro span,.date,.mark{color:var(--gold)}
   #projection:before,#projection:after,#print:before{height:3vw;background-size:auto;background:repeating-linear-gradient(to right,var(--linen) 0 3vw,transparent 3vw 6vw)}
   .projector{align-items:stretch}
   .fabric{width:68vw}
-  .fabric .zoom{height:136vw}
+  .fabric .image-frame{height:136vw}
   .warp{width:32vw;height:auto}
   .weft{padding:0 var(--side)}
   .weft .embroidery{display:none}
@@ -191,7 +194,7 @@ h2 em,.ac-intro span,.date,.mark{color:var(--gold)}
   .specimen figcaption{position:absolute;right:0;top:100%;width:65vw;text-align:right;font-size:max(12px,2.35vw);letter-spacing:0}
   .range{display:flex;flex-direction:column-reverse;gap:12vw;margin-top:22vw;padding-top:14vw}
   #print{padding-top:11vw;gap:2vw}
-  #print .zoom{height:78vw}
+  #print .image-frame{height:78vw}
   .receipt{position:relative;grid-column:1/-1;width:90%;padding:9vw 6vw 6vw;margin-top:-18vw}
   .receipt h2{font-size:9vw}
   .receipt h2 em{display:inline;margin-left:.18em}

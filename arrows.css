@@ -1,0 +1,8 @@
+/* Draw diagonal arrows in the link colour without depending on the OS emoji font. */
+:root{--arrow-ne:polygon(12% 0,100% 0,100% 88%,88% 88%,88% 21%,9% 100%,0 91%,79% 12%,12% 12%)}
+.link-arrow,.link-out::after,.pastimes .counter a::after{
+  display:inline-block;flex:none;width:.76em;height:.76em;vertical-align:baseline;
+  background:currentColor;clip-path:var(--arrow-ne);forced-color-adjust:none
+}
+.link-out::after,.pastimes .counter a::after{content:"";margin-inline-start:.55em}
+.prev .link-arrow{scale:-1 1}

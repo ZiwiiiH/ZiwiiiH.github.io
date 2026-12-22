@@ -26,7 +26,7 @@
     }
   }
   const native='video,iframe,input:not([type=range]),textarea,select,[contenteditable]:not([contenteditable=false]),:disabled,[inert]'
-  const action='a[href],button:enabled,summary,[role=button],[role=link],[role=tab],input[type=range],.skills,.club-strip,.trip-gallery,[data-camera],.image-stage,.press-stage img,.viewer'
+  const action='a[href],button:enabled,summary,[role=button],[role=link],[role=tab],input[type=range],.skills,.club-strip,.trip-gallery,[data-camera],.image-stage,.viewer'
   const brightness=(r,g,b)=>.299*r+.587*g+.114*b
 
   // Read the nearest painted surface. For a gradient use its contrasting text.

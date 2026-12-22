@@ -9,6 +9,7 @@
 <link rel="alternate" hreflang="zh" href="tamar-website-zh.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="tamar.css">
+<link rel="stylesheet" href="arrows.css">
 <link rel="stylesheet" href="tamar-website.css">
 <link rel="stylesheet" href="meter.css">
 <link rel="stylesheet" href="pointer.css">
@@ -85,19 +86,19 @@
     <p>Tap 的三位助手分别负责广告投放、店铺运营和市场调研。<br>我参与了 Tamar 官网的交互与视觉设计，搭建了助手介绍模板和分步演示组件。</p></section>
 <section id="pages" class=""><div class="showcase">
 <div class="sheetLabel a">A　 /　Platform overview</div>
-<div class="sheet a" role="button" aria-label="放大 Tap 首页" tabindex="0"><img src="assets/tamar-tap.webp" width="1696" height="10745" loading="lazy" alt="Tap 平台首页"><div class="live" aria-hidden="true"><div class="reel"><img src="assets/tamar-custom.webp" alt="" ><img src="assets/tamar-77960.webp" alt="" ><img src="assets/tamar-selina.webp" alt="" ></div><div class="badge"></div></div></div>
+<div class="sheet a"><img src="assets/tamar-tap.webp" width="1696" height="10745" loading="lazy" alt="Tap 平台首页"><div class="live" aria-hidden="true"><div class="reel"><img src="assets/tamar-custom.webp" alt="" ><img src="assets/tamar-77960.webp" alt="" ><img src="assets/tamar-selina.webp" alt="" ></div><div class="badge"></div></div></div>
 <div class="sheetLabel b">B　 /　Product detail</div>
-<div class="sheet b" role="button" aria-label="放大 Lamta 产品页" tabindex="0"><img src="assets/tamar-lamta.webp" width="1440" height="5685" loading="lazy" alt="Lamta 产品页"></div>
+<div class="sheet b"><img src="assets/tamar-lamta.webp" width="1440" height="5685" loading="lazy" alt="Lamta 产品页"></div>
 <div id="intro" class="abs">
 <div class="tag">01　 /　 Page layout</div>
 <h2>首页选助手，详情看案例</h2>
 <p>我在首页按任务介绍助手，在产品页用操作演示和卖家案例展示具体用法。</p>
-<div class="actions"><button id="hide" aria-pressed="false">隐藏讲解</button><i></i><button class="open">首页 ↗</button><button class="open">产品页 ↗</button></div>
+<div class="actions"><button id="hide" aria-pressed="false">隐藏讲解</button></div>
 </div>
 <div class="stage1 notes">
 <div class="hint"><b>A</b>平台首页　 /　技术支持</div>
 <h3>从商品编号<br>到分析报告</h3>
-<button class="diagram" aria-label="放大查看技术支持设计稿"><span class="crop"><img class="graph" src="assets/tamar-workflow.webp" loading="lazy" alt="商品分析流程图"></span><span class="see">↗</span></button>
+<div class="diagram"><span class="crop"><img class="graph" src="assets/tamar-workflow.webp" loading="lazy" alt="商品分析流程图"></span></div>
 <p>卖家输入 ASIN 后，AgentOS 调用电商工具采集信息，再借助大模型生成报告。</p>
 </div>
 <div class="stage2 notes">
@@ -136,7 +137,7 @@
 <div class="story">
 <div class="comment">
 <blockquote class="quoteText" aria-live="polite" lang="en">“I sell yoga equipment on Amazon, and I was constantly struggling with the impact of my competitors, whose frequent price changes made it difficult to compete. Fortunately, an AI tool has revolutionized how I handle my advertising... I highly recommend it to anyone looking to enhance their advertising strategy and boost their returns.”</blockquote>
-<div class="source"><span>亚马逊瑜伽用品卖家</span><button id="translate">查看译文　↗</button></div>
+<div class="source"><span>亚马逊瑜伽用品卖家</span><button class="link-out" id="translate">查看译文</button></div>
 </div>
 <img class="product" src="assets/tamar-product.webp" loading="lazy" alt="卖家经营的瑜伽辅助器材">
 </div></div>
@@ -147,7 +148,13 @@
     <p>组间距固定为 19 px。正文每多一行，按钮组下移 30 px。试用在前，详情在后，三位助手的按钮顺序一致。</p></div></div>
     <div class="spec"><div data-profile="0" >
       <div class="left-rule"><div class="rule"><span>角色与问候 /</span>669 × 443</div>
-        <div class="character-panel"><img src="assets/tamar-adcard.webp" alt="Lamta · 广告投放" loading="lazy" width="1260" height="443"></div>
+        <div class="character-panel">
+          <img src="assets/tamar-persona-0.webp" alt="Lamta · 广告投放" loading="lazy" width="669" height="443">
+          <div class="greeting">
+            <div class="hello">Hi I’m Lamta.<span>Hosting your shop, I can help you ...</span></div>
+            <img src="assets/tamar-metric-0.webp" alt="" loading="lazy"><img src="assets/tamar-metric-1.webp" alt="" loading="lazy"><img src="assets/tamar-metric-2.webp" alt="" loading="lazy">
+          </div>
+        </div>
       </div>
       <div class="measure"><div class="rule"><span>纵向 Auto Layout /</span>524 × 431</div>
         <div class="copy-panel" style="aspect-ratio:524/431">
@@ -157,7 +164,13 @@
       </div>
     </div><div data-profile="1" hidden>
       <div class="left-rule"><div class="rule"><span>角色与问候 /</span>669 × 443</div>
-        <div class="character-panel"><img src="assets/tamar-opcard.webp" alt="Ollie · 店铺运营" loading="lazy" width="1260" height="443"></div>
+        <div class="character-panel">
+          <img src="assets/tamar-persona-1.webp" alt="Ollie · 店铺运营" loading="lazy" width="669" height="443">
+          <div class="greeting">
+            <div class="hello">Hi I’m Ollie.<span>Hosting your shop, I can help you ...</span></div>
+            <img src="assets/tamar-metric-0.webp" alt="" loading="lazy"><img src="assets/tamar-metric-1.webp" alt="" loading="lazy"><img src="assets/tamar-metric-2.webp" alt="" loading="lazy">
+          </div>
+        </div>
       </div>
       <div class="measure"><div class="rule"><span>纵向 Auto Layout /</span>524 × 372</div>
         <div class="copy-panel" style="aspect-ratio:524/372">
@@ -167,7 +180,13 @@
       </div>
     </div><div data-profile="2" hidden>
       <div class="left-rule"><div class="rule"><span>角色与问候 /</span>669 × 443</div>
-        <div class="character-panel"><img src="assets/tamar-recard.webp" alt="Selina · 市场调研" loading="lazy" width="1260" height="479"></div>
+        <div class="character-panel">
+          <img src="assets/tamar-persona-2.webp" alt="Selina · 市场调研" loading="lazy" width="669" height="443">
+          <div class="greeting">
+            <div class="hello">Hi I’m Selina.<span>Hosting your shop, I can help you ...</span></div>
+            <img src="assets/tamar-metric-0.webp" alt="" loading="lazy"><img src="assets/tamar-metric-1.webp" alt="" loading="lazy"><img src="assets/tamar-metric-2.webp" alt="" loading="lazy">
+          </div>
+        </div>
       </div>
       <div class="measure"><div class="rule"><span>纵向 Auto Layout /</span>524 × 479</div>
         <div class="copy-panel" style="aspect-ratio:524/479">
@@ -185,23 +204,32 @@
     <div class="dialogue"><div class="messages"><img src="assets/tamar-81968.webp" alt="" loading="lazy"><img src="assets/tamar-81970.webp" alt="" loading="lazy"><img src="assets/tamar-81990.webp" alt="" loading="lazy"><img src="assets/tamar-81999.webp" alt="" loading="lazy"></div>
     <div class="descriptions"><div class="leader"><h4>助手提问</h4><small>浅色气泡靠左，选项跟在问题下。</small></div><div class="leader"><h4>卖家选择</h4><small>蓝色标记当前选项，回复靠右。</small></div><div class="leader"><h4>反馈结果</h4><small>在左侧回复，保留查看详情的入口。</small></div></div></div>
     <div class="caption"><span>广告偏好设置　 /　六个变体中的三个关键状态</span><small>Trusted02　　797 × 536 px</small></div>
-    <div class="states"><button data-full="assets/tamar-81754.webp" data-caption="展开投放策略" aria-haspopup="dialog"><img src="assets/tamar-81754.webp" alt="" loading="lazy"><em>02</em>　　 展开投放策略</button><button data-full="assets/tamar-81856.webp" data-caption="询问是否调整" aria-haspopup="dialog"><img src="assets/tamar-81856.webp" alt="" loading="lazy"><em>04</em>　　 询问是否调整</button><button data-full="assets/tamar-81958.webp" data-caption="确认调整结果" aria-haspopup="dialog"><img src="assets/tamar-81958.webp" alt="" loading="lazy"><em>06</em>　　 确认调整结果</button></div></section>
+    <div class="states"><div><img src="assets/tamar-81754.webp" alt="" loading="lazy"><em>02</em>　　 展开投放策略</div><div><img src="assets/tamar-81856.webp" alt="" loading="lazy"><em>04</em>　　 询问是否调整</div><div><img src="assets/tamar-81958.webp" alt="" loading="lazy"><em>06</em>　　 确认调整结果</div></div></section>
 <section id="journey" class="">
     <div class="tag">04　 /　交互模板搭建</div>
     <h2>一套模板，演示五步托管流程。</h2>
     <p>我把操作演示和步骤导航搭成一个联动模板。左边切换表单、对话或报告，右边保留全部步骤，只改变当前项的颜色。访客能随时看出自己到了哪一步。</p>
-    <div class="demo"><div><div class="rule">可替换的演示内容　 /　826 × 667</div><div class="current" aria-live="polite"><img src="assets/tamar-83221.webp" alt="查看报告" loading="lazy"></div></div>
-    <div><div class="rule">固定步骤导航　 /　406 × 667</div><div class="steps"><button data-step="0" aria-label="01 Connect your seller account" aria-pressed="false"><span>01　Connect your seller account</span></button><button data-step="1" aria-label="02 Assess your PPC campaigns" aria-pressed="false"><span>02　Assess your PPC campaigns</span></button><button data-step="2" aria-label="03 Start your ad service" aria-pressed="false"><span>03　Start your ad service</span></button><button data-step="3" aria-label="04 Read Lamta’s executive report" aria-pressed="true"><span>04　Read Lamta’s executive report</span></button><button data-step="4" aria-label="05 Interact and grow with Lamta" aria-pressed="false"><span>05　Interact and grow with Lamta</span></button></div></div></div>
-    <div class="previews"><button data-step="0" aria-label="01 连接店铺" aria-pressed="false"><img src="assets/tamar-84536.webp" alt="" loading="lazy"><span>01　连接店铺</span></button><button data-step="1" aria-label="02 评估广告" aria-pressed="false"><img src="assets/tamar-84556.webp" alt="" loading="lazy"><span>02　评估广告</span></button><button data-step="2" aria-label="03 开启托管" aria-pressed="false"><img src="assets/tamar-87124.webp" alt="" loading="lazy"><span>03　开启托管</span></button><button data-step="3" aria-label="04 查看报告" aria-pressed="true"><img src="assets/tamar-83221.webp" alt="" loading="lazy"><span>04　查看报告</span></button><button data-step="4" aria-label="05 反馈与调整" aria-pressed="false"><img src="assets/tamar-87283.webp" alt="" loading="lazy"><span>05　反馈与调整</span></button></div></section>
+    <div class="demo"><div><div class="rule">可替换的演示内容　 /　826 × 667</div>
+      <div class="current">
+        <div class="scene" role="img" aria-label="Connect your seller account"></div>
+        <div class="playback">
+          <div class="segments" role="group" aria-label="演示片段"></div>
+          <button class="play-toggle" type="button" aria-label="暂停演示"></button>
+        </div>
+      </div>
+      <script type="application/json" id="journey-frames">{"69271":{"wait":0,"transition":500,"layers":[["info","assets/tamar-ui-69280.webp",186,200,455,215]]},"69284":{"wait":1,"transition":300,"layers":[["6477","assets/tamar-ui-69294.webp",283,262,434,84],["lamta","assets/tamar-pose-66386.webp",146,233,104,112]]},"69332":{"wait":0,"transition":300,"layers":[["6477","assets/tamar-ui-69342.webp",283,240,434,127],["lamta","assets/tamar-pose-66386.webp",146,233,104,112]]},"69380":{"wait":0,"transition":300,"layers":[["6477","assets/tamar-ui-69342.webp",283,191,434,127],["6474","assets/tamar-ui-69408.webp",310,348,407,60],["lamta","assets/tamar-pose-66386.webp",146,233,104,112]]},"69428":{"wait":1600,"transition":300,"layers":[["6477","assets/tamar-ui-69342.webp",283,151,434,127],["6474","assets/tamar-ui-69408.webp",310,308,407,60],["6479","assets/tamar-ui-69465.webp",283,397,434,57],["lamta","assets/tamar-pose-66386.webp",146,233,104,112]]},"82442":{"wait":300,"transition":300,"layers":[["6477","assets/tamar-ui-82454.webp",283,211,434,186],["lamta","assets/tamar-pose-69727.webp",130,223,116,161]]},"82526":{"wait":0,"transition":300,"layers":[["6465","assets/tamar-ui-82575.webp",283,183,434,241],["lamta","assets/tamar-pose-69727.webp",130,223,116,161]]},"82665":{"wait":0,"transition":300,"layers":[["6465","assets/tamar-ui-82714.webp",283,156,434,295],["lamta","assets/tamar-pose-69727.webp",130,223,116,161]]},"82804":{"wait":0,"transition":300,"layers":[["6465","assets/tamar-ui-82714.webp",283,156,434,295],["lamta","assets/tamar-pose-69727.webp",130,223,116,161]]},"82943":{"wait":0,"transition":300,"layers":[["6465","assets/tamar-ui-82992.webp",283,165,434,277],["lamta","assets/tamar-pose-69727.webp",130,223,116,161]]},"83082":{"wait":0,"transition":300,"layers":[["6465","assets/tamar-ui-83131.webp",283,174,434,259],["lamta","assets/tamar-pose-69727.webp",130,223,116,161]]},"83221":{"wait":0,"transition":300,"layers":[["6465","assets/tamar-ui-83270.webp",283,138,434,331],["lamta","assets/tamar-pose-69727.webp",130,223,116,161]]},"83360":{"wait":0,"transition":300,"layers":[["6477","assets/tamar-ui-83372.webp",283,186,434,236],["lamta","assets/tamar-pose-69727.webp",130,223,116,161]]},"83444":{"wait":0,"transition":800,"layers":[["6477","assets/tamar-ui-83456.webp",283,153,434,303],["lamta","assets/tamar-pose-69727.webp",130,223,116,161]]},"83528":{"wait":0,"transition":300,"layers":[["6477","assets/tamar-ui-83540.webp",283,174,434,240],["lamta","assets/tamar-pose-69727.webp",130,223,116,161]]},"84240":{"wait":1000,"transition":300,"layers":[["6477","assets/tamar-ui-84250.webp",283,272,434,82],["lamta","assets/tamar-pose-68049.webp",146,233,97,168]]},"84289":{"wait":1000,"transition":300,"layers":[["6477","assets/tamar-ui-84250.webp",283,146,434,82],["6464","assets/tamar-ui-84309.webp",283,251,434,211],["lamta","assets/tamar-pose-68049.webp",146,233,97,168]]},"84359":{"wait":1000,"transition":300,"layers":[["6477","assets/tamar-ui-84250.webp",283,88,434,82],["6464","assets/tamar-ui-84379.webp",283,193,434,190],["6485","assets/tamar-ui-84388.webp",283,406,434,114],["lamta","assets/tamar-pose-68049.webp",146,233,97,168]]},"84429":{"wait":1000,"transition":300,"layers":[["6477","assets/tamar-ui-84250.webp",283,88,434,82],["6464","assets/tamar-ui-84379.webp",283,193,434,190],["6485","assets/tamar-ui-84458.webp",283,406,434,114],["lamta","assets/tamar-pose-68049.webp",146,233,97,168]]},"84500":{"wait":1000,"transition":800,"layers":[["info","assets/tamar-ui-84509.webp",186,204,455,203]]},"84514":{"wait":800,"transition":300,"layers":[["screen","assets/tamar-ui-84521.webp",163,90,501,428],["mouse","assets/tamar-ui-84522.webp",571,450,81,93],["info","assets/tamar-ui-84523.webp",321,526,185,41]]},"84525":{"wait":800,"transition":300,"layers":[["screen","assets/tamar-ui-84532.webp",163,90,501,429],["mouse","assets/tamar-ui-84522.webp",571,450,81,93],["info","assets/tamar-ui-84523.webp",321,526,185,41]]},"84536":{"wait":800,"transition":300,"layers":[["info","assets/tamar-ui-84523.webp",321,526,185,41],["screen","assets/tamar-ui-84545.webp",163,90,501,426],["mouse","assets/tamar-ui-84522.webp",571,449,81,93]]},"84556":{"wait":0,"transition":300,"layers":[["info","assets/tamar-ui-84565.webp",186,200,455,207]]},"84570":{"wait":0,"transition":300,"layers":[["6477","assets/tamar-ui-84580.webp",283,252,434,103],["lamta","assets/tamar-pose-66386.webp",146,233,104,112]]},"84667":{"wait":0,"transition":300,"layers":[["6477","assets/tamar-ui-84677.webp",283,124,434,360],["lamta","assets/tamar-pose-66386.webp",146,233,104,112],["mouse","assets/tamar-ui-84522.webp",341,432,81,93]]},"84765":{"wait":0,"transition":500,"layers":[["6477","assets/tamar-ui-84775.webp",283,154,434,299],["lamta","assets/tamar-pose-66386.webp",146,233,104,112],["mouse","assets/tamar-ui-84522.webp",332,397,81,93]]},"84863":{"wait":1000,"transition":300,"layers":[["6477","assets/tamar-ui-84873.webp",283,253,434,103],["lamta","assets/tamar-pose-66386.webp",146,233,104,112]]},"84960":{"wait":100,"transition":800,"layers":[["6477","assets/tamar-ui-84970.webp",283,166,434,277],["lamta","assets/tamar-pose-66386.webp",146,233,104,112]]},"85057":{"wait":0,"transition":800,"layers":[["6477","assets/tamar-ui-85067.webp",283,166,434,277],["lamta","assets/tamar-pose-66386.webp",146,233,104,112]]},"85154":{"wait":0,"transition":800,"layers":[["6477","assets/tamar-ui-85164.webp",283,128,434,140],["6464","assets/tamar-ui-85222.webp",283,291,434,190],["lamta","assets/tamar-pose-66386.webp",146,233,104,112]]},"85259":{"wait":0,"transition":300,"layers":[["6477","assets/tamar-ui-85269.webp",283,211,434,186],["lamta","assets/tamar-pose-69727.webp",130,223,116,161]]},"85373":{"wait":800,"transition":300,"layers":[["6477","assets/tamar-ui-85383.webp",283,144,434,320],["lamta","assets/tamar-pose-69727.webp",130,223,116,161]]},"85658":{"wait":800,"transition":500,"layers":[["6477","assets/tamar-ui-85668.webp",283,80,434,448],["lamta","assets/tamar-pose-69727.webp",130,223,116,161]]},"85943":{"wait":800,"transition":500,"layers":[["6478","assets/tamar-ui-86103.webp",283,25,434,559],["lamta","assets/tamar-pose-69727.webp",130,223,116,161]]},"86228":{"wait":1,"transition":300,"layers":[["6478","assets/tamar-ui-86388.webp",283,-154,434,559],["6486","assets/tamar-ui-86491.webp",283,428,434,116],["lamta","assets/tamar-pose-69727.webp",130,223,116,161],["mouse","assets/tamar-ui-84522.webp",369,485,81,93]]},"86514":{"wait":0,"transition":300,"layers":[["6478","assets/tamar-ui-86388.webp",283,-154,434,559],["6486","assets/tamar-ui-86777.webp",283,428,434,116],["lamta","assets/tamar-pose-69727.webp",130,223,116,161],["mouse","assets/tamar-ui-84522.webp",369,482,81,93]]},"86801":{"wait":300,"transition":300,"layers":[["6464","assets/tamar-ui-86811.webp",283,155,434,103],["sage","assets/tamar-ui-86820.webp",283,268,434,186],["mouse","assets/tamar-ui-84522.webp",466,409,81,93],["lamta","assets/tamar-pose-69727.webp",130,223,116,161]]},"86870":{"wait":300,"transition":300,"layers":[["6464","assets/tamar-ui-86811.webp",283,155,434,103],["sage","assets/tamar-ui-86820.webp",283,268,434,186],["mouse","assets/tamar-ui-84522.webp",321,391,81,93],["lamta","assets/tamar-pose-69727.webp",130,223,116,161]]},"86939":{"wait":0,"transition":300,"layers":[["6464","assets/tamar-ui-86949.webp",283,274,434,61],["mouse","assets/tamar-ui-84522.webp",466,409,81,93],["lamta","assets/tamar-pose-69727.webp",130,223,116,161]]},"87008":{"wait":1600,"transition":300,"layers":[["6464","assets/tamar-ui-86811.webp",283,155,434,103],["sage","assets/tamar-ui-87027.webp",283,268,434,186],["lamta","assets/tamar-pose-69727.webp",130,223,116,161]]},"87076":{"wait":300,"transition":300,"layers":[["lamta","assets/tamar-pose-69727.webp",130,223,116,161],["confirm","assets/tamar-ui-87084.webp",0,0,826,608]]},"87124":{"wait":300,"transition":300,"layers":[["lamta","assets/tamar-pose-69727.webp",130,223,116,161],["confirm","assets/tamar-ui-87132.webp",0,0,826,608]]},"87182":{"wait":0,"transition":300,"layers":[["content","assets/tamar-ui-87193.webp",188,89,544,439],["lamta","assets/tamar-ui-87280.webp",93,223,116,165]]},"87283":{"wait":0,"transition":300,"layers":[["info","assets/tamar-ui-87292.webp",173,109,506,424],["lamta","assets/tamar-ui-87280.webp",93,223,116,165]]},"87328":{"wait":0,"transition":300,"layers":[["info","assets/tamar-ui-87337.webp",151,129,527,418],["lamta","assets/tamar-ui-87280.webp",93,223,116,165]]}}</script>
+    </div>
+    <div><div class="rule">固定步骤导航　 /　406 × 667</div><div class="steps"><button data-step="0" aria-label="01 Connect your seller account" aria-pressed="true"><span>01　Connect your seller account</span></button><button data-step="1" aria-label="02 Assess your PPC campaigns" aria-pressed="false"><span>02　Assess your PPC campaigns</span></button><button data-step="2" aria-label="03 Start your ad service" aria-pressed="false"><span>03　Start your ad service</span></button><button data-step="3" aria-label="04 Read Lamta’s executive report" aria-pressed="false"><span>04　Read Lamta’s executive report</span></button><button data-step="4" aria-label="05 Interact and grow with Lamta" aria-pressed="false"><span>05　Interact and grow with Lamta</span></button></div></div></div>
+    <div class="previews"><button data-step="0" aria-label="01 连接店铺" aria-pressed="true"><img src="assets/tamar-84536.webp" alt="" loading="lazy"><span>01　连接店铺</span></button><button data-step="1" aria-label="02 评估广告" aria-pressed="false"><img src="assets/tamar-84556.webp" alt="" loading="lazy"><span>02　评估广告</span></button><button data-step="2" aria-label="03 开启托管" aria-pressed="false"><img src="assets/tamar-87124.webp" alt="" loading="lazy"><span>03　开启托管</span></button><button data-step="3" aria-label="04 查看报告" aria-pressed="false"><img src="assets/tamar-83221.webp" alt="" loading="lazy"><span>04　查看报告</span></button><button data-step="4" aria-label="05 反馈与调整" aria-pressed="false"><img src="assets/tamar-87283.webp" alt="" loading="lazy"><span>05　反馈与调整</span></button></div></section>
 
 <div class="continue">
-<a data-tamar href="lamta-zh.html"><small>继续浏览　 /　 TAMAR</small><h3>AI Agent 产品设计　↗</h3></a>
+<a data-tamar href="lamta-zh.html"><small>继续浏览　 /　 TAMAR</small><h3 class="link-out">AI Agent 产品设计</h3></a>
 <button data-top>返回顶部　↑</button>
 </div>
 </main>
 <footer>
   <a data-return href="zh.html#featured">←　全部作品</a>
-  <a data-go class="prev" href="gelato-zh.html"><small>上一个项目</small><span>Gigi’s Gelato <b aria-hidden="true">↖</b></span></a><a data-go class="next" href="odyssey-zh.html"><small>下一个项目</small><span>迁徙 <b aria-hidden="true">↗</b></span></a>
+  <a data-go class="prev" href="gelato-zh.html"><small>上一个项目</small><span>Gigi’s Gelato <b class="link-arrow" aria-hidden="true"></b></span></a><a data-go class="next" href="odyssey-zh.html"><small>下一个项目</small><span>迁徙 <b class="link-arrow" aria-hidden="true"></b></span></a>
 </footer>
 <div class="meter case-meter" role="navigation" aria-label="项目章节" inert>
     <a class="meter-back" href="#top" aria-label="返回项目顶部" title="返回项目顶部"></a>

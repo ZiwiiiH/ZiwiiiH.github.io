@@ -64,27 +64,48 @@ nav a[aria-current]{background:var(--paper);color:var(--ink)}
 :root:lang(zh) nav :is(.tabs a,a[href^="mailto:"]){font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-weight:500;letter-spacing:.075em}
 :root:lang(zh) nav .tabs span{font:italic 350 1em/1 Fraunces,serif}
 :root:lang(zh) nav .lang{font-weight:350}
-#featured,#archive,#interest,footer{margin-inline:var(--margin)}
+#archive,#interest,footer{margin-inline:var(--margin)}
 #interest a:hover,footer a:hover{opacity:.75}
-#featured{display:grid;grid-template-columns:repeat(2,1fr);padding-block:clamp(64px,10vw,195px) 0}
-.tile{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;position:relative}
+/* Keep the image grid fixed while insetting the copy away from each photo. */
+#featured{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));container-type:inline-size;
+  margin-inline:max(16px,3.25vw,calc(var(--margin) - min(5.25vw,104px)));
+  padding-top:clamp(80px,14.4svh,118px);gap:12px
+}
+.tile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:min(2.4cqw,22px);align-items:stretch;position:relative}
 .photo{position:relative;overflow:hidden;background:#d9d9d9;isolation:isolate}
 .photo img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:transform .65s cubic-bezier(.2,.7,.25,1),filter .45s}
-.tile .photo{min-height:15vw}
-.tile>div:last-child{align-self:center;padding:1.2vw}
-.tile p{min-height:2.9em}
+.tile .photo{min-height:clamp(164px,16.3cqw,268px)}
+.tile>div:last-child{align-self:center}
 .tile:nth-child(n+3) .photo{order:1}
 .tile:nth-child(n+3){text-align:right}
-.tile span{display:block;font:300 clamp(48px,5.2vw,112px)/.96 Fraunces,serif;letter-spacing:-.065em;font-variant-numeric:lining-nums}
-.tile h2{font:italic 400 clamp(17px,1.45vw,30px)/1.13 var(--serif);margin:.3em 0 .28em;letter-spacing:-.035em}
-.tile p{font:300 clamp(12px,.98vw,19px)/1.45 var(--body);color:#373737;text-wrap:pretty}
+.tile span{display:block;font:300 clamp(42px,4.7cqw,55px)/.96 Fraunces,serif;letter-spacing:-.065em;font-variant-numeric:lining-nums}
+.tile h2{font:italic 400 clamp(17px,1.84cqw,21.5px)/1.13 var(--serif);margin:12px 0 9px;letter-spacing:-.025em}
+.tile p{font:350 clamp(13px,1.29cqw,15px)/1.48 var(--body);color:#373737;text-wrap:balance}
+/* Reserve the same caption space across each pair to align the numbers and titles. */
+@media(min-width:861px){
+  #featured{grid-auto-rows:1fr}
+  .tile{--copy-inset:clamp(6px,3cqw - 18px,22px)}
+  .tile:nth-child(-n+2)>div:last-child{margin-inline-start:var(--copy-inset)}
+  .tile:nth-child(n+3)>div:last-child{margin-inline-end:var(--copy-inset)}
+  .tile p{min-height:2lh}
+  .tile:nth-child(n+3) p{min-height:3lh}
+  @container (min-width:860px){
+    :lang(zh) .tile:nth-child(n+3) p{min-height:2lh}
+  }
+  @container (min-width:1348px){
+    .tile:nth-child(n+3) p{min-height:2lh}
+  }
+}
 .tile span,.tile h2{transition:translate .35s}
 .tile:focus-visible,[data-project][data-restored]:focus-visible{outline:none}
 .tile:focus-visible:not([data-restored]){outline:2px solid currentColor;outline-offset:-3px}
 [data-id=lamta] .photo,#lamta .photo,#care figure,#raining figure{background:#141414}
 [data-id=lamta] img,#lamta .photo img{object-fit:contain}
-#focusbot .photo{background:white}
-#focusbot .photo img{object-fit:contain}
+/* Keep both the keyboard and the assembly diagram inside the hover crop. */
+#focusbot .photo img{object-position:68% 50%}
+/* The game artwork has an uneven white margin baked into the bitmap. */
+#raining .photo img{inset:-18% auto auto -7%;width:114%;height:127%}
 [data-id=focusbot] .photo img{width:162%;object-position:45% 48%}
 @media(max-width:700px){[data-id=focusbot] .photo img{width:100%;object-position:12% 50%}}
 #compute .photo img{object-position:50% 40%}
@@ -104,9 +125,11 @@ h2,h3{font-weight:400}
 :lang(zh) .divider h2{-webkit-text-stroke:0;line-height:1.06;letter-spacing:.065em;padding-left:.065em;font-weight:500;font-size:clamp(32px,3.7vw,76px)}
 :lang(zh) .divider p{font-weight:380;letter-spacing:.075em;color:#444}
 .category{display:grid;grid-template-columns:minmax(0,1fr)}
+#archive .divider{margin-block-start:clamp(20px,2.5vw,48px)}
 article{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:stretch;scroll-margin-top:calc(var(--bar) + clamp(22px,4vw,82px))}
 article+article{margin-top:clamp(36px,3vw,68px)}
-article .photo{grid-column:span 5;min-height:clamp(242px,20.62vw,416px)}
+/* Keep archive covers independent of the length of the adjacent description. */
+article .photo{grid-column:span 5;width:100%;aspect-ratio:1.95;align-self:start}
 article .copy{grid-column:span 7;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(18px,2vw,40px)}
 article:nth-of-type(even) .copy{order:-1;align-items:flex-end;text-align:right}
 article h3{font:400 clamp(25px,2.22vw,46px)/1.2 var(--serif);letter-spacing:-.027em}
@@ -145,17 +168,11 @@ footer small{grid-column:1/-1;border-top:1px solid #777;text-align:center;paddin
     --bar:clamp(46px,5.8svh,58px);
   }
   nav{padding-inline:var(--margin);font-size:clamp(15px,min(1.28vw,2.1svh),20px)}
-  #about,#featured,#archive,#interest{container-type:inline-size}
+  #about,#archive,#interest{container-type:inline-size}
   #about{align-items:center;padding-bottom:clamp(52px,8svh,88px)}
   #about p{margin-inline-start:2cqw;font-size:clamp(21px,2cqw,28px)}
   :lang(zh) #about p{font-size:clamp(18px,1.68cqw,24px)}
   .profile-link{font-size:clamp(14px,1.2cqw,17px)}
-  #featured{padding-top:clamp(44px,7svh,80px)}
-  .tile .photo{min-height:15cqw}
-  .tile>div:last-child{padding:1.24cqw}
-  .tile span{font-size:clamp(44px,4.9cqw,70px)}
-  .tile h2{font-size:clamp(17px,1.55cqw,22px)}
-  .tile p{font-size:clamp(13px,1.08cqw,15px)}
   /* Let the archive breathe on wide screens even after the text column stops growing. */
   .divider{height:clamp(280px,min(25.65vw,40svh),437px)}
   .divider>span{font-size:clamp(162px,15.8cqw,228px)}
@@ -165,7 +182,6 @@ footer small{grid-column:1/-1;border-top:1px solid #777;text-align:center;paddin
   .divider p{font-size:clamp(13px,1.04cqw,15px);padding-top:.72cqw}
   article{column-gap:clamp(30px,2.8vw,60px);scroll-margin-top:calc(var(--bar) + 3cqw)}
   article+article{margin-top:clamp(34px,2.85vw,65px)}
-  article .photo{min-height:min(18vw,318px)}
   article .copy{gap:clamp(14px,calc(2vw - 10px),25px)}
   article h3{font-size:clamp(25px,2.35cqw,34px)}
   article p{font-size:clamp(15px,1.27cqw,18px);line-height:1.65;max-width:37em}
@@ -178,33 +194,23 @@ footer small{grid-column:1/-1;border-top:1px solid #777;text-align:center;paddin
   footer h2{font-size:clamp(18px,1.35vw,22px)}
   footer small{padding-block:24px}
 }
-/* Keep the photo grid fixed while allowing a third line of copy. */
-@media(min-width:1250px){
-  .tile>div:last-child{padding-block:0}
-  .tile span{font-size:5.83cqw}
-  .tile h2{font-size:1.875cqw}
-  .tile p{font-size:1.25cqw;line-height:1.35}
-}
 @media(max-width:1050px){
   nav{padding:0 2.4vw;font-size:clamp(14px,1.65vw,18px)}
   .tabs a{padding:0 .6em}
-  .tile>div:last-child{padding:1.6vw}
-  .tile .photo{min-height:19vw}
   article .copy{gap:16px}
-  article .photo{min-height:0}
 }
 @media(max-width:860px){
-  #featured{grid-template-columns:1fr}
-  .tile .photo{min-height:29vw}
-  .tile>div:last-child{padding:3vw 3.5vw}
+  #featured{grid-template-columns:1fr;padding-top:clamp(64px,12vw,96px);row-gap:clamp(26px,5vw,40px)}
+  .tile{column-gap:clamp(14px,4vw,30px)}
+  .tile .photo{min-height:31vw}
   .tile span{font-size:8.5vw}
-  .tile h2{font-size:3.2vw}
+  .tile h2{font-size:3.2vw;margin:.3em 0 .28em}
   .tile p{font-size:2vw}
   .tile:nth-child(odd){text-align:left}
   .tile:nth-child(odd) .photo{order:0}
   .tile:nth-child(even){text-align:right}
   .tile:nth-child(even) .photo{order:1}
-  article .photo{grid-column:span 6;align-self:start;aspect-ratio:1.4}
+  article .photo{grid-column:span 6}
   article .copy{grid-column:span 6}
   article:nth-of-type(even) .copy{text-align:left;align-items:start}
 }
@@ -222,9 +228,7 @@ footer small{grid-column:1/-1;border-top:1px solid #777;text-align:center;paddin
   .tabs{grid-row:2;grid-column:1/-1;justify-content:space-between}
   .tabs a{padding:0 .47em}
   :lang(zh) .tabs a{min-width:24vw;justify-content:center}
-  #featured{padding-top:42px}
-  .tile .photo{min-height:42vw}
-  .tile>div:last-child{padding:14px}
+  .tile .photo{min-height:44vw}
   .tile h2{font-size:clamp(17px,4.35vw,22px);line-height:1.05}
   .tile span{font-size:clamp(40px,10vw,55px)}
   .tile p{font-size:12px;line-height:1.35}
@@ -234,12 +238,10 @@ footer small{grid-column:1/-1;border-top:1px solid #777;text-align:center;paddin
   .divider p{font-size:clamp(12px,2.85vw,13px);padding-top:6px}
   .divider>div{padding:5px 0}
   article{display:flex;flex-direction:column;gap:18px;scroll-margin-top:calc(var(--bar) + 20px)}
-  article .photo{width:100%;aspect-ratio:1.7}
   article:nth-of-type(even) .copy{order:0}
   article+article{margin-top:58px}
   article p{line-height:1.65}
   :lang(zh) .tile h2{font-size:clamp(14px,3.6vw,20px);text-wrap:balance;word-break:keep-all}
-  .tile p{min-height:0}
   #interest{padding:100px 0 38px}
   #interest h2{font-size:15vw;margin-bottom:40px}
   #interest{padding-bottom:88px}
@@ -249,7 +251,6 @@ footer small{grid-column:1/-1;border-top:1px solid #777;text-align:center;paddin
   footer small{text-align:left;padding-top:18px}
 }
 @media(min-width:390px) and (max-width:700px){
-  .tile>div:last-child{padding-block:0}
   .tile span{font-size:min(11vw,60px)}
   .tile h2{font-size:min(4.7vw,24px)}
   :lang(zh) .tile h2{font-size:min(4vw,22px)}

@@ -194,7 +194,8 @@
     back.addEventListener('click',event=>{
       if(!standard(event))return
       event.preventDefault()
-      nav.querySelector('.brand').focus({preventScroll:true})
+      // Only keyboard activation needs a new focus target when the rail disappears.
+      if(event.detail===0)nav.querySelector('.brand, [data-return]')?.focus({preventScroll:true})
       go(0)
     })
     // A translated chapter can be much longer or shorter than its counterpart.

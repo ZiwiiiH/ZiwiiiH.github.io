@@ -3,13 +3,13 @@
 .cover h1{font-size:11.6cqw;font-weight:330;margin:1.2cqw 0 0 -.65cqw}
 .cover p{width:36%}
 .road{position:absolute;inset:30% 0 0}
-.road .zoom{height:100%;clip-path:url(#glass)}
+.road .image-frame{height:100%;clip-path:url(#glass);transform-origin:center bottom;margin-inline:auto;max-width:calc(100% / var(--cover-zoom,1))}
 .road img{height:100%;object-position:center 54%}
 .road a{position:absolute;bottom:3%;left:0;display:flex;align-items:center;min-height:45px;height:5cqw;padding:0 7cqw 0 var(--side);clip-path:polygon(0 0,87% 0,100% 100%,0 100%);background:var(--ink);color:var(--paper);font-size:.83rem;transition:padding-right .3s}
 .road a:hover,.road a:focus-visible{padding-right:9cqw;color:var(--accent)}
 #cabin{grid-template-columns:.64fr 1fr;outline:none}
 .sketches{display:grid;grid-template-columns:1fr 1fr;gap:.8cqw;clip-path:polygon(0 0,88% 0,100% 12%,100% 100%,0 100%)}
-.sketches .zoom:first-child{grid-column:1/-1}
+.sketches .image-frame:first-child{grid-column:1/-1}
 #passengers,#booking{background:var(--mint)}
 #passengers{padding-block:4cqw;gap:4cqw}
 .passenger{display:grid;grid-template-columns:32% 1fr;gap:2cqw;align-items:center}
@@ -17,8 +17,10 @@
 .passenger small{margin:.7em 0}
 .passenger p,.rides p,#spec p{font-size:.91rem}
 .interior{display:grid;grid-template-columns:1.6fr 1fr;gap:1.25cqw;border-radius:0 8cqw 8cqw 0;overflow:hidden}
-.interior img,.interior .zoom{height:100%}
+.interior img,.interior .image-frame{height:100%}
 .interior div:first-child img{object-position:right center}
+/* Cover the embedded caption relative to the right-aligned 16:9 image. */
+.interior div:first-child .image-frame::before{content:"";position:absolute;z-index:1;bottom:0;right:0;height:15%;aspect-ratio:3;background:#262626;pointer-events:none}
 .interior div:last-child img{object-position:25% center}
 #displays .choices{margin-top:5cqw;gap:2.4cqw}
 #displays .choices button{text-align:left;display:flex;flex-direction:column;font-size:clamp(16px,1.75cqw,36px)}
@@ -38,7 +40,7 @@
 .focus-screen li:nth-child(2){animation-delay:.1s}
 .focus-screen li:nth-child(3){animation-delay:.2s}
 #cabin .story h2:lang(zh){font-size:3.23cqw}
-#booking>figure .zoom{clip-path:polygon(0 0,100% 0,100% 83%,91% 100%,0 100%)}
+#booking>figure .image-frame{clip-path:polygon(0 0,100% 0,100% 83%,91% 100%,0 100%)}
 .rides{margin-top:5cqw;padding-top:4cqw;border-top:1px solid #20574640;display:grid;grid-template-columns:repeat(4,1fr);gap:4cqw}
 .rides h3{margin-top:1em;font-size:clamp(19px,1.8cqw,37px)}
 .rides p{margin-top:.7em}

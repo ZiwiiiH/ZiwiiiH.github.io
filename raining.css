@@ -25,8 +25,8 @@
 #play i:first-child{top:-8%;right:3%}
 #play i:nth-last-child(2){bottom:0;left:3%}
 #poses{background:#fff1c7}
-#score .zoom{width:88%;rotate:-4deg}
-#score .zoom+.zoom{margin-left:auto;rotate:4deg}
+#score .image-frame{width:88%;rotate:-4deg}
+#score .image-frame+.image-frame{margin-left:auto;rotate:4deg}
 #score i{top:45%;left:3%}
 #score figcaption{margin-top:3cqw}
 @media(min-width:701px) and (max-width:960px){
@@ -77,3 +77,5 @@
  .play-note{display:block}
  .play-note p{margin:.5em 0;min-height:5em;font-size:.92rem}
 }
+
+#trailer video{display:block;aspect-ratio:16/9;margin-top:1.5em;border-radius:1.2cqw}

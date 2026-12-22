@@ -81,7 +81,7 @@
   .compute .band{padding-block:var(--space)}
   .compute .filmstrip{margin-inline:calc(var(--art-inset) - var(--inset))}
   .compute .filmstrip figcaption{padding-left:0}
-  .compute .fragment span,.compute .positions button,.compute .rationale .inspect,.compute .revisions .choices b{font-size:var(--note)}
+  .compute .fragment span,.compute .positions button,.compute .revisions .choices b{font-size:var(--note)}
   .compute .use-cases p,.compute .checkout p,.compute #jingan .work p{font-size:var(--copy)}
   .compute .rationale small{font-size:var(--copy)}
   .compute #outcome{padding-block:var(--space);container-type:inline-size}
@@ -108,7 +108,7 @@
   .acode #projection{padding-inline:var(--art-inset);container-type:inline-size;min-height:0}
   .acode .fabric{padding-block:4cqw}
   .acode .fabric figcaption{margin-left:4cqw}
-  .acode .fabric .zoom{height:65cqw}
+  .acode .fabric .image-frame{height:65cqw}
   .acode .weft{padding-right:0}
   .acode main #poster{margin-top:var(--space);padding-block:var(--space);container-type:inline-size}
   .acode #print{max-width:var(--visual);margin-inline:auto;container-type:inline-size}

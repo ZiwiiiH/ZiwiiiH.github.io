@@ -19,14 +19,14 @@
 #posters button em{font-size:1.25em}
 #posters .options{max-width:min(32cqw,52svh);width:100%;justify-self:center}
 #posters figure{width:100%}
-#posters .zoom{aspect-ratio: .77;box-shadow:0 12px 20px -12px #44111f30}
-#posters .zoom img{object-fit:contain;height:100%}
+#posters .image-frame{aspect-ratio: .77;box-shadow:0 12px 20px -12px #44111f30}
+#posters .image-frame img{object-fit:contain;height:100%}
 #posters figcaption{text-align:center}
 #park{padding-block:9cqw}
 #park .story{display:grid;grid-template-columns:1fr 1fr;gap:0 6cqw;margin-top:2.8cqw}
 #park .story small{grid-column:1/-1}
 #park .story p{max-width:50ch;align-self:start;margin-top:1.45cqw}
-#park .zoom img{max-height:65svh;object-position:center center}
+#park .image-frame img{max-height:65svh;object-position:center center}
 #private{border-top:1px solid var(--line);padding-block:8cqw}
 .phones{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8cqw;align-items:start}
 .phones img{height:30cqw;object-fit:contain}
@@ -56,7 +56,7 @@
  #park{display:flex;flex-direction:column-reverse;gap:6vw;padding-block:13vw}
  #park .story{display:block;margin:0}
  #park .story p{margin-top:4vw}
- #park .zoom img{height:58vw}
+ #park .image-frame img{height:58vw}
  .phones{margin-top:8vw;gap:3vw}
  .phones img{height:56vw}
  .phones figcaption{font-size:12px;letter-spacing:0}

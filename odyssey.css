@@ -36,31 +36,32 @@
 #views{background:linear-gradient(var(--sea) 0 63%,var(--paper) 63%);color:var(--paper);padding-top:1.9cqw}
 #views h2 em{font-size:.84em}
 .under{position:relative;height:39.6cqw;background:linear-gradient(var(--sea) 0 37%,var(--paper) 37%)}
-.under button{height:87.72%;clip-path:url(#depth)}
+.under .image-frame{height:87.72%;clip-path:url(#depth)}
 .under small{position:absolute;top:1.45cqw;left:29%;width:12%;text-align:center;pointer-events:none}
 .under svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #stride{margin-top:6.6cqw}
 #stride .pair{gap:4.2cqw 5.5cqw}
 .sketch{mix-blend-mode:multiply}
-.sketch button,.support button{height:28.2cqw}
+.sketch .image-frame,.support .image-frame{height:28.2cqw}
 .sketch img{height:100%;object-fit:contain}
 .support{margin:0 1cqw 0 5cqw}
-.support button{border-radius:50% 50% 2cqw 2cqw}
+.support .image-frame{border-radius:50% 50% 2cqw 2cqw}
 #stride figcaption{padding-top:1cqw;border-top:1px solid var(--line)}
 .frames{display:grid;grid-template-columns:1.28fr 1fr;align-items:end;gap:1.8cqw;order:1}
 .frames small{grid-column:1/-1}
-.frames button{height:17cqw;border-radius:1.8cqw}
-.frames button+button{height:21cqw}
-#stride .pair p:last-child{order:2;align-self:center}
+.frames .image-frame{height:17cqw;border-radius:1.8cqw}
+.frames .image-frame+.image-frame{height:21cqw}
+.rig-notes{order:2;align-self:center}
+.rig-photos{display:grid;grid-template-columns:1fr 1.33fr;gap:1em;margin-top:1.3em}
+.rig-photos .image-frame{border-radius:12px}
+.rig-photos img{height:100%}
 .film{display:block;position:relative;width:96%;margin:6cqw auto 0;height:51cqw;border-radius:3cqw 3cqw 0 0;overflow:hidden;isolation:isolate}
-.film img{height:100%;position:absolute;inset:0;width:63%;object-position:46% 54%}
-.film img+img{width:44%;left:auto;clip-path:polygon(20% 0,100% 0,100% 100%,5% 100%);object-position:4% 50%}
-.film img:first-child{clip-path:polygon(0 0,100% 0,90% 100%,0 100%)}
-.film small{position:absolute;left:29%;top:0;width:32%;background:var(--paper);border-radius:0 0 2.6cqw 2.6cqw;padding:2.2cqw 0}
-.film i{background:var(--rust);width:7cqw;margin:auto;left:11.5%;outline:2cqw solid #171812bf}
+.film img{height:100%;position:absolute;inset:0;width:100%;object-position:50% 5%}
+.film span{display:flex;align-items:center;gap:.9em;position:absolute;bottom:0;left:0;right:0;z-index:2;color:white;padding:clamp(12px,3cqw,40px) 5%;font-size:clamp(13px,1.26cqw,19px)}
+.film small{margin-right:auto;text-align:left;font-size:inherit}
+.film i{background:var(--rust);width:clamp(36px,5cqw,72px);margin:0;flex:none}
 .film i:before{background:var(--paper)}
-.film small:last-child{inset:auto auto 3cqw 3cqw;width:auto;background:none;z-index:2;color:white;padding:0}
-.film:after{background:linear-gradient(transparent,var(--coal))}
+.film:after{top:60%;background:linear-gradient(transparent,#141510b0 45%,var(--coal))}
 #wind{margin-top:-1px;display:grid;grid-template-columns:47% 47%;gap:5cqw 6%;padding:6.5cqw var(--side) 12cqw;background:var(--coal);color:var(--paper)}
 .wind{width:46cqw;position:absolute;right:0;top:1cqw;color:var(--rust);opacity:.8;pointer-events:none}
 .wind-copy p{margin-top:5cqw}
@@ -70,10 +71,14 @@ main p.collaboration-note{
 }
 .fans{display:flex;align-items:end;gap:1.8cqw;margin-top:11cqw}
 .fans figure{width:50%;min-width:0}
-.fans button{height:22cqw;border-radius:50% 50% 2cqw 2cqw}
-.fans figure+figure button{border-radius:2cqw 2cqw 50% 50%}
-.tech{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:1cqw}
-.tech span{color:var(--rust);font:200 3.4cqw var(--title)}
+.fans .image-frame{height:22cqw;border-radius:50% 50% 2cqw 2cqw}
+.fans figure+figure .image-frame{border-radius:2cqw 2cqw 50% 50%}
+.tech{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto 1fr auto 1fr auto;white-space:nowrap;gap:.55em;align-items:center;border-top:1px solid var(--line);padding-top:1cqw}
+.tech b{font-weight:inherit}
+.tech .reverse{transform:rotate(180deg)}
+.tech span{display:flex;align-items:center;color:var(--rust);font-size:0}
+.tech span::before{content:"";flex:1;height:2px;background:currentColor}
+.tech span::after{content:"";width:clamp(5px,.6cqw,11px);aspect-ratio:1;border:solid currentColor;border-width:2px 2px 0 0;transform:translateX(-2px) rotate(45deg)}
 #study{background:var(--coal);padding-top:0;isolation:isolate;--meter-surface:light}
 #study:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:3cqw 3cqw 0 0;background:var(--paper)}
 #study>.hoof{justify-content:center;position:absolute;bottom:calc(100% - 1px);width:28%;left:36%;padding:2.4cqw 0 1.5cqw;background:var(--paper);border-radius:2.6cqw 2.6cqw 0 0}
@@ -131,26 +136,22 @@ main p.collaboration-note{
   #stride h2:lang(zh){font-size:12.75vw}
   #stride{margin-top:9vw}
   #stride .pair{display:grid;grid-template-columns:53% auto;gap:10vw 3vw}
-  #stride .pair>div:first-child,#stride p,.sketch{grid-column:1/-1}
+  #stride .pair>div:first-child,#stride p,.sketch,.rig-notes{grid-column:1/-1}
   .sketch{grid-row:2}
-  .sketch button{height:43vw}
+  .sketch .image-frame{height:43vw}
   .support{margin:0;align-self:end}
-  .support button{height:68vw;border-radius:30vw 30vw 3vw 3vw}
+  .support .image-frame{height:68vw;border-radius:30vw 30vw 3vw 3vw}
   .frames{display:flex;flex-direction:column;align-items:stretch;gap:3vw}
-  .frames button,.frames button+button{height:31.5vw;border-radius:3vw}
+  .frames .image-frame,.frames .image-frame+.image-frame{height:31.5vw;border-radius:3vw}
   #stride figcaption{letter-spacing:0}
-  .film{width:100%;margin-top:19vw;height:115vw;border-radius:9vw 9vw 0 0}
-  .film img:first-child{width:100%;clip-path:none}
-  .film img+img{display:none}
-  .film small{left:20%;width:60%;border-radius:0 0 5vw 5vw}
-  .film i{width:20vw;left:28%;top:14%}
-  .film small:last-child{left:var(--side);bottom:10vw}
+  .film{width:100%;margin-top:10vw;height:auto;aspect-ratio:16/9;border-radius:5vw 5vw 0 0}
+  .film span{font-size:clamp(11px,3.15vw,15px);gap:.75em}
   #wind{display:block;padding:11vw var(--side) 28vw}
   .wind{width:60vw;top:-7vw}
   .wind-copy p{margin-top:8vw}
   .fans{gap:3vw;margin-top:20vw}
-  .fans button{height:45vw}
-  .tech{margin-top:12vw;padding-top:6vw;letter-spacing:0;font-size:2.4vw}
+  .fans .image-frame{height:45vw}
+  .tech{margin-top:12vw;padding-top:6vw;letter-spacing:0;font-size:2.25vw;gap:.35em}
   #study>.hoof{width:54%;left:23%;padding:5vw 0 3vw;border-radius:5vw 5vw 0 0}
   #study .pair{padding:8vw 0 10vw;gap:7vw}
   .count{text-align:left}
@@ -167,6 +168,8 @@ main p.collaboration-note{
 .evidence h3{border-top:1px solid var(--line);padding-top:1.25em;margin-top:1.6em;font-size:1.24rem;letter-spacing:0}
 .evidence h3+p,.evidence p+p{margin-top:.8em}
 .evidence p{max-width:61ch}
+.interview-start{display:block;margin:.4em 0 0 auto;min-height:44px;text-decoration:underline;text-underline-offset:.28em;font-size:.9em}
+.interview-start:hover{color:#943816}
 .bangkok{margin-inline:var(--side);padding:4cqw 0 1cqw;border-top:1px solid var(--line);display:grid;grid-template-columns:41% 1fr;gap:1.6cqw 5.5cqw;align-items:start}
 .bangkok .hoof{grid-column:1/-1}
 .bangkok h2{font-size:6.5cqw}

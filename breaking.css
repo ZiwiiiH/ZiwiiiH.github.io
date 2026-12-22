@@ -12,7 +12,10 @@
 .broadcast small{position:absolute;top:9%;left:10%;color:var(--ink)}
 .broadcast small::first-letter,.monitor small::first-letter{color:#f52945}
 .broadcast em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:4.1cqw;background:#18181c;padding:0 1.45cqw}
-#players figure>.zoom{background:white;padding:2.3cqw;border-radius:3cqw}
+#players figure>.image-frame{background:white;padding:2.3cqw;border-radius:3cqw}
+.award-photo{margin-top:1.6em;max-width:25rem}
+.award-photo .image-frame{border-radius:12px}
+.award-photo figcaption{margin-top:.75em}
 .versus{border-top:2px dashed #18181c75;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:1.7cqw;padding-top:1.2cqw}
 .versus img{height:18cqw;object-fit:contain}
 .versus em{font-size:5cqw;color:#a53130}
@@ -21,7 +24,7 @@
 #faces .frames{background:#19191e;gap:.7cqw}
 #faces .frames img{background:#fcfbf6;aspect-ratio:.83;object-fit:contain}
 .monitor{padding:1.45cqw;background:var(--ink);color:var(--paper);border-radius:2.4cqw}
-.monitor .zoom{border-radius:1cqw}
+.monitor .image-frame{border-radius:1cqw}
 .monitor small{margin-top:1.2cqw;display:flex;align-items:center;gap:2cqw}
 .monitor small::after{content:"";flex:1;height:1cqw;background:radial-gradient(circle at 67%,var(--accent) 0 2%,transparent 2.1%),linear-gradient(#bfc2c8,#bfc2c8) center/100% 1px no-repeat}
 @media(max-width:700px){

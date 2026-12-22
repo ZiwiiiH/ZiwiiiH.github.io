@@ -275,7 +275,7 @@
 .profile .caption p{font-size:clamp(14px,1.05vw,20px);width:min(34em,88vw);min-height:3.8em;text-wrap:balance;color:#373733}
 .pastimes .hobby-detail{width:100%}
 .pastimes .hobby-detail p{margin-inline:auto}
-.pastimes .counter a::after{content:" ↗";font:normal .85em Arial}
+.pastimes .counter a::after{font-size:.85em}
 .pastimes .counter a:hover{text-decoration:underline;text-underline-offset:4px}
 .pastimes .display.long-title{transform:scaleX(.64)}
 .pastimes .name:not([hidden]),.hobby-detail:not([hidden]){animation:hobby-in .42s ease-out}

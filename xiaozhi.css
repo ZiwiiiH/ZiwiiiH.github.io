@@ -29,14 +29,14 @@
 .turns{display:flex;align-items:end;justify-content:center;gap:1.5cqw;padding:4cqw 0;text-align:center}
 .turns figure{flex:1;min-width:0}
 .turns img{height:21cqw;object-fit:contain;object-position:center bottom}
-.turns .zoom{overflow:visible}
+.turns .image-frame{overflow:visible}
 @media(prefers-reduced-motion:no-preference){.turns{animation:lift .32s ease-out}}
-.references{display:grid;grid-template-columns:1fr 2.15fr;align-items:center;gap:3cqw}
-.references>figure .zoom{border-radius:2cqw}
+.references{display:grid;grid-template-columns:1fr 1.881fr;align-items:end;gap:3cqw}
+.references>figure .image-frame{border-radius:2cqw}
 .drawing-tabs{display:flex;gap:1.5em;border-bottom:1px solid var(--line);margin-bottom:1.2em}
 .drawing-tabs button{padding:.5em .1em;min-height:44px;border-bottom:2px solid transparent}
 .drawing-tabs button[aria-pressed=true]{border-color:var(--detail);color:var(--detail)}
-.drawing-board .zoom{aspect-ratio:2.65;background:white}
+.drawing-board .image-frame{aspect-ratio:2.65;background:white}
 .drawing-board img{object-fit:contain;height:100%}
 #reach{background:var(--accent);padding-block:3.6cqw}
 #reach .frames{margin-top:2.8cqw}
@@ -52,9 +52,9 @@
 #classroom figure{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr);gap:1cqw}
 #classroom figcaption{grid-column:1/-1}
 #classroom img{aspect-ratio:1.6}
-#classroom .zoom:first-child img{aspect-ratio:1.2;object-position:35% center}
-#classroom .zoom:first-child{border-radius:3.2cqw 0 0 .45cqw}
-#classroom .zoom:nth-child(2){border-radius:0 .45cqw 3.2cqw 0}
+#classroom .image-frame:first-child img{aspect-ratio:1.2;object-position:35% center}
+#classroom .image-frame:first-child{border-radius:3.2cqw 0 0 .45cqw}
+#classroom .image-frame:nth-child(2){border-radius:0 .45cqw 3.2cqw 0}
 @media(max-width:700px){
  .cover{gap:5vw}
  .cover .copy{display:contents}

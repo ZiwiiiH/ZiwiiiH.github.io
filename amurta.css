@@ -16,15 +16,15 @@ section>.weave i:nth-child(odd){background:var(--paper)}
 .bag img{height:100%;object-position:50% center}
 .charm{width:42%;aspect-ratio:1;position:absolute;left:-10%;bottom:0;border-radius:50%;border:4px solid var(--paper);background:var(--ink);transition:rotate .55s}
 .charm::after{position:absolute;content:"";inset:-4%;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(#ab6736 0deg 1deg,transparent 1deg 8deg);mask:radial-gradient(transparent 63%,black 64%)}
-.charm .zoom{border-radius:50%;height:100%}
+.charm .image-frame{border-radius:50%;height:100%}
 .charm img,.swatches img{height:100%}
 .charm:hover{rotate:6deg}
 .swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:.95cqw}
-.swatches .zoom{aspect-ratio:1}
+.swatches .image-frame{aspect-ratio:1}
 #proposal .choices{max-width:38rem;margin:2.3cqw 0}
-#proposal figure .zoom,.motifs{clip-path:polygon(5% 0,95% 0,100% 9%,100% 91%,95% 100%,5% 100%,0 91%,0 9%)}
+#proposal figure .image-frame,.motifs{clip-path:polygon(5% 0,95% 0,100% 9%,100% 91%,95% 100%,5% 100%,0 91%,0 9%)}
 .motifs{display:grid;grid-template-columns:1fr 1fr;gap:.4cqw;clip-path:none}
-.motifs .zoom,.motifs img{height:50.15cqw}
+.motifs .image-frame,.motifs img{height:50.15cqw}
 .motifs figcaption{grid-column:1/-1}
 #identity{grid-template-columns:.7fr 1.15fr;background:#efe1ce}
 .folio{position:relative}
@@ -58,7 +58,7 @@ section>.weave i:nth-child(odd){background:var(--paper)}
   .yarn{display:none}
   .swatches{grid-template-columns:1fr 1fr;gap:1.6cqw}
   .swatches>div:nth-child(2){grid-area:2/1/3/3}
-  .swatches>div:nth-child(2) .zoom{aspect-ratio:1.38}
+  .swatches>div:nth-child(2) .image-frame{aspect-ratio:1.38}
   #proposal .choices{margin-block:5cqw}
   .folio>div+div{margin-top:1.6cqw}
   .distribution dl{display:block;margin:5cqw 0}

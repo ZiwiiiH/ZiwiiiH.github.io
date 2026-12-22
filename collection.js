@@ -1,5 +1,44 @@
 ;(() => {
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  const diagram=document.querySelector('.architecture')
+  if(diagram){
+    const area=diagram.querySelector('.architecture-hit')
+    const fine=matchMedia('(hover:hover) and (pointer:fine)')
+    const levels=[...diagram.querySelectorAll('.leader')].map(line=>({
+      line,plane:diagram.querySelector('.plane[data-level="'+line.dataset.level+'"]'),
+      y:Number(line.dataset.y),shift:Number(line.dataset.shift),length:890-Number(line.dataset.x)
+    }))
+    let active=-1
+    function expand(e){
+      if(reduced.matches||!fine.matches||e.pointerType==='touch')return
+      const rect=area.getBoundingClientRect()
+      const y=(e.clientY-rect.top)/rect.height*1104
+      const nearest=levels.reduce((best,l,i)=>Math.abs(l.y-y)<Math.abs(levels[best].y-y)?i:best,0)
+      if(nearest===active)return
+      active=nearest
+      levels.forEach(({plane,line,shift,length},i)=>{
+        const delay=Math.abs(i-nearest)*32+'ms'
+        const dy=shift+(i===nearest?Math.sign(shift)*6:0)
+        plane.style.transitionDelay=line.style.transitionDelay=delay
+        plane.style.transform='translateY('+dy+'px)'
+        line.style.transform='skewY('+Math.atan(-dy/length)+'rad)'
+      })
+    }
+    function reset(){
+      if(active<0)return
+      levels.forEach(({plane,line},i)=>{
+        plane.style.transitionDelay=line.style.transitionDelay=Math.abs(i-active)*16+'ms'
+        plane.style.transform=line.style.transform=''
+      })
+      active=-1
+    }
+    area.addEventListener('pointerenter',expand)
+    area.addEventListener('pointermove',expand)
+    area.addEventListener('pointerleave',reset)
+    area.addEventListener('pointercancel',reset)
+    reduced.addEventListener('change',reset)
+    fine.addEventListener('change',reset)
+  }
   for(const lesson of document.querySelectorAll('[data-lesson]')){
     const play=lesson.querySelector('button'),film=lesson.querySelector('video')
     const captions=lesson.querySelector('[data-subtitles]')

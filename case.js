@@ -35,11 +35,11 @@
       intro.textContent=origin.intro
       if(origin.photos.length){
         const button=document.createElement('button')
-        button.className='origin-photos'
+        button.className='origin-photos link-out'
         button.dataset.album=JSON.stringify(origin.photos)
         button.setAttribute('aria-haspopup','dialog')
         const label=origin.award?(zh?'查看获奖记录':'Award record'):(zh?'查看照片':'View photos')
-        button.textContent=label+' ↗'
+        button.textContent=label
         intro.append(' ',button)
       }
     }
@@ -263,7 +263,7 @@
       enter.unobserve(target)
       if(target.getBoundingClientRect().top<60)continue
       if(target.matches('.expressions,.assembly,.deck')){
-        ;[...target.querySelectorAll('button')].forEach((btn,i)=>animate(btn,
+        ;[...target.querySelectorAll('.image-frame')].forEach((btn,i)=>animate(btn,
           [{translate:'0 20px',opacity:.42},{translate:'0 0',opacity:1}],480+i*135))
       }else animate(target,[{translate:'0 14px',opacity:.6},{translate:'0 0',opacity:1}])
     }
@@ -295,26 +295,26 @@
     setZoom(false)
     image.src=full
     image.alt=caption
-    $('.tools div').textContent=(index+1)+' / '+gallery.length+'　'+caption
+    $('.tools div').textContent=gallery.length===1?caption:(index+1)+' / '+gallery.length+'　'+caption
     animate(image,[{opacity:.45},{opacity:1}],245)
+  }
+  function openGallery(items,first=0){
+    gallery=items
+    $('[data-back]').hidden=$('[data-forward]').hidden=items.length<2
+    dialog.showModal()
+    show(first)
   }
   for(const btn of all('[data-full]'))btn.onclick=()=>{
     const items=all('[data-full]').filter(el=>el.getClientRects().length)
-    gallery=items.map(item=>item.dataset)
-    dialog.showModal()
-    show(items.indexOf(btn))
+    openGallery(items.map(item=>item.dataset),items.indexOf(btn))
   }
-  for(const btn of all('[data-album]'))btn.onclick=()=>{
-    gallery=JSON.parse(btn.dataset.album)
-    dialog.showModal()
-    show(0)
-  }
+  for(const btn of all('[data-album]'))btn.onclick=()=>openGallery(JSON.parse(btn.dataset.album))
   $('[data-back]').onclick=()=>show(index-1)
   $('[data-forward]').onclick=()=>show(index+1)
   $('[data-close]').onclick=()=>dialog.close()
   magnify.onclick=()=>setZoom(!zoomed,.5,image.src.endsWith('acode-poster.webp')?0:.5)
   dialog.onkeydown=e=>{
-    if(dialog.classList.contains('playing')||e.metaKey||e.ctrlKey)return
+    if(gallery.length<2||dialog.classList.contains('playing')||e.metaKey||e.ctrlKey)return
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
       e.preventDefault()
       show(index+(e.key==='ArrowRight'?1:-1))
@@ -338,7 +338,7 @@
     if(!start||!e.isPrimary)return
     const dx=e.clientX-start.x,dy=e.clientY-start.y
     stage.onpointercancel()
-    if(!zoomed&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))return show(index+(dx<0?1:-1))
+    if(gallery.length>1&&!zoomed&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))return show(index+(dx<0?1:-1))
     if(Math.hypot(dx,dy)>8)return
     if(zoomed)return setZoom(false)
     const r=image.getBoundingClientRect()
@@ -349,22 +349,34 @@
     else setZoom(true,x,y)
   }
   if(video){
-    const cues=JSON.parse($('#captions').textContent)
-    for(const [lang,label,n] of [['zh','中文',2],['en','English',3]]){
-      const track=video.addTextTrack('captions',label,lang)
-      for(const cue of cues){
-        const line=new VTTCue(cue[0],cue[1],cue[n])
-        // Keep selectable captions clear of Chinese text embedded in the footage.
-        line.snapToLines=false
-        line.line=5
-        track.addCue(line)
+    const films=JSON.parse($('#films').textContent)
+    const tracks=new Map()
+    function setCaptions(cues){
+      for(const [lang,label,n] of [['zh','中文',2],['en','English',3]]){
+        if(!tracks.has(lang)&&!cues)continue
+        if(!tracks.has(lang))tracks.set(lang,video.addTextTrack('captions',label,lang))
+        const track=tracks.get(lang)
+        track.mode='hidden'
+        for(const cue of Array.from(track.cues))track.removeCue(cue)
+        for(const cue of cues||[]){
+          if(!cue[n])continue // Some passages already have English subtitles in the film.
+          const line=new VTTCue(cue[0],cue[1],cue[n])
+          line.snapToLines=false
+          line.line=5
+          track.addCue(line)
+        }
+        track.mode=cues&&lang===(zh?'zh':'en')?'showing':'disabled'
       }
-      track.mode=lang===(zh?'zh':'en')?'showing':'disabled'
     }
     for(const btn of all('[data-play]'))btn.onclick=()=>{
+      const film=films[btn.dataset.play||'main']
       dialog.classList.add('playing')
       dialog.showModal()
-      video.src=video.dataset.file
+      video.setAttribute('aria-label',film.label)
+      video.muted=btn.hasAttribute('data-muted')
+      video.src=film.file
+      setCaptions(film.cues)
+      if(btn.dataset.start)video.currentTime=Number(btn.dataset.start)
       video.play().catch(()=>{ /* native controls remain available */ })
     }
   }

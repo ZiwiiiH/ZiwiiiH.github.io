@@ -97,12 +97,20 @@ small+h2{margin-top:2.15cqw}
 .case-nav.reading{position:fixed;left:0;right:0;height:clamp(58px,5vw,78px);padding:0 4.4vw;background:var(--paper);border-bottom:1px solid var(--line);animation:nav-in .26s ease-out}
 @keyframes nav-in{from{transform:translateY(-100%)}}
 .case-nav a:hover,footer a:hover{opacity:.72}
-.zoom{display:block;width:100%;position:relative;cursor:zoom-in;overflow:hidden;isolation:isolate}
-.zoom img{transition:transform .68s cubic-bezier(.22,.68,.2,1)}
+.image-frame{display:block;width:100%;position:relative;overflow:hidden;isolation:isolate}
+.zoom{cursor:zoom-in}
+/* Hover feedback is independent of the viewer button. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  /* Move cover artwork and its clipping boundary together. Inline photos zoom in place. */
+  :where(#top,.record-hero) .image-frame{--cover-zoom:1.023}
+  :where(#top,.record-hero) .image-frame,
+  .image-frame:where(:not(#top *, .record-hero *)) img{transition:transform .68s cubic-bezier(.22,.68,.2,1)}
+  :where(#top,.record-hero) .image-frame:hover{transform:scale(var(--cover-zoom))}
+  .image-frame:where(:not(#top *, .record-hero *, .deck *, .annotated, .service-after)):hover img{transform:scale(1.023)}
+}
 .zoom:focus-visible{outline-offset:-5px;outline-color:#448eff}
 .zoom:after{content:"+";position:absolute;bottom:1rem;right:1rem;width:1.9rem;height:1.9rem;border-radius:50%;font:300 1.3rem/1.85rem var(--sans);color:white;background:#13151aca;opacity:0;transform:translateY(.35rem);transition:.3s;pointer-events:none}
 @media(hover:hover){
-  .zoom:hover img{transform:scale(1.023)}
   .zoom:hover:after{opacity:1;transform:none}
 }
 footer{background:var(--foot,var(--ink));color:var(--foot-text,var(--paper));padding:4.5vw var(--side);display:grid;grid-template-columns:1fr 1fr;gap:3.4vw}
@@ -132,6 +140,17 @@ video{margin:auto;width:100%;height:auto;aspect-ratio:1280/684;max-width:1600px;
 @media(orientation:portrait){video{aspect-ratio:1.18}}
 .playing .viewer{display:flex;flex-direction:column;justify-content:center}
 .playing video{margin:0 auto;max-height:calc(100% - 66px)}
+:is(.breaking,.raining,.odyssey) .playing video{aspect-ratio:16/9;object-fit:contain}
+.film-preview{display:block;width:100%;text-align:left;margin-top:1.45em;border-radius:14px;overflow:hidden;background:var(--ink);color:var(--paper)}
+.film-preview:focus-visible{outline-color:var(--ink)}
+.film-preview .film-poster{aspect-ratio:16/9;width:100%;height:auto}
+.film-preview span{display:flex;align-items:center;gap:.75em;padding:.85em 1em;font-size:clamp(13px,1.05vw,16px);line-height:1.45}
+.film-preview time{margin-left:auto;font-variant-numeric:tabular-nums}
+.film-preview b{display:grid;place-items:center;width:2.15em;aspect-ratio:1;border-radius:50%;flex:none;background:var(--accent,var(--rust));transition:transform .2s}
+.film-preview b:before{content:"";width:34%;height:40%;margin-left:8%;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .film-preview:hover b{transform:scale(1.12)}
+}
 video::cue{font:400 clamp(14px,1.4vw,30px) var(--sans);background:#000b}
 @keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
 @media(max-width:700px){

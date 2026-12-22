@@ -27,18 +27,18 @@ figcaption b{font:italic 420 1.18em Fraunces,serif;color:var(--accent)}
 .more i{font:1.28em Arial;transition:transform .25s}
 .more:hover i{transform:translate(2px,-2px)}
 .record-print svg{display:block;width:100%;background:var(--accent);color:#fff3d9;fill:currentColor}
-.photo .zoom img{aspect-ratio:1.48;object-fit:cover}
-.cert .zoom,.plate .zoom{background:color-mix(in srgb,var(--accent) 6%,var(--paper));padding:clamp(12px,2vw,34px)}
-.cert .zoom img,.plate .zoom img{max-height:58svh;object-fit:contain}
-.plate .zoom{padding:0;background:none}
-.plate .zoom img{object-fit:contain}
+.photo .image-frame img{aspect-ratio:1.48;object-fit:cover}
+.cert .image-frame,.plate .image-frame{background:color-mix(in srgb,var(--accent) 6%,var(--paper));padding:clamp(12px,2vw,34px)}
+.cert .image-frame img,.plate .image-frame img{max-height:58svh;object-fit:contain}
+.plate .image-frame{padding:0;background:none}
+.plate .image-frame img{object-fit:contain}
 .award .record-hero{grid-template-columns:.95fr 1.05fr}
 .award .record-hero h1{font-size:clamp(35px,4vw,78px)}
 .award .record-hero h1:lang(zh){font-size:clamp(30px,3.3vw,65px)}
 .evidence,.follow{border-top:1px solid var(--line)}
 .evidence figure{max-width:min(85%,1000px);margin:auto}
-.evidence .zoom img{max-height:76svh}
-.evidence .photo .zoom img{aspect-ratio:auto;object-fit:contain}
+.evidence .image-frame img{max-height:76svh}
+.evidence .photo .image-frame img{aspect-ratio:auto;object-fit:contain}
 .follow{grid-template-columns:1.25fr 1fr}
 .follow p,.follow p:lang(zh){font-size:clamp(18px,1.5vw,26px);line-height:1.65}
 .follow p:lang(en){font:365 clamp(23px,2vw,38px)/1.35 var(--title);letter-spacing:-.025em}
@@ -49,7 +49,7 @@ figcaption b{font:italic 420 1.18em Fraunces,serif;color:var(--accent)}
 .tang .salon-design{display:grid;grid-template-columns:1fr 32%;align-items:center;gap:8vw;background:#eeeaf1}
 .salon-design small{color:var(--accent)}
 .salon-design .slide{margin-top:3vw}
-.salon-design .zoom{box-shadow:0 1vw 3vw #38234112}
+.salon-design .image-frame{box-shadow:0 1vw 3vw #38234112}
 @media(max-width:700px){
  .tang .record-hero .portrait{align-self:center}
  .tang .salon-design{display:flex;flex-direction:column;gap:8vw}
@@ -61,8 +61,8 @@ figcaption b{font:italic 420 1.18em Fraunces,serif;color:var(--accent)}
 .field-intro{align-items:start;margin-bottom:4vw}
 .field-intro small{color:var(--accent)}
 .contact-sheet{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:3.5vw 2.4vw}
-.contact-sheet .zoom img{aspect-ratio:1.5;object-fit:contain}
-.contact-sheet .cert .zoom{padding:0;background:none}
+.contact-sheet .image-frame img{aspect-ratio:1.5;object-fit:contain}
+.contact-sheet .cert .image-frame{padding:0;background:none}
 .contact-sheet .cert img{aspect-ratio:1.5}
 .contact-sheet .photo:first-child:nth-last-child(3){grid-column:1/-1;width:78%;justify-self:center}
 .contact-sheet .photo:first-child:nth-last-child(3) img{aspect-ratio:auto}
@@ -117,7 +117,7 @@ footer [data-return] span{margin:0;font:1.35rem var(--sans)}
  .field-intro{gap:1rem;margin-bottom:2em}
  .contact-sheet{display:flex;flex-direction:column;gap:1.8rem}
  .contact-sheet figure,.contact-sheet .photo:first-child:nth-last-child(3),.evidence figure{width:100%;max-width:none}
- .contact-sheet .zoom img,.report .record-hero .photo img{aspect-ratio:auto}
+ .contact-sheet .image-frame img,.report .record-hero .photo img{aspect-ratio:auto}
  footer{flex-direction:column;gap:2rem}
  .next-record{max-width:100%;align-self:flex-end}
  .next-record span{font-size:23px}
