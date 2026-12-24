@@ -2,6 +2,10 @@
 .case-nav.reading{color:var(--ink)}
 #top{background:var(--ink);color:var(--paper);--detail:var(--accent)}
 .cover .copy{top:55%;width:40%}
+@media(min-width:701px) and (max-height:500px){
+ .cover{height:auto;padding-block:calc(var(--bar,58px) + 2cqw) 4cqw}
+ .cover .copy{position:relative;transform:none;inset-block:auto}
+}
 .cover h1{margin:4cqw 0 5cqw -1cqw;font-size:12.55cqw}
 .cover em{margin-left:2.7cqw;color:var(--accent)}
 .wire{width:100%;display:block;margin-top:2.2cqw;color:var(--accent)}
@@ -73,6 +77,8 @@ details[open]>summary .plus::after{transform:rotate(0)}
 .questions>div>div{display:flex;justify-content:space-between;padding:.33em 0;gap:1em;border-top:1px solid #93412540}
 .questions b{color:var(--detail);font-variant-numeric:tabular-nums}
 #travellers{background:#fff9f0;padding-block:3cqw}
+#travellers>.lead{margin-top:1.5em}
+#map .screens+.lead{margin-top:clamp(34px,5cqw,70px)}
 .people{display:grid;grid-template-columns:1fr 1fr;gap:5cqw;margin-top:1.6cqw;align-items:start}
 .person{display:grid;grid-template-columns:30% 1fr;gap:1em 1.6cqw;font-size:.86rem}
 .person img{height:100%;max-height:18cqw;object-position:center 40%}
@@ -155,6 +161,5 @@ details[open]>summary .plus::after{transform:rotate(0)}
 @media(max-width:700px){
   .case-nav.reading{height:60px;padding-right:4.4vw}
   .case-nav.reading a{font-size:clamp(10px,2.8vw,14px)}
-  .case-nav.reading .brand{font-size:clamp(15px,4.2vw,20px)}
 }
 #travellers .person img{height:auto;max-height:none;aspect-ratio:1;object-fit:contain;align-self:start}

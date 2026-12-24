@@ -201,3 +201,5 @@ h2 em,.ac-intro span,.date,.mark{color:var(--gold)}
   .receipt h2:lang(zh) em{display:block;margin-left:0}
   .receipt p{font-size:1rem}
 }
+
+@media(max-width:700px){.samples output{min-height:2lh;align-content:center}}

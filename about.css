@@ -53,14 +53,9 @@
 .trip-pane img{position:absolute;inset:0}
 .trip-gallery .trip-pane[aria-pressed=true]{flex-grow:1;opacity:1;cursor:default}
 .trip-pane:not([aria-pressed=true]):hover{opacity:1}
-.trip-controls{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);display:flex;align-items:center;background:#141414b8;color:#fff;border-radius:24px;backdrop-filter:blur(9px)}
-.trip-controls button{width:44px;height:40px;border-radius:22px;font:20px/1 Arial}
-.trip-controls button:hover{background:#ffffff26}
-.trip-controls span{white-space:nowrap;font:400 12px/1 Poppins,sans-serif;font-variant-numeric:tabular-nums;min-width:48px;text-align:center}
 .live .memory[aria-current] .frame:has(.trip-gallery){z-index:7}
 .live .trip-gallery{touch-action:pinch-zoom}
 .live .memory:not([aria-current]) .trip-gallery{pointer-events:none}
-.live .memory:not([aria-current]) .trip-controls{visibility:hidden}
 .trip-gallery.ready{
   --peek:calc(6% + 3px);--spread:calc(100% - var(--peeks) * var(--peek));
   --tile:68%;--gap:1vw;--main:100%;--origin:0%;
@@ -71,14 +66,13 @@
   cursor:zoom-in;z-index:1;
 }
 .trip-gallery.ready .trip-pane[aria-pressed=true]{width:var(--spread);z-index:2}
-.trip-gallery.ready .trip-controls{z-index:3}
 .trip-pane:focus-visible{outline-offset:-4px}
 .unfolded .trip-gallery.ready .trip-pane{
   left:calc(var(--origin) - var(--distance) * (var(--tile) + var(--gap)));
-  width:var(--tile);border-radius:clamp(12px,1.5vw,30px);opacity:1;cursor:zoom-out;
+  width:var(--tile);border-radius:clamp(12px,1.5vw,30px);opacity:1;cursor:pointer;
   box-shadow:0 10px 26px #0004
 }
-.unfolded .trip-gallery.ready .trip-pane[aria-pressed=true]{width:var(--main)}
+.unfolded .trip-gallery.ready .trip-pane[aria-pressed=true]{width:var(--main);cursor:zoom-out}
 .unfolded .trip-gallery.ready{clip-path:inset(0 0 0 -50vw round 0 clamp(12px,1.5vw,30px) clamp(12px,1.5vw,30px) 0)}
 .trip-gallery .trip-pass{
   position:absolute;top:0;left:var(--origin);width:var(--main);height:100%;
@@ -99,7 +93,11 @@
   }
   .live .memory.unfolded .date-title time{font-size:min(5vw,6.5svh);transform:scaleX(.85)}
   .live .memory.unfolded .date-title h2{
-    font-size:min(2.3vw,3.65svh);margin-top:.22em;letter-spacing:.035em;white-space:nowrap
+    font-size:min(2.3vw,3.65svh);margin-top:.22em;letter-spacing:.035em
+  }
+  @media(max-height:720px){
+    .live .memory.unfolded .date-title time{font-size:5svh}
+    .live .memory.unfolded .date-title h2{font-size:min(2vw,3svh)}
   }
   @media(prefers-reduced-motion:no-preference){
     .live .memory:has(.trip-gallery) .date-title :is(h2,time){
@@ -114,7 +112,6 @@
 }
 @media(max-width:760px){
   .unfolded .trip-gallery.ready{--origin:16%;--main:84%;--tile:64%;--gap:2vw}
-  .unfolded .trip-controls{left:58%}
 }
 .timeline:not(.live) .unfolded .trip-gallery.ready{--origin:26%;--main:74%;--tile:65%}
 @media(prefers-reduced-motion:no-preference){
@@ -259,11 +256,11 @@
 }
 .tilebox::before{content:attr(data-id);font:400 clamp(10px,.76vw,16px)/1 Poppins,sans-serif;letter-spacing:.045em;position:absolute;left:0;bottom:calc(100% + 8px)}
 .art{display:block;position:absolute;inset:0;overflow:hidden;background:#c8c7c5}
-.art img,.art::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.art img{object-position:var(--pos);transition:transform .7s}
-.art::after{content:"";background:linear-gradient(155deg,transparent 48%,#100d0830 72%,#0a08048c);transition:opacity .28s}
+.hobby-cover{display:grid;grid-auto-rows:minmax(0,1fr);height:100%;transition:transform .7s}
+.hobby-cover img{width:100%;height:100%;min-width:0;object-fit:cover}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(155deg,transparent 48%,#100d0830 72%,#0a08048c);transition:opacity .28s}
 .label{position:absolute;left:8%;bottom:7%;z-index:1;color:white;text-shadow:0 1px 6px #000c;font:400 clamp(13px,1vw,19px)/1.45 var(--body);letter-spacing:.06em;transition:opacity .24s}
-.tilebox[aria-pressed=true] .art img{transform:scale(1.04)}
+.tilebox[aria-pressed=true] .hobby-cover{transform:scale(1.04)}
 .tilebox[aria-pressed=true] .label,.tilebox[aria-pressed=true] .art::after{opacity:0}
 .caption{display:flex;align-items:center;flex-direction:column;margin-top:clamp(48px,9svh,158px);text-align:center}
 .caption .counter{font:400 clamp(11px,.82vw,15px)/1 Poppins,sans-serif;letter-spacing:.11em;display:flex;align-items:center;gap:12px;color:#757570}
@@ -280,7 +277,7 @@
 .pastimes .display.long-title{transform:scaleX(.64)}
 .pastimes .name:not([hidden]),.hobby-detail:not([hidden]){animation:hobby-in .42s ease-out}
 @keyframes hobby-in{from{opacity:.05;translate:0 8px}}
-.pastimes .tilebox:not([aria-pressed=true]):hover img{transform:scale(1.035)}
+.pastimes .tilebox:not([aria-pressed=true]):hover .hobby-cover{transform:scale(1.035)}
 .pastimes:lang(en) .caption p{min-height:5.25em}
 .pastimes:lang(en) .label{letter-spacing:0}
 @media(min-aspect-ratio:19/10) and (min-width:901px){

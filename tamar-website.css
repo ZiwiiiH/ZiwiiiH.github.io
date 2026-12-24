@@ -189,6 +189,11 @@ body:has(#design[open]){overflow:hidden}
  .showcase p,.answer,.showcase .quoteText{font-size:16px;line-height:1.65}
  .showcase .hint,.showcase .sheetLabel,#intro .tag,.showcase .actions{font-size:14px}
  .showcase .actions{gap:12px;margin-top:16px}
+ /* Keep the longer introduction above the first pinned annotation. */
+ #intro{width:328px}
+ #intro .tag{margin-bottom:14px}
+ #intro p{line-height:1.5}
+ #intro .actions{margin-top:8px}
  .showcase .benefit p{line-height:1.65}
  .showcase .stage3 .compare{top:350px}
 }
@@ -456,3 +461,29 @@ html[lang=en] .leader small{font-size:15px}
  #design header{left:0}
  #design[data-photo] .detail,#design[data-pair] .detail{min-width:100%}
 }
+
+/* Selina's 479px frame contains 372px of copy and actions. */
+.spec [data-profile="2"] .copy-panel {
+  aspect-ratio: 524 / 372 !important;
+}
+.spec [data-profile="2"] .copy-crop img { top: 0 }
+.spec [data-profile="2"] .marks { height: calc(100% * 479 / 372) }
+.modular [data-choice="2"] .thumb {
+  position: relative;
+}
+.modular [data-choice="2"] .thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 44% 0 0);
+  background: url("assets/tamar-recard.webp") center / 100% auto no-repeat;
+}
+.modular [data-choice="2"] .thumb img {
+  clip-path: inset(0 0 0 56%);
+  transform: translateY(calc(100% * 53.5 / 479));
+}
+
+
+.quoteText,.showcase .answer{display:grid}
+:is(.quoteText,.showcase .answer) > span{grid-area:1 / 1}
+:is(.quoteText,.showcase .answer) > span[aria-hidden=true]{visibility:hidden}

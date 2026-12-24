@@ -37,6 +37,8 @@ figcaption b{font:italic 420 1.18em Fraunces,serif;color:var(--accent)}
 .award .record-hero h1:lang(zh){font-size:clamp(30px,3.3vw,65px)}
 .evidence,.follow{border-top:1px solid var(--line)}
 .evidence figure{max-width:min(85%,1000px);margin:auto}
+.photo-note{max-width:60ch;margin:2rem auto 0}
+.photo-note h2{margin-bottom:1rem}
 .evidence .image-frame img{max-height:76svh}
 .evidence .photo .image-frame img{aspect-ratio:auto;object-fit:contain}
 .follow{grid-template-columns:1.25fr 1fr}
@@ -83,7 +85,7 @@ footer [data-return]{display:flex;align-items:center;gap:.7em}
 footer [data-return] span{margin:0;font:1.35rem var(--sans)}
 .next-record{text-align:right;max-width:62%;padding-top:.7rem}
 .next-record span{font-size:clamp(25px,2.25vw,46px);line-height:1.23;text-wrap:balance}
-.next-record:lang(zh) span{letter-spacing:0}
+.next-record span:lang(zh){letter-spacing:0}
 @media(max-width:960px){
  :root{--side:5.7vw}
  .record-hero,.story,.follow,.field-intro{column-gap:4.5vw}

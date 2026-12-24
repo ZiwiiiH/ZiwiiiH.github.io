@@ -22,10 +22,8 @@ section>.weave i:nth-child(odd){background:var(--paper)}
 .swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:.95cqw}
 .swatches .image-frame{aspect-ratio:1}
 #proposal .choices{max-width:38rem;margin:2.3cqw 0}
-#proposal figure .image-frame,.motifs{clip-path:polygon(5% 0,95% 0,100% 9%,100% 91%,95% 100%,5% 100%,0 91%,0 9%)}
-.motifs{display:grid;grid-template-columns:1fr 1fr;gap:.4cqw;clip-path:none}
-.motifs .image-frame,.motifs img{height:50.15cqw}
-.motifs figcaption{grid-column:1/-1}
+#proposal figure:not(.motif-demo) .image-frame{clip-path:polygon(5% 0,95% 0,100% 9%,100% 91%,95% 100%,5% 100%,0 91%,0 9%)}
+#proposal .motif-demo img{width:100%;height:auto;object-fit:contain}
 #identity{grid-template-columns:.7fr 1.15fr;background:#efe1ce}
 .folio{position:relative}
 .folio::before{content:"";position:absolute;inset:0;border:1.5px dashed var(--detail);opacity:.7}

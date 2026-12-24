@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tamar · Website design · Ziyu Huang</title>
-<meta name="description" content="I designed Lamta’s advertising workspace so Amazon sellers could check bid recommendations before granting access. For Tamar’s website, I built reusable agent profiles, conversation components and a five-step demo.">
+<meta name="description" content="I designed an AI advertising assistant and its website for Amazon sellers. Sellers can review suggested bids and the reasons behind them before deciding which ads the AI can manage.">
 <link rel="alternate" hreflang="en" href="tamar-website.html">
 <link rel="alternate" hreflang="zh" href="tamar-website-zh.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31'/%3E%3C/svg%3E">
@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="tamar-website.css">
 <link rel="stylesheet" href="meter.css">
 <link rel="stylesheet" href="pointer.css">
+<script defer src="language-scroll.js"></script>
 <script defer src="pointer.js"></script>
 <script defer src="case.js"></script>
 <script defer src="tamar.js"></script>
@@ -21,14 +22,14 @@
 <script defer src="visits.js" data-endpoint="https://ziyu-portfolio-stats.pages.dev/visit"></script>
 </head>
 <body>
-<script type="application/json" id="origins">{"tap":{"id":"tap","award":false,"intro":"At Tap, I interviewed Amazon sellers about how they check AI bid suggestions and decide which ads to let the assistant manage.","photos":[],"prev":{"url":"odyssey.html?via=summit","title":"Cross-Strait Youth Summit"},"next":{"url":"record-acg.html?via=future-jam","title":"Future Jam at Tsinghua University"}}}</script>
+<script type="application/json" id="origins">{"tap":{"id":"tap","award":false,"intro":"I helped design an AI advertising assistant for Amazon sellers. I interviewed sellers, mapped out the features, built interactive prototypes and independently designed the advertising dashboard. Sellers could review their ad performance before deciding what to let AI handle.","photos":[],"prev":{"url":"odyssey.html?via=summit","title":"Cross-Strait Youth Summit","alternateTitle":"两岸青年峰会"},"next":{"url":"record-acg.html?via=future-jam","title":"Future Jam at Tsinghua University","alternateTitle":"清华大学游戏极限开发大赛 · Future Jam"}}}</script>
 <nav class="case-nav" aria-label="Project navigation">
-  <a class="return" data-return href="index.html#featured"><span aria-hidden="true">←</span> Projects</a>
+  <a class="return" data-return href="index.html#featured"><span aria-hidden="true">←</span> Project</a>
   <div class="switch" aria-label="Tamar">
     <a data-tamar href="lamta.html">AI Agent design</a>
     <a data-tamar href="tamar-website.html" aria-current="page">Website design</a>
   </div>
-  <div class="languages"><a class="author" href="index.html#intro">Ziyu Huang</a><i>/</i><a data-language lang="en" href="tamar-website.html" aria-label="English" aria-current="page">EN</a><a data-language lang="zh" href="tamar-website-zh.html" aria-label="中文">CN</a></div>
+  <div class="languages"><a data-language lang="en" href="tamar-website.html" aria-label="English" aria-current="page">EN</a><i>/</i><a data-language lang="zh" href="tamar-website-zh.html" aria-label="中文">CN</a></div>
 </nav>
 <main>
 <section id="top" class="">
@@ -82,9 +83,9 @@
     <div class="cover-links"><a data-jump href="#overview">↓　Project details</a><span>Web Design</span></div></section>
 <section id="overview" class="">
     <div class="tag">Tamar　 /　Web design</div>
-    <h2>Which agent<br>fits the job?</h2>
+    <h2>Helping sellers find<br>the right AI assistant</h2>
     <div class="characters"><img src="assets/tamar-77960.webp" alt="" ><img src="assets/tamar-77983.webp" alt="" ><img src="assets/tamar-77997.webp" alt="" ></div>
-    <p>Tap’s three agents handle advertising, store operations and market research.<br>I worked on Tamar’s website UI and interactions, building reusable agent profiles and step-by-step demos.</p></section>
+    <p>Tamar has three AI assistants for advertising, store management and market research. I helped design the website so sellers could find the right assistant and see how it works before paying for the service.</p></section>
 <section id="pages" class=""><div class="showcase">
 <div class="sheetLabel a">A　 /　Platform overview</div>
 <div class="sheet a"><img src="assets/tamar-tap.webp" width="1696" height="10745" loading="lazy" alt="Tap homepage"><div class="live" aria-hidden="true"><div class="reel"><img src="assets/tamar-custom.webp" alt="" ><img src="assets/tamar-77960.webp" alt="" ><img src="assets/tamar-selina.webp" alt="" ></div><div class="badge"></div></div></div>
@@ -92,8 +93,8 @@
 <div class="sheet b"><img src="assets/tamar-lamta.webp" width="1440" height="5685" loading="lazy" alt="Lamta product page"></div>
 <div id="intro" class="abs">
 <div class="tag">01　 /　 Page layout</div>
-<h2>Choose an agent. See it in action.</h2>
-<p>I grouped agents by task on the homepage and used demos and seller stories to explain each product.</p>
+<h2>Finding an assistant and seeing it in action</h2>
+<p>I organised the website into two levels. The homepage helps sellers choose an assistant. The product pages use demonstrations and everyday examples to show what each assistant can do.</p>
 <div class="actions"><button id="hide" aria-pressed="false">Hide notes</button></div>
 </div>
 <div class="stage1 notes">
@@ -144,9 +145,9 @@
 </div></div>
 <div class="credit">Tamar　 /　 Web design</div></div></section>
 <section id="modules" class="modular">
-    <div class="two"><div><div class="tag">02　 /　Modular design</div><h2>New agent.<br>What changes?</h2></div>
-    <div><p>The left column swaps the character, greeting and background. Vertical Auto Layout stacks the title, copy and actions on the right. The name and role share one text layer.</p>
-    <p>Groups stay 19 px apart. Each extra line pushes the buttons down 30 px. Trial always comes before details.</p></div></div>
+    <div class="two"><div><div class="tag">02　 /　Modular design</div><h2>One template for<br>three assistants</h2></div>
+    <div><p>Each assistant has a different name, appearance and description. I made the character on the left interchangeable and used Auto Layout for the text and buttons on the right.</p>
+    <p>When a description gets longer, the buttons move down automatically.</p></div></div>
     <div class="spec"><div data-profile="0" >
       <div class="left-rule"><div class="rule"><span>Character and greeting /</span>669 × 443</div>
         <div class="character-panel">
@@ -199,17 +200,17 @@
     <div class="examples"><button data-choice="0" data-group="agent" aria-pressed="true"><span class="thumb"><img src="assets/tamar-adcard.webp" alt="" loading="lazy"></span><span class="name">Lamta　<small>Advertising</small></span></button><button data-choice="1" data-group="agent" aria-pressed="false"><span class="thumb"><img src="assets/tamar-opcard.webp" alt="" loading="lazy"></span><span class="name">Ollie　<small>Operations</small></span></button><button data-choice="2" data-group="agent" aria-pressed="false"><span class="thumb"><img src="assets/tamar-recard.webp" alt="" loading="lazy"></span><span class="name">Selina　<small>Research</small></span></button></div></section>
 <section id="variants" class="dark">
     <div class="two"><div><div class="tag">03　 /　Conversation components</div>
-    <h2>Consistent <em>chat patterns.</em></h2></div>
+    <h2>Making conversations <em>easy to follow</em></h2></div>
     <div class="stats"><div><strong>16</strong> component sets　　 <strong>82</strong> variants</div><small>Website section in Figma</small></div></div>
-    <p>I built reusable question, selection and feedback components. The color and position of each bubble identify the speaker across demos.</p>
+    <p>I placed the assistant’s questions on the left and the seller’s replies on the right. Blue highlights the selected option. I organised these conversation states into 16 component sets with 82 variants that could be reused across different demos.</p>
     <div class="dialogue"><div class="messages"><img src="assets/tamar-81968.webp" alt="" loading="lazy"><img src="assets/tamar-81970.webp" alt="" loading="lazy"><img src="assets/tamar-81990.webp" alt="" loading="lazy"><img src="assets/tamar-81999.webp" alt="" loading="lazy"></div>
     <div class="descriptions"><div class="leader"><h4>Agent asks</h4><small>Options sit under a light bubble on the left.</small></div><div class="leader"><h4>Seller selects</h4><small>Blue marks the choice. Replies sit on the right.</small></div><div class="leader"><h4>Agent confirms</h4><small>The reply includes a link to details.</small></div></div></div>
     <div class="caption"><span>Ad preferences　 /　 Three of six states</span><small>Trusted02　　797 × 536 px</small></div>
     <div class="states"><div><img src="assets/tamar-81754.webp" alt="" loading="lazy"><em>02</em>　　 Explore strategies</div><div><img src="assets/tamar-81856.webp" alt="" loading="lazy"><em>04</em>　　 Ask about changes</div><div><img src="assets/tamar-81958.webp" alt="" loading="lazy"><em>06</em>　　 Confirm results</div></div></section>
 <section id="journey" class="">
     <div class="tag">04　 /　Interactive template</div>
-    <h2>One template for five steps.</h2>
-    <p>I linked the demonstration to a fixed list of steps. As the left panel changes between forms, conversations and reports, the highlighted step shows visitors where they are.</p>
+    <h2>Breaking ad management into five steps</h2>
+    <p>I divided the process into five steps, from connecting a store to reviewing advertising reports. The demonstration changes on the left while the full list of steps stays visible on the right. Sellers can always see where they are.</p>
     <div class="demo"><div><div class="rule">Replaceable demo　 /　826 × 667</div>
       <div class="current">
         <div class="scene" role="img" aria-label="Connect your seller account"></div>
@@ -230,7 +231,7 @@
 </main>
 <footer>
   <a data-return href="index.html#featured">←　All projects</a>
-  <a data-go class="prev" href="gelato.html"><small>Previous project</small><span>Gigi’s Gelato <b class="link-arrow" aria-hidden="true"></b></span></a><a data-go class="next" href="odyssey.html"><small>Next project</small><span>Endangered Odyssey <b class="link-arrow" aria-hidden="true"></b></span></a>
+  <a data-go class="prev" href="gelato.html"><small>Previous project</small><span data-alternate="Gigi’s Gelato">Gigi’s Gelato <b class="link-arrow" aria-hidden="true"></b></span></a><a data-go class="next" href="odyssey.html"><small>Next project</small><span data-alternate="迁徙">Endangered Odyssey <b class="link-arrow" aria-hidden="true"></b></span></a>
 </footer>
 <div class="meter case-meter" role="navigation" aria-label="Project chapters" inert>
     <a class="meter-back" href="#top" aria-label="Back to top" title="Back to top"></a>

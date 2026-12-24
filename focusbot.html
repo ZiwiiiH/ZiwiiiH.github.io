@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FocusBot · Ziyu Huang</title>
-<meta name="description" content="Programmers with ADHD can struggle to get started and lose their train of thought when reminders appear. Drawing on 53 survey responses, our team built a robot that types alongside them and puts breaks and progress on a glanceable display. We designed comparisons to separate the effects of its presence and typing speed.">
+<meta name="description" content="I came up with the idea for a typing companion for programmers with ADHD. I designed its appearance and internal mechanism so it could type alongside them and display their progress.">
 <link rel="alternate" hreflang="en" href="focusbot.html">
 <link rel="alternate" hreflang="zh" href="focusbot-zh.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31'/%3E%3C/svg%3E">
@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="reading.css">
 <link rel="stylesheet" href="meter.css">
 <link rel="stylesheet" href="pointer.css">
+<script defer src="language-scroll.js"></script>
 <script defer src="pointer.js"></script>
 <script src="case.js" defer></script>
 <script src="meter.js" defer></script>
@@ -25,8 +26,7 @@
 <body>
 
 <nav class="case-nav" aria-label="Project navigation">
-  <a class="brand" href="index.html#intro">Ziyu Huang</a>
-  <a class="return" data-return href="index.html#featured"><span aria-hidden="true">←</span> Projects</a>
+  <a class="return" data-return href="index.html#featured"><span aria-hidden="true">←</span> Project</a>
   <div><a data-language lang="en" href="focusbot.html" aria-label="English" aria-current="page">EN</a><i>/</i><a data-language lang="zh" href="focusbot-zh.html" aria-label="中文">CN</a></div>
 </nav>
 <main>
@@ -45,7 +45,7 @@
       <span class="demo-chip">Watch FocusBot type<time datetime="PT6S">00:06</time></span>
     </button>
   </div>
-  <div class="companion-copy"><h2>A typing companion.</h2><p>We built a desk robot for programmers who struggle to start a task. It types alongside them and displays progress away from the code editor.</p></div>
+  <div class="companion-copy"><h2>A typing companion.</h2><p>Sometimes it’s easier to start working in a library when everyone around you is quietly studying. We wanted to bring that feeling of company to a desk, so we built a little robot that types alongside you.</p></div>
 </section>
 <dl id="credits" class="project-credits" aria-label="Role &amp; Collaboration">
     <div><dt>My role</dt><dd>Concept &amp; product design</dd></div>
@@ -56,9 +56,9 @@
   <small class="tab">Prototype</small>
   <div class="survey pair">
     <div class="stat"><em>53</em><small>Survey responses</small></div>
-    <div><h2>How do we begin?</h2><p>In 53 survey responses, programmers described trouble getting started, losing focus and switching tasks. We designed for programmers with ADHD who find it hard to settle back into code after an interruption.</p></div>
+    <div><h2>Getting started with the first line</h2><p>We studied programmers’ working habits through 53 survey responses. Many described struggling to get started and regain focus after interruptions. We wanted to design a companion for programmers with ADHD that could help them settle into work.</p></div>
   </div>
-  <div class="pair glance"><h2>A glance,<em>at your own pace.</em></h2><p>We borrowed the idea of body doubling, working in the presence of someone else. FocusBot joins in at its own keyboard. A small screen leaves the timing of a glance up to the person working.</p></div>
+  <div class="pair glance"><h2>Keeping the<em>robot quiet</em></h2><p>We placed progress updates and break reminders on the small screen that forms the robot’s face. It can keep typing beside the user, who decides when to look up and check their progress.</p></div>
   <div class="expressions">
     <svg viewBox="0 0 1440 304" aria-hidden="true"><path d="M-30 134 C250 -114 487 399 760 122 S1100 -68 1490 137" stroke="#91a5c2" stroke-width="2" stroke-dasharray="6 9" fill="none"/></svg>
     <span class="image-frame face"><img class="" width="625" height="480" src="assets/focusbot-217.webp" alt="Encouraging smile" loading="lazy" decoding="async"></span><span class="image-frame face"><img class="" width="625" height="480" src="assets/focusbot-218.webp" alt="Focused" loading="lazy" decoding="async"></span><span class="image-frame face"><img class="" width="625" height="480" src="assets/focusbot-219.webp" alt="Relaxed" loading="lazy" decoding="async"></span><span class="image-frame face"><img class="" width="625" height="480" src="assets/focusbot-220.webp" alt="Concerned" loading="lazy" decoding="async"></span>
@@ -67,11 +67,11 @@
 </section>
 <section id="inside">
   <div class="mechanism">
-    <div><small>Inside FocusBot</small><h2>Two hands.<em>One servo.</em></h2></div>
+    <div><small>Inside FocusBot</small><h2>Moving two hands<em>with one motor</em></h2></div>
     <div class="exploded" data-parallax="28"><span class="image-frame "><img class="" width="1800" height="1012" src="assets/focusbot-227.webp" srcset="assets/focusbot-227-s.webp 780w, assets/focusbot-227.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="Servo, gears and arm assembly" loading="lazy" decoding="async"></span></div>
-    <p>A servo turns a pair of bevel gears. A shaft carries the movement to the arms, lifting and lowering the little hands. A fabric shell wraps the mechanism, with openings for the screen and arms.</p>
+    <p>We designed a mechanism that uses gears and a shaft to move both hands with a single motor. A soft fabric cover wraps around the structure, with openings for the screen and arms.</p>
   </div>
-  <div class="drive"><small>Motion</small>Servo <b>⟶</b> Bevel gears <b>⟶</b> Arms & hands</div>
+  <div class="drive"><small>Motion</small> <b>⟶</b> Servo <b>⟶</b> Bevel gears <b>⟶</b> Drive shaft <b>⟶</b> Arms & hands</div>
   <div class="assembly"><figure class=""><button class="image-frame zoom " data-full="assets/focusbot-222.webp" data-caption="Soft shell" aria-label="Enlarge · Soft shell" aria-haspopup="dialog"><img class="" width="960" height="1254" src="assets/focusbot-222.webp" srcset="assets/focusbot-222-s.webp 780w, assets/focusbot-222.webp 960w" sizes="(max-width: 620px) 100vw, 85vw" alt="Soft shell" loading="lazy" decoding="async"></button><figcaption>01   /   Soft shell</figcaption></figure><figure class=""><button class="image-frame zoom " data-full="assets/focusbot-223.webp" data-caption="Assembly" aria-label="Enlarge · Assembly" aria-haspopup="dialog"><img class="" width="1279" height="1706" src="assets/focusbot-223.webp" srcset="assets/focusbot-223-s.webp 780w, assets/focusbot-223.webp 1279w" sizes="(max-width: 620px) 100vw, 85vw" alt="Assembly" loading="lazy" decoding="async"></button><figcaption>02   /   Assembly</figcaption></figure><figure class=""><button class="image-frame zoom " data-full="assets/focusbot-224.webp" data-caption="Display wiring" aria-label="Enlarge · Display wiring" aria-haspopup="dialog"><img class="" width="1279" height="1708" src="assets/focusbot-224.webp" srcset="assets/focusbot-224-s.webp 780w, assets/focusbot-224.webp 1279w" sizes="(max-width: 620px) 100vw, 85vw" alt="Display wiring" loading="lazy" decoding="async"></button><figcaption>03   /   Display wiring</figcaption></figure></div>
 </section>
 <section id="study">
@@ -80,15 +80,15 @@
     <path d="M0 48C379 48 447 224 816 155S1201 6 1440 44" stroke="#445676" stroke-width="1.4" fill="none" stroke-dasharray="4 9"/>
   </svg>
   <div class="study-copy"><small>Study design</small>
-    <h2>Does tempo<em>change focus?</em></h2>
-    <p>Our prototype types alongside the user, but the rhythm could also be distracting. We designed two comparisons using 20-minute typing tasks. The first varies the robot’s presence and the second varies its speed.</p>
+    <h2>When company<em>becomes a distraction</em></h2>
+    <p>We designed two controlled experiments with 20-minute typing sessions. The first compares typing with and without the robot. The second changes its typing speed to explore how different rhythms might affect concentration and typing performance.</p>
     <div class="stat"><em>20</em><small>Minutes per task</small></div>
   </div>
   <figure class="prototype"><button class="image-frame zoom " data-full="assets/focusbot-225.webp" data-caption="The working prototype" aria-label="Enlarge · The working prototype" aria-haspopup="dialog"><img class="" width="832" height="1180" src="assets/focusbot-225.webp" alt="The working prototype" loading="lazy" decoding="async"></button><figcaption>The working prototype</figcaption></figure>
 </section></main>
 <footer>
   <a data-return href="index.html#featured">←　All projects</a>
-  <a data-go class="prev" href="odyssey.html"><small>Previous project</small><span>Endangered Odyssey <b class="link-arrow" aria-hidden="true"></b></span></a><a data-go class="next" href="acode.html"><small>Next project</small><span>ACODE <b class="link-arrow" aria-hidden="true"></b></span></a>
+  <a data-go class="prev" href="odyssey.html"><small>Previous project</small><span data-alternate="迁徙">Endangered Odyssey <b class="link-arrow" aria-hidden="true"></b></span></a><a data-go class="next" href="acode.html"><small>Next project</small><span data-alternate="ACODE 司南">ACODE <b class="link-arrow" aria-hidden="true"></b></span></a>
 </footer>
 <div class="meter case-meter" role="navigation" aria-label="Project chapters" inert>
     <a class="meter-back" href="#top" aria-label="Back to top" title="Back to top"></a>

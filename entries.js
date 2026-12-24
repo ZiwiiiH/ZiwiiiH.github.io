@@ -2,10 +2,17 @@
   const rows=[...document.querySelectorAll('.directory .entry')]
   const nav=document.querySelector('nav')
   let active=null
-  const record=()=>rows.find(row=>location.hash==='#record='+row.id)
+  const record=()=>{
+    const id=new URLSearchParams(location.hash.slice(1)).get('record')
+    return rows.find(row=>row.id===id)
+  }
   for(const link of nav.querySelectorAll('.lang a')){
     link.addEventListener('click',event=>{
       if(link.hasAttribute('aria-current'))return event.preventDefault()
+      if(atPageEnd()){
+        link.hash='end=1'
+        return
+      }
       const top=nav.offsetHeight
       const visible=row=>{
         const rect=row.getBoundingClientRect()
@@ -17,9 +24,11 @@
         return
       }
       const saved=record()
-      const at=[saved,active].find(row=>row&&visible(row))
-      const anchor=at||(scrollY>4&&rows.find(row=>row.getBoundingClientRect().top>=top-1&&visible(row)))
-      link.hash=anchor?'record='+anchor.id:''
+      const at=saved&&visible(saved)?saved:null
+      const first=rows.filter(row=>visible(row)&&row.getBoundingClientRect().top>=top-1)
+        .sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top)[0]
+      const anchor=scrollY>4&&(at||first||rows.find(visible))
+      link.hash=anchor?'record='+anchor.id+'&offset='+anchor.getBoundingClientRect().top.toFixed(2):''
     })
   }
   // A preview never changes the row's hit area, URL or scroll position.
@@ -54,7 +63,9 @@
     preview(row)
     const place=()=>{
       if(active!==row)return
-      scrollBy({top:row.getBoundingClientRect().top-nav.offsetHeight-12,behavior:'instant'})
+      const params=new URLSearchParams(location.hash.slice(1))
+      const offset=params.has('offset')?Number(params.get('offset')):nav.offsetHeight+12
+      scrollBy({top:row.getBoundingClientRect().top-offset,behavior:'instant'})
     }
     place()
     document.fonts.ready.then(place)

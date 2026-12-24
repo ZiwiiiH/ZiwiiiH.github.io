@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>校园食堂打包系统 · Ziyu Huang</title>
-<meta name="description" content="队友在哥大食堂的访谈发现，学生很难预估饭量，又担心被强制打包。我根据这些痛点设计了完整的打包体验和手机端高保真界面。学生吃完再决定是否花一美元买餐盒，每月累计六次可兑换一餐。">
+<meta name="description" content="我为哥伦比亚大学食堂设计了免费打包服务和手机界面。学生扫描餐盒上的二维码打卡，当月集满六次就能获得一张免费餐券。">
 <link rel="alternate" hreflang="en" href="dining.html">
 <link rel="alternate" hreflang="zh" href="dining-zh.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31'/%3E%3C/svg%3E">
@@ -12,32 +12,32 @@
 <link rel="stylesheet" href="arrows.css">
 <link rel="stylesheet" href="studies.css"><script src="studies.js" defer></script>
 <link rel="stylesheet" href="collection.css"><script src="collection.js" defer></script>
-
+<script src="dining.js" defer></script>
 <link rel="stylesheet" href="dining.css">
 <link rel="stylesheet" href="reading.css">
 <link rel="stylesheet" href="meter.css">
 <link rel="stylesheet" href="pointer.css">
+<script defer src="language-scroll.js"></script>
 <script defer src="pointer.js"></script>
 <script src="case.js" defer></script>
 <script src="meter.js" defer></script>
 <script defer src="visits.js" data-endpoint="https://ziyu-portfolio-stats.pages.dev/visit"></script>
 </head>
 <body>
-<script type="application/json" id="origins">{"sva":{"id":"sva","award":false,"education":true,"intro":"在纽约视觉艺术学院交换时，我根据队友在哥大食堂的访谈结果，设计了一套自愿打包的服务流程，完成了手机端高保真界面。","photos":[],"prev":{"url":"odyssey-zh.html?via=innovation","title":"清华大学颠覆性人才创新培养项目"},"next":{"url":"odyssey-zh.html?via=bachelors","title":"清华大学美术学院"}}}</script>
+<script type="application/json" id="origins">{"sva":{"id":"sva","award":false,"education":true,"intro":"在纽约交换期间，我和队友关注到大学食堂里的食物浪费问题。根据队友在哥伦比亚大学的访谈，我设计了一套鼓励学生打包剩餐的方案，并完成了从领取餐盒、扫码记录到兑换免费餐食的手机界面。","photos":[],"prev":{"url":"odyssey-zh.html?via=innovation","title":"清华大学颠覆性人才创新培养项目","alternateTitle":"Tsinghua Disruptive Innovation Talent Training Program"},"next":{"url":"odyssey-zh.html?via=bachelors","title":"清华大学美术学院","alternateTitle":"Academy of Arts & Design, Tsinghua University"}}}</script>
 <nav class="case-nav" aria-label="项目导航">
-  <a class="brand" href="zh.html#intro">黄子瑜</a>
-  <a class="return" data-return href="zh.html#featured"><span aria-hidden="true">←</span> 作品目录</a>
+  <a class="return" data-return href="zh.html#featured"><span aria-hidden="true">←</span> 作品</a>
   <div><a data-language lang="en" href="dining.html" aria-label="English">EN</a><i>/</i><a data-language lang="zh" href="dining-zh.html" aria-label="中文" aria-current="page">CN</a></div>
 </nav>
 <main><section id="top"><div class="stage"><div class="cover">
-      <div class="copy"><small>哥伦比亚大学食堂　/　SVA　2024</small><h1>Campus<em>Takeaway</em></h1><p>自助餐取多了，学生又不愿被强制打包。我们为哥大食堂设计了一美元自选餐盒和手机打卡服务。</p><small>01　餐后选择　 /　 02　餐盒购买　 /　 03　积分记录</small></div>
-      <div class="art tray"><span class="image-frame "><img class="" width="1124" height="844" src="assets/dining-340.webp" srcset="assets/dining-340-s.webp 780w, assets/dining-340.webp 1124w" sizes="(max-width: 620px) 100vw, 85vw" alt="团队设计的打包盒与腰封" fetchpriority="high" decoding="async"></span><span class="image-frame "><img class="" width="1045" height="1800" src="assets/dining-344.webp" srcset="assets/dining-344-s.webp 780w, assets/dining-344.webp 1045w" sizes="(max-width: 620px) 100vw, 85vw" alt="到店出示的身份码" fetchpriority="high" decoding="async"></span></div></div></div></section>
+      <div class="copy"><small>Columbia Cafeteria　/　SVA　2024.04.17 – 05.01</small><h1>Campus<em>Takeaway</em></h1><p>自助餐拿多了，剩下的怎么办？我们为哥伦比亚大学食堂设计了免费打包盒和配套应用，鼓励学生把没吃完的食物带走。</p><small>01　免费领盒　 /　 02　扫码打卡　 /　 03　兑换餐券</small></div>
+      <div class="art tray"><span class="image-frame "><img class="" width="1124" height="844" src="assets/dining-340.webp" srcset="assets/dining-340-s.webp 780w, assets/dining-340.webp 1124w" sizes="(max-width: 620px) 100vw, 85vw" alt="团队设计的打包盒与腰封" fetchpriority="high" decoding="async"></span><span class="image-frame "><img class="" width="1045" height="1800" src="assets/dining-344.webp" srcset="assets/dining-344-s.webp 780w, assets/dining-344.webp 1045w" sizes="(max-width: 620px) 100vw, 85vw" alt="扫描餐盒腰封上的二维码" fetchpriority="high" decoding="async"></span></div></div></div></section>
     <dl id="credits" class="project-credits" aria-label="角色与分工">
     <div><dt>我的角色</dt><dd>用户体验与界面设计</dd></div>
     <div><dt>合作形式</dt><dd>三人团队 · SVA 课程</dd></div>
-    <div><dt>个人贡献</dt><dd>我根据队友访谈中发现的痛点，设计了从身份核验、购买餐盒到打卡兑换的完整体验，并完成手机端高保真界面。</dd></div>
+    <div><dt>个人贡献</dt><dd>我根据队友访谈中发现的痛点，设计了从免费领盒、扫码打卡到餐券兑换的完整体验，并完成手机端高保真界面。</dd></div>
   </dl>
- <section id="buffet" class="pair image-left"><div class="story"><small>01　/　餐桌旁的访谈</small><h2>吃不完，也不想被强迫</h2><p>我们团队在哥伦比亚大学食堂访谈后发现，学生很难提前估准饭量，又担心被强制打包。我把购买餐盒的选择放到饭后，让学生看到还剩多少再决定。</p></div><figure class=""><span class="image-frame "><img class="" width="1201" height="1800" src="assets/dining-333.webp" srcset="assets/dining-333-s.webp 780w, assets/dining-333.webp 1201w" sizes="(max-width: 620px) 100vw, 85vw" alt="学校食堂用餐现场" loading="lazy" decoding="async"></span><figcaption>食堂环境　/　从取餐到离桌</figcaption></figure></section>
+ <section id="buffet" class="pair image-left"><div class="story"><small>01　/　食堂调研</small><h2>从学生吃完饭的那一刻开始</h2><p>队友的访谈让我注意到，学生取餐时很难估准自己的饭量，吃完后又不愿为剩下的几口饭买一个餐盒。于是我们把领取免费餐盒的时间安排在饭后。</p></div><figure class=""><span class="image-frame "><img class="" width="1201" height="1800" src="assets/dining-333.webp" srcset="assets/dining-333-s.webp 780w, assets/dining-333.webp 1201w" sizes="(max-width: 620px) 100vw, 85vw" alt="学校食堂用餐现场" loading="lazy" decoding="async"></span><figcaption>哥伦比亚大学自助食堂</figcaption></figure></section>
  <section id="research">
   <small>用户分析　/　哥大食堂的三种视角</small>
   <div class="people" data-reveal><figure data-enter>
@@ -47,18 +47,18 @@
    <h3>Sam</h3><figcaption>食堂工作人员</figcaption></figure><figure data-enter>
    <img src="assets/dining-alex.webp" alt="" width="512" height="512" loading="lazy" decoding="async">
    <h3>Alex</h3><figcaption>食堂管理人员</figcaption></figure></div><small class="avatar-note">三位受访者均使用化名，头像为 AI 生成的示意图。</small>
-  <div class="pair findings"><div><small>访谈纪要　/　队友记录</small><p>我们团队访谈了哥伦比亚大学的 Mia、Sam 和 Alex。三人都提到，学生自助取餐时常会高估饭量。Mia 还担心，如果要求所有人都把剩下的食物打包带走，大家反而会抵触。</p></div>
-  <div><h3>痛点一　取餐时很难估准饭量</h3><p>把买餐盒的选择放在吃完之后，学生能看着实际剩余量决定。</p>
-  <h3>痛点二　强制打包会引起抵触</h3><p>学生自愿到吧台购买。积分跟随购买记录，学生不打包也能正常用餐。</p></div></div>
+  <div class="pair findings"><div><small>调研发现</small><p>食堂根据订餐量和往年数据备餐，学生则在自助餐台自己决定取多少。即使食堂能把厨余送去堆肥，餐盘里原本还可以吃的食物也已经浪费了。我们把设计重点放在学生离桌前的几分钟。</p></div>
+  <div><h3>痛点一　取餐时很难估准饭量</h3><p>把选择留到饭后，让学生根据实际剩餐量决定是否打包。</p>
+  <h3>痛点二　学生不愿为餐盒付费</h3><p>我们提议免去餐盒费用，再用一张免费餐券鼓励学生多次打包。</p></div></div>
  </section>
  <section id="counter" class="night">
- <div class="pair"><div><div class="story"><small>02　/　身份与支付</small><h2>在吧台自愿买一个餐盒</h2><p>进门时，学生用校园卡或手机验证身份。用餐结束后，吃不完的同学可以到吧台刷卡或用手机买一个餐盒。购买记录同步到个人账户。</p></div><em class="price">$1</em><small>每个餐盒　/　服务提案</small></div>
- <figure class="kit"><span class="image-frame "><img class="" width="1124" height="844" src="assets/dining-340.webp" srcset="assets/dining-340-s.webp 780w, assets/dining-340.webp 1124w" sizes="(max-width: 620px) 100vw, 85vw" alt="团队设计的打包盒与腰封" loading="lazy" decoding="async"></span><span class="image-frame "><img class="" width="1045" height="1800" src="assets/dining-343.webp" srcset="assets/dining-343-s.webp 780w, assets/dining-343.webp 1045w" sizes="(max-width: 620px) 100vw, 85vw" alt="打卡进度与购买历史" loading="lazy" decoding="async"></span><span class="image-frame "><img class="" width="1045" height="1800" src="assets/dining-344.webp" srcset="assets/dining-344-s.webp 780w, assets/dining-344.webp 1045w" sizes="(max-width: 620px) 100vw, 85vw" alt="到店出示的身份码" loading="lazy" decoding="async"></span><figcaption>团队方案　/　餐盒、身份码与打卡记录</figcaption></figure></div>
- <div class="pair screens"><div class="touch"><button class="image-frame zoom " data-full="assets/dining-344.webp" data-caption="到店出示的身份码" aria-label="放大 · 到店出示的身份码" aria-haspopup="dialog"><img class="" width="1045" height="1800" src="assets/dining-344.webp" srcset="assets/dining-344-s.webp 780w, assets/dining-344.webp 1045w" sizes="(max-width: 620px) 100vw, 85vw" alt="到店出示的身份码" loading="lazy" decoding="async"></button><div><h3>出示身份码</h3><small lang="en">Scan the QR code to get a free meal</small><p>扫码兑换免费餐食。到柜台时，学生需要快速找到身份码。我把二维码放到屏幕中央，让进度保留在下方。</p></div></div><div class="touch"><span class="image-frame "><img class="" width="1045" height="1800" src="assets/dining-343.webp" srcset="assets/dining-343-s.webp 780w, assets/dining-343.webp 1045w" sizes="(max-width: 620px) 100vw, 85vw" alt="打卡进度与购买历史" loading="lazy" decoding="async"></span><div><h3>查询打卡记录</h3><small lang="en">2/6 boxes　/　History</small><p>已购两盒，离兑换还差四次。进度条显示当月累计次数，下方的历史清单可以逐笔核对。</p></div></div></div></section>
- <section id="rewards"><div class="lead pair"><div><small>03　/　积分提案</small><h2>一个月集满六次</h2></div><p>我把兑换进度和购买历史放在同一页。按团队提案，当月每买一个餐盒记一次，累计六次可以兑换一餐。学生能同时看到还差几次和上次何时打包。</p></div><div class="receipt"><small>选择打卡次数，查看兑换进度</small><div class="choices" role="group" aria-label="体验当月打卡进度"><button data-group="stamp" data-choice="0" aria-pressed="false" aria-controls="stamp-0"><em>1</em></button><button data-group="stamp" data-choice="1" aria-pressed="true" aria-controls="stamp-1"><em>2</em></button><button data-group="stamp" data-choice="2" aria-pressed="false" aria-controls="stamp-2"><em>3</em></button><button data-group="stamp" data-choice="3" aria-pressed="false" aria-controls="stamp-3"><em>4</em></button><button data-group="stamp" data-choice="4" aria-pressed="false" aria-controls="stamp-4"><em>5</em></button><button data-group="stamp" data-choice="5" aria-pressed="false" aria-controls="stamp-5"><em>6</em></button></div><div class="options" aria-live="polite"><div data-panel id="stamp-0" hidden><p>1 / 6　还差 5 次可兑换一餐</p></div><div data-panel id="stamp-1" ><p>2 / 6　还差 4 次可兑换一餐</p></div><div data-panel id="stamp-2" hidden><p>3 / 6　还差 3 次可兑换一餐</p></div><div data-panel id="stamp-3" hidden><p>4 / 6　还差 2 次可兑换一餐</p></div><div data-panel id="stamp-4" hidden><p>5 / 6　还差 1 次可兑换一餐</p></div><div data-panel id="stamp-5" hidden><p>6 / 6　已集齐，可兑换一餐</p></div></div></div><figure class=""><span class="image-frame "><img class="" width="2000" height="1346" src="assets/dining-342.webp" srcset="assets/dining-342-s.webp 780w, assets/dining-342.webp 2000w" sizes="(max-width: 620px) 100vw, 85vw" alt="移动端页面与打包盒整体提案" loading="lazy" decoding="async"></span><figcaption>手机端高保真界面　/　六次打卡换一餐的提案</figcaption></figure></section><section class="closing" id="outcome"><div class="lead pair"><div><small>成果与反思</small><h2>餐盒服务与打卡原型</h2></div><p>买了几次餐盒可以从记录里看见。要判断方案有没有减少食物浪费，还需要在食堂试点时观察剩餐量和学生实际带走的食物。</p></div></section></main>
+ <div class="pair"><div><div class="story"><small>02　/　扫码打包</small><h2>免费领盒，扫码打卡</h2><p>学生吃完后可以免费领取餐盒。打开应用的「打卡」页，下拉扫描盒上的二维码。扫描成功后，当月进度增加一次，学生也能在历史记录里查到这次打包。</p></div><em class="price">$0</em><small>每个餐盒　/　服务提案</small></div>
+ <figure class="kit"><span class="image-frame "><img class="" width="1124" height="844" src="assets/dining-340.webp" srcset="assets/dining-340-s.webp 780w, assets/dining-340.webp 1124w" sizes="(max-width: 620px) 100vw, 85vw" alt="团队设计的打包盒与腰封" loading="lazy" decoding="async"></span><span class="image-frame "><img class="" width="1045" height="1800" src="assets/dining-343.webp" srcset="assets/dining-343-s.webp 780w, assets/dining-343.webp 1045w" sizes="(max-width: 620px) 100vw, 85vw" alt="当月打卡进度与历史记录" loading="lazy" decoding="async"></span><span class="image-frame "><img class="" width="1045" height="1800" src="assets/dining-344.webp" srcset="assets/dining-344-s.webp 780w, assets/dining-344.webp 1045w" sizes="(max-width: 620px) 100vw, 85vw" alt="扫描餐盒腰封上的二维码" loading="lazy" decoding="async"></span><figcaption>餐盒腰封上的二维码与手机打卡界面</figcaption></figure></div>
+ <div class="pair screens"><div class="touch"><button class="image-frame zoom " data-full="assets/dining-344.webp" data-caption="扫描餐盒腰封上的二维码" aria-label="放大 · 扫描餐盒腰封上的二维码" aria-haspopup="dialog"><img class="" width="1045" height="1800" src="assets/dining-344.webp" srcset="assets/dining-344-s.webp 780w, assets/dining-344.webp 1045w" sizes="(max-width: 620px) 100vw, 85vw" alt="扫描餐盒腰封上的二维码" loading="lazy" decoding="async"></button><div><h3>扫描餐盒码</h3><small lang="en">Scan the QR code on To-go box</small><p>我把打卡进度条放在扫码框下方。学生扫完餐盒上的二维码，马上就能看到自己又多了一枚印章，以及还差几次可以换一顿免费餐。</p></div></div><div class="touch"><span class="image-frame "><img class="" width="1045" height="1800" src="assets/dining-343.webp" srcset="assets/dining-343-s.webp 780w, assets/dining-343.webp 1045w" sizes="(max-width: 620px) 100vw, 85vw" alt="当月打卡进度与历史记录" loading="lazy" decoding="async"></span><div><h3>查询打卡记录</h3><small lang="en">2/6 boxes　/　History</small><p>已打卡两次，还差四次。下方的历史记录按日期列出食堂、时间和餐品。</p></div></div></div></section>
+ <section id="rewards"><div class="lead pair"><div><small>03　/　打卡奖励</small><h2>一个月集满六次</h2></div><p>每次扫码打包得一枚印章。当月集满六枚，应用就会发放一张免费餐券。点击下方的数字，试试集满六次时会发生什么。</p></div><div class="receipt"><small>选择打卡次数，查看兑换进度</small><div class="choices" role="group" aria-label="体验当月打卡进度"><button data-group="stamp" data-choice="0" aria-pressed="false" aria-controls="stamp-0"><em>1</em></button><button data-group="stamp" data-choice="1" aria-pressed="true" aria-controls="stamp-1"><em>2</em></button><button data-group="stamp" data-choice="2" aria-pressed="false" aria-controls="stamp-2"><em>3</em></button><button data-group="stamp" data-choice="3" aria-pressed="false" aria-controls="stamp-3"><em>4</em></button><button data-group="stamp" data-choice="4" aria-pressed="false" aria-controls="stamp-4"><em>5</em></button><button data-group="stamp" data-choice="5" aria-pressed="false" aria-controls="stamp-5"><em>6</em></button></div><div class="options" aria-live="polite"><div data-panel id="stamp-0" hidden><p>1 / 6　还差 5 次可兑换一餐</p></div><div data-panel id="stamp-1" ><p>2 / 6　还差 4 次可兑换一餐</p></div><div data-panel id="stamp-2" hidden><p>3 / 6　还差 3 次可兑换一餐</p></div><div data-panel id="stamp-3" hidden><p>4 / 6　还差 2 次可兑换一餐</p></div><div data-panel id="stamp-4" hidden><p>5 / 6　还差 1 次可兑换一餐</p></div><div data-panel id="stamp-5" hidden><p>6 / 6　已集齐，可兑换一餐</p></div></div></div><figure class=""><span class="image-frame "><img class="" width="2526" height="1785" src="assets/dining-342.webp" srcset="assets/dining-342-s.webp 780w, assets/dining-342.webp 2526w" sizes="(max-width: 620px) 100vw, 85vw" alt="移动端页面与打包盒整体提案" loading="lazy" decoding="async"></span><figcaption>Columbia Cafeteria　/　手机应用与打包盒设计</figcaption></figure></section><section class="closing" id="outcome"><div class="lead pair"><div><small>成果与反思</small><h2>带走之后，怎么吃？</h2></div><p>应用还会根据当天的菜单推荐剩餐搭配，提供披萨、鸡肉和意面等食物的复热方法。学生也可以在建议区反馈菜品单一等问题，让食堂知道哪些菜值得调整。</p></div></section></main>
 <footer>
   <a data-return href="zh.html#featured">←　全部作品</a>
-  <a data-go class="prev" href="care-zh.html"><small>上一个项目</small><span>未来母婴家庭医生 <b class="link-arrow" aria-hidden="true"></b></span></a><a data-go class="next" href="breaking-zh.html"><small>下一个项目</small><span>Breaking News <b class="link-arrow" aria-hidden="true"></b></span></a>
+  <a data-go class="prev" href="care-zh.html"><small>上一个项目</small><span data-alternate="Family Doctor">未来母婴家庭医生 <b class="link-arrow" aria-hidden="true"></b></span></a><a data-go class="next" href="breaking-zh.html"><small>下一个项目</small><span data-alternate="Breaking News">Breaking News <b class="link-arrow" aria-hidden="true"></b></span></a>
 </footer>
 <div class="meter case-meter" role="navigation" aria-label="项目章节" inert>
     <a class="meter-back" href="#top" aria-label="返回项目顶部" title="返回项目顶部"></a>
@@ -89,5 +89,25 @@
     <button data-forward aria-label="下一张">→</button>
     <button data-magnify aria-label="缩放" aria-pressed="false">＋</button>
   </div></div>
+</dialog>
+<dialog class="meal-reward" aria-labelledby="meal-title" aria-describedby="meal-details">
+  <div class="ribbons" aria-hidden="true"></div>
+  <form method="dialog" class="meal-ticket">
+    <header><span>Columbia Cafeteria</span><span>6 / 6</span></header>
+    <svg viewBox="0 0 160 112" fill="none" aria-hidden="true">
+      <circle cx="80" cy="56" r="53" fill="var(--accent)"/>
+      <g stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M45 64a35 35 0 0 1 70 0Z" fill="var(--paper)"/>
+        <circle cx="80" cy="24" r="5" fill="var(--paper)"/>
+        <path d="M37 64h86l-9 10H46Z" fill="currentColor"/>
+        <path d="M58 52q3-7 10-10M80 84v7m-17-8-4 6m38-6 4 6"/>
+      </g>
+      <path d="M28 12q1 15 14 16-13 1-14 16-1-15-14-16 13-1 14-16M132 71q2 13 13 14-11 1-13 14-1-13-13-14 12-1 13-14" fill="#fa8296" stroke="currentColor" stroke-width="2"/>
+      <path d="M130 23q1 9 9 10-8 1-9 10-1-9-9-10 8-1 9-10M22 64q1 9 9 10-8 1-9 10-1-9-9-10 8-1 9-10" fill="currentColor"/>
+    </svg>
+    <h2 id="meal-title">恭喜你！</h2>
+    <p id="meal-details">凭此兑换券可免费获得一份餐食。</p>
+    <div class="ticket-stub"><strong>餐食兑换券</strong><button autofocus>知道了</button></div>
+  </form>
 </dialog>
 </body></html>

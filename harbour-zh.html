@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Secret Harbour 盲盒旅行 · Ziyu Huang</title>
-<meta name="description" content="自由行旅客花几周比对攻略，到现场仍可能遇上过期信息或不合口味的推荐。我通过问卷和访谈梳理选址难点，设计了街角电话亭和配套应用。旅行者能在听筒里听附近人的亲历故事，再对照地图、照片决定去哪里，回来后也能录下自己的推荐。">
+<meta name="description" content="我设计了一座街角电话亭和配套应用。旅客可以拿起听筒，听当地人分享附近的故事，再通过手机查看照片和路线，决定下一站去哪里。">
 <link rel="alternate" hreflang="en" href="harbour.html">
 <link rel="alternate" hreflang="zh" href="harbour-zh.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31'/%3E%3C/svg%3E">
@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="reading.css">
 <link rel="stylesheet" href="meter.css">
 <link rel="stylesheet" href="pointer.css">
+<script defer src="language-scroll.js"></script>
 <script defer src="pointer.js"></script>
 <script src="case.js" defer></script>
 <script src="meter.js" defer></script>
@@ -25,13 +26,12 @@
 <body>
 
 <nav class="case-nav" aria-label="项目导航">
-  <a class="brand" href="zh.html#intro">黄子瑜</a>
-  <a class="return" data-return href="zh.html#featured"><span aria-hidden="true">←</span> 作品目录</a>
+  <a class="return" data-return href="zh.html#featured"><span aria-hidden="true">←</span> 作品</a>
   <div><a data-language lang="en" href="harbour.html" aria-label="English">EN</a><i>/</i><a data-language lang="zh" href="harbour-zh.html" aria-label="中文" aria-current="page">CN</a></div>
 </nav>
 <main>
  <section id="top"><div class="stage"><div class="cover">
-   <div class="copy"><small>盲盒旅行　/　服务与交互设计　/　个人项目</small><h1 lang="en">Secret<em>Harbour</em></h1><p>攻略会过时，热门推荐也未必合口味。走到街角，拿起听筒，听一段附近的人亲历的故事，再决定去哪里。</p>
+   <div class="copy"><small>盲盒旅行　/　服务与交互设计　/　个人项目</small><h1 lang="en">Secret<em>Harbour</em></h1><p>我想让旅行者到了当地以后，也能发现攻略之外的好去处。我设计了一座街角电话亭和配套应用，让人们听当地人的故事，再决定下一站去哪里。</p>
    <svg class="wire" aria-hidden="true" viewBox="0 0 460 36"><path d="M0 33H391l22-22h42" fill="none" stroke="currentColor"/><circle cx="455" cy="11" r="4" fill="currentColor"/></svg></div>
    <div class="street"><span class="image-frame booth"><img class="" width="1600" height="2400" src="assets/harbour-271.webp" srcset="assets/harbour-271-s.webp 780w, assets/harbour-271.webp 1600w" sizes="(max-width: 620px) 100vw, 85vw" alt="旅客在街边使用电话亭" fetchpriority="high" decoding="async"></span><small>街区地图</small><div class="handset" data-parallax="12"><span class="image-frame "><img class="" width="903" height="1800" src="assets/harbour-288.webp" srcset="assets/harbour-288-s.webp 780w, assets/harbour-288.webp 903w" sizes="(max-width: 620px) 100vw, 85vw" alt="查看地图上的故事" fetchpriority="high" decoding="async"></span></div></div>
  </div></div></section>
@@ -40,7 +40,7 @@
     <div><dt>合作形式</dt><dd>个人项目</dd></div>
     <div><dt>个人贡献</dt><dd>我独立完成旅客调研、电话亭建模和手机端设计，让旅客听完推荐就能在地图上找到故事发生的地方。</dd></div>
   </dl>
- <section id="planning" class="pair"><figure class=""><span class="image-frame "><img class="" width="1416" height="844" src="assets/harbour-256.webp" srcset="assets/harbour-256-s.webp 780w, assets/harbour-256.webp 1416w" sizes="(max-width: 620px) 100vw, 85vw" alt="从旧电话亭到旅行推荐站的概念探索" loading="lazy" decoding="async"></span><figcaption>从旧电话亭到旅行推荐站的概念探索</figcaption></figure><div class="story"><small>01　/　访谈与场景</small><h2>旅客花时间在查什么</h2><p>我收回 58 份问卷，访谈了 12 人。大家要在多个网站查攻略，还要判断推荐是不是广告、消息有没有过期。我把准备、到达和分享三个阶段分别拆开，寻找能让人少做重复比对的环节。</p></div></section>
+ <section id="planning" class="pair"><figure class=""><span class="image-frame "><img class="" width="1416" height="844" src="assets/harbour-256.webp" srcset="assets/harbour-256-s.webp 780w, assets/harbour-256.webp 1416w" sizes="(max-width: 620px) 100vw, 85vw" alt="从旧电话亭到旅行推荐站的概念探索" loading="lazy" decoding="async"></span><figcaption>从旧电话亭到旅行推荐站的概念探索</figcaption></figure><div class="story"><small>01　/　访谈与场景</small><h2>做攻略，时间都花在哪里</h2><p>我收集了 58 份问卷，并访谈了 12 位参与者。很多人会同时打开好几个网站，比对同一个地点的评价。即使做了这些准备，到了当地仍可能发现信息已经过期。</p></div></section>
  <section id="survey">
    <small>问卷　/　58 份</small>
    <h2>行前反复查证，抵达仍有落差</h2>
@@ -84,12 +84,12 @@
       <summary class="switchboard"><strong>05</strong><span class="speech">亲历细节更容易判断</span><span class="pain">难辨亲历与广告</span><span class="response">保留推荐人的亲身经历。钓点人多不多、鱼多不多，旅客自己判断。</span><i aria-hidden="true" class="plus"></i></summary>
       <div class="verbatim"><small>访谈摘要</small><p>相比笼统的推荐，现场人多不多、环境怎么样等具体观察更有帮助。</p>
       <button data-fold type="button">收起摘要 <span aria-hidden="true">↑</span></button></div></details>
-  </section><section id="booth" class="night"><div class="lead pair"><div><small>02　/　电话亭</small><h2>在电话亭听附近的故事</h2></div><p>旅行者可以随机收听，也能按兴趣找推荐。拿起听筒，就能听到本地居民或其他旅行者留下的故事，再根据照片和距离判断是否值得去。</p></div><figure class=""><span class="image-frame "><img class="" width="2000" height="1125" src="assets/harbour-261.webp" srcset="assets/harbour-261-s.webp 780w, assets/harbour-261.webp 2000w" sizes="(max-width: 620px) 100vw, 85vw" alt="街角电话亭与配套手机应用的场景效果" loading="lazy" decoding="async"></span><figcaption>街角电话亭与配套手机应用的场景效果</figcaption></figure></section>
- <section id="map"><div class="lead pair"><div><small>03　/　移动端</small><h2>从一段声音找到一条路</h2></div><p>手机地图把录音、照片和地点放在一起。结束探索后，旅客也能录下自己的经历。方案用 AI 把语音整理成文字，配上照片同步到手机与附近电话亭，省去写长攻略的负担。</p></div><div class="screens" data-reveal><div data-enter><figure class=""><span class="image-frame "><img class="" width="903" height="1800" src="assets/harbour-287.webp" srcset="assets/harbour-287-s.webp 780w, assets/harbour-287.webp 903w" sizes="(max-width: 620px) 100vw, 85vw" alt="发现周边地点" loading="lazy" decoding="async"></span><figcaption>发现周边地点</figcaption></figure></div><div data-enter><figure class=""><span class="image-frame "><img class="" width="903" height="1800" src="assets/harbour-288.webp" srcset="assets/harbour-288-s.webp 780w, assets/harbour-288.webp 903w" sizes="(max-width: 620px) 100vw, 85vw" alt="查看地图上的故事" loading="lazy" decoding="async"></span><figcaption>查看地图上的故事</figcaption></figure></div><div data-enter><figure class=""><span class="image-frame "><img class="" width="903" height="1800" src="assets/harbour-289.webp" srcset="assets/harbour-289-s.webp 780w, assets/harbour-289.webp 903w" sizes="(max-width: 620px) 100vw, 85vw" alt="查阅目的地信息" loading="lazy" decoding="async"></span><figcaption>查阅目的地信息</figcaption></figure></div><div data-enter><figure class=""><span class="image-frame "><img class="" width="903" height="1800" src="assets/harbour-290.webp" srcset="assets/harbour-290-s.webp 780w, assets/harbour-290.webp 903w" sizes="(max-width: 620px) 100vw, 85vw" alt="分享旅行经历" loading="lazy" decoding="async"></span><figcaption>分享旅行经历</figcaption></figure></div></div></section>
- <section class="closing" id="outcome"><div class="lead pair"><div><small>成果与反思</small><h2>电话亭与地图原型</h2></div><p>地图能帮助人判断远近，录音能保留推荐者的经历。仍要解决的是时效性，尤其是门票政策变动时，怎样让旅客知道一段旧故事还能不能用。</p></div></section></main>
+  </section><section id="booth" class="night"><div class="lead pair"><div><small>02　/　电话亭</small><h2>为什么选择电话亭</h2></div><p>旅行中，餐厅老板或民宿主人随口推荐的地方，有时比网上的热门榜单更合心意。我把这种偶然的交流放进电话亭。拿起听筒，就能听到附近的人留下的推荐。</p></div><figure class=""><span class="image-frame "><img class="" width="2000" height="1125" src="assets/harbour-261.webp" srcset="assets/harbour-261-s.webp 780w, assets/harbour-261.webp 2000w" sizes="(max-width: 620px) 100vw, 85vw" alt="街角电话亭与配套手机应用的场景效果" loading="lazy" decoding="async"></span><figcaption>街角电话亭与配套手机应用的场景效果</figcaption></figure></section>
+ <section id="map"><div class="lead pair"><div><small>03　/　移动端</small><h2>听故事，也要找得到地方</h2></div><p>声音能讲清一个地方为什么值得去，却很难告诉你它离这里有多远。我把录音、实景照片和地图放在一起，让旅客听完故事后，可以直接查看位置和路线。</p></div><div class="screens" data-reveal><div data-enter><figure class=""><span class="image-frame "><img class="" width="903" height="1800" src="assets/harbour-287.webp" srcset="assets/harbour-287-s.webp 780w, assets/harbour-287.webp 903w" sizes="(max-width: 620px) 100vw, 85vw" alt="发现周边地点" loading="lazy" decoding="async"></span><figcaption>发现周边地点</figcaption></figure></div><div data-enter><figure class=""><span class="image-frame "><img class="" width="903" height="1800" src="assets/harbour-288.webp" srcset="assets/harbour-288-s.webp 780w, assets/harbour-288.webp 903w" sizes="(max-width: 620px) 100vw, 85vw" alt="查看地图上的故事" loading="lazy" decoding="async"></span><figcaption>查看地图上的故事</figcaption></figure></div><div data-enter><figure class=""><span class="image-frame "><img class="" width="903" height="1800" src="assets/harbour-289.webp" srcset="assets/harbour-289-s.webp 780w, assets/harbour-289.webp 903w" sizes="(max-width: 620px) 100vw, 85vw" alt="查阅目的地信息" loading="lazy" decoding="async"></span><figcaption>查阅目的地信息</figcaption></figure></div><div data-enter><figure class=""><span class="image-frame "><img class="" width="903" height="1800" src="assets/harbour-290.webp" srcset="assets/harbour-290-s.webp 780w, assets/harbour-290.webp 903w" sizes="(max-width: 620px) 100vw, 85vw" alt="分享旅行经历" loading="lazy" decoding="async"></span><figcaption>分享旅行经历</figcaption></figure></div></div><div class="lead pair"><h2>用一段录音代替长篇攻略</h2><p>我把分享旅行经历的过程简化成录音和选照片。方案中的 AI 会把语音整理成文字，再将故事同步到手机地图和附近的电话亭。</p></div></section>
+ <section class="closing" id="outcome"><div class="lead pair"><div><small>成果与反思</small><h2>让故事里的信息跟得上变化</h2></div><p>下一步，我想给故事增加更新时间和信息纠错入口。一个地方的故事可以流传很久，但它的开放时间和购票规则可能随时改变。</p></div></section></main>
 <footer>
   <a data-return href="zh.html#featured">←　全部作品</a>
-  <a data-go class="prev" href="amurta-zh.html"><small>上一个项目</small><span>AMURTA <b class="link-arrow" aria-hidden="true"></b></span></a><a data-go class="next" href="nimbus-zh.html"><small>下一个项目</small><span>NIMBUS 未来座舱 <b class="link-arrow" aria-hidden="true"></b></span></a>
+  <a data-go class="prev" href="amurta-zh.html"><small>上一个项目</small><span data-alternate="AMURTA">AMURTA <b class="link-arrow" aria-hidden="true"></b></span></a><a data-go class="next" href="nimbus-zh.html"><small>下一个项目</small><span data-alternate="NIMBUS">NIMBUS 未来座舱 <b class="link-arrow" aria-hidden="true"></b></span></a>
 </footer>
 <div class="meter case-meter" role="navigation" aria-label="项目章节" inert>
     <a class="meter-back" href="#top" aria-label="返回项目顶部" title="返回项目顶部"></a>

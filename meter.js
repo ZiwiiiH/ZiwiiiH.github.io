@@ -277,13 +277,13 @@
       if(!standard(event))return
       event.preventDefault()
       // Only keyboard activation needs a new focus target when the rail disappears.
-      if(event.detail===0)nav.querySelector('.brand, [data-return]')?.focus({preventScroll:true})
+      if(event.detail===0)nav.querySelector('[data-return]')?.focus({preventScroll:true})
       go(0)
     })
     // A translated chapter can be much longer or shorter than its counterpart.
     for(const a of nav.querySelectorAll('[data-language]')){
       a.addEventListener('click',()=>{
-        if(!meter.inert&&reading>=0&&Math.abs(destinations()[reading])<2){
+        if(!atPageEnd()&&!meter.inert&&reading>=0&&Math.abs(destinations()[reading])<2){
           const params=new URLSearchParams(a.hash.slice(1))
           params.set('chapter',headings[reading].id)
           a.hash=params.toString()

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tamar · AI Agent product design · Ziyu Huang</title>
-<meta name="description" content="I designed Lamta’s advertising workspace so Amazon sellers could check bid recommendations before granting access. For Tamar’s website, I built reusable agent profiles, conversation components and a five-step demo.">
+<meta name="description" content="I designed an AI advertising assistant and its website for Amazon sellers. Sellers can review suggested bids and the reasons behind them before deciding which ads the AI can manage.">
 <link rel="alternate" hreflang="en" href="lamta.html">
 <link rel="alternate" hreflang="zh" href="lamta-zh.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31'/%3E%3C/svg%3E">
@@ -13,6 +13,7 @@
 
 <link rel="stylesheet" href="meter.css">
 <link rel="stylesheet" href="pointer.css">
+<script defer src="language-scroll.js"></script>
 <script defer src="pointer.js"></script>
 <script defer src="case.js"></script>
 <script defer src="tamar.js"></script>
@@ -21,14 +22,14 @@
 <script defer src="visits.js" data-endpoint="https://ziyu-portfolio-stats.pages.dev/visit"></script>
 </head>
 <body>
-<script type="application/json" id="origins">{"tap":{"id":"tap","award":false,"intro":"At Tap, I interviewed Amazon sellers about how they check AI bid suggestions and decide which ads to let the assistant manage.","photos":[],"prev":{"url":"odyssey.html?via=summit","title":"Cross-Strait Youth Summit"},"next":{"url":"record-acg.html?via=future-jam","title":"Future Jam at Tsinghua University"}}}</script>
+<script type="application/json" id="origins">{"tap":{"id":"tap","award":false,"intro":"I helped design an AI advertising assistant for Amazon sellers. I interviewed sellers, mapped out the features, built interactive prototypes and independently designed the advertising dashboard. Sellers could review their ad performance before deciding what to let AI handle.","photos":[],"prev":{"url":"odyssey.html?via=summit","title":"Cross-Strait Youth Summit","alternateTitle":"两岸青年峰会"},"next":{"url":"record-acg.html?via=future-jam","title":"Future Jam at Tsinghua University","alternateTitle":"清华大学游戏极限开发大赛 · Future Jam"}}}</script>
 <nav class="case-nav" aria-label="Project navigation">
-  <a class="return" data-return href="index.html#featured"><span aria-hidden="true">←</span> Projects</a>
+  <a class="return" data-return href="index.html#featured"><span aria-hidden="true">←</span> Project</a>
   <div class="switch" aria-label="Tamar">
     <a data-tamar href="lamta.html" aria-current="page">AI Agent design</a>
     <a data-tamar href="tamar-website.html">Website design</a>
   </div>
-  <div class="languages"><a class="author" href="index.html#intro">Ziyu Huang</a><i>/</i><a data-language lang="en" href="lamta.html" aria-label="English" aria-current="page">EN</a><a data-language lang="zh" href="lamta-zh.html" aria-label="中文">CN</a></div>
+  <div class="languages"><a data-language lang="en" href="lamta.html" aria-label="English" aria-current="page">EN</a><i>/</i><a data-language lang="zh" href="lamta-zh.html" aria-label="中文">CN</a></div>
 </nav>
 <main>
 <section id="top" class="dark">
@@ -88,22 +89,22 @@
     <article><img loading="lazy" src="assets/lamta-lin.webp" alt=""><div><small>First campaign</small><h4>Which products cost me money without a sale?</h4><small>Trace a store trend to one product.</small></div></article><article><img loading="lazy" src="assets/lamta-chen.webp" alt=""><div><small>Campaign manager</small><h4>Why change this bid?</h4><small>Show the reasoning beside the product data.</small></div></article><article><img loading="lazy" src="assets/lamta-zhou.webp" alt=""><div><small>Small team lead</small><h4>How do I stay on budget when I’m away?</h4><small>Set limits and flag a low budget.</small></div></article>
     <small class="avatar-note">Portraits are AI-generated illustrations.</small></div></section>
 <section id="framework" class="">
-    <div class="two"><div><div class="tag">01　 /　Workspace</div><h2>Ask as you read.</h2></div>
-    <p>I placed chat beside the report. Sellers can select a region and ask why a bid should change without losing sight of the data.</p></div>
+    <div class="two"><div><div class="tag">01　 /　Workspace</div><h2>Keeping chat beside the data</h2></div>
+    <p>During interviews, I noticed sellers switching between advertising reports and AI recommendations. I placed them side by side so sellers could select part of a report and ask the AI to explain its suggestion.</p></div>
     <div class="guide"><span><i>01</i>　Find Lamta</span><span><i>02</i>　Check advice</span><span><i>03</i>　Compare products and reports</span></div>
     <span class="inspect surface"><img loading="lazy" decoding="async" src="assets/lamta-26.webp" alt="Lamta advertising diagnostics" ></span>
     <div class="caption"><small>Prototype　 /　 Ad diagnostics</small><small>Select　→　Ask why　→　Review the plan</small></div></section>
 <section id="iterations" class="">
-    <div><div class="tag">02　 /　Visual hierarchy</div><h2>Spot a trend.<br>Find the outlier.</h2>
-    <p>Charts and products competed for attention. I moved key figures to the top, kept one trend line and put products directly below it.</p>
+    <div><div class="tag">02　 /　Visual hierarchy</div><h2>Removing an extra chart</h2>
+    <p>In my first design, several charts competed for attention. I moved the most important numbers to the top, kept one main trend line and placed the related products underneath.</p>
     <div class="draft"><small>First draft　 /　 Competing colors</small><span class="inspect early"><span class="crop"><span><img loading="lazy" decoding="async" src="assets/lamta-15.webp" alt="First draft　 /　 Competing colors" style="width:171.33956386292834%;margin-left:-67.91277258566979%;margin-top:-4.517133956386293%"></span></span></span></div><div class="draft"><small>Second draft　 /　 Trend above the list</small><button class="inspect early" aria-haspopup="dialog" data-full="assets/lamta-16.webp" data-caption="Second draft　 /　 Trend above the list"><span class="crop"><span><img loading="lazy" decoding="async" src="assets/lamta-16.webp" alt="Second draft　 /　 Trend above the list" style="width:171.33956386292834%;margin-left:-67.91277258566979%;margin-top:-4.517133956386293%"></span></span></button></div></div>
     <div class="improved"><small>Final　 /　 Metrics, trend, products</small>
     <button class="inspect revised" aria-haspopup="dialog" data-full="assets/lamta-17.webp" data-caption="Revised dashboard"><span class="crop"><span><img loading="lazy" decoding="async" src="assets/lamta-17-panel-1520.webp" srcset="assets/lamta-17-panel-860.webp 860w, assets/lamta-17-panel-1520.webp 1520w, assets/lamta-17-panel-2332.webp 2332w" sizes="(max-width: 820px) 99vw, min(76vw, 980px)" alt="Revised dashboard" ></span></span></button>
     <span class="inspect focus"><span class="crop"><span><img loading="lazy" decoding="async" src="assets/lamta-17-panel-1520.webp" srcset="assets/lamta-17-panel-860.webp 860w, assets/lamta-17-panel-1520.webp 1520w, assets/lamta-17-panel-2332.webp 2332w" sizes="(max-width: 820px) 99vw, min(76vw, 980px)" alt="Product-level data" style="width:105.69620253164557%;margin-left:-2.3734177215189876%;margin-top:-38.449367088607595%"></span></span><small class="product-note">Check the last change under each product to trace a shift in the trend.</small></span></div></section>
 <section id="approval" class="dark">
     <div class="tag">03　 /　Permissions</div>
-    <h2>Does payment <em>authorize bidding?</em></h2>
-    <p>Payment confirms the service and fee. Lamta needs separate permission to change bids.<br>I split these decisions so sellers can check the selected products again.</p>
+    <h2>Separating payment <em>from permission</em></h2>
+    <p>Paying for an AI service doesn’t mean a seller wants it to manage every ad. I separated payment from permission so sellers could choose which products the AI was allowed to adjust bids for.</p>
     <div class="phases"><span><b>1</b>Choose products</span><i></i><span><b>2</b>Check the fee</span><i></i><span><b>3</b>Grant access</span></div>
     <div class="receipts"><span class="inspect "><img loading="lazy" decoding="async" src="assets/lamta-30.webp" alt="Choose products" ></span><span class="inspect "><img loading="lazy" decoding="async" src="assets/lamta-31.webp" alt="Check the fee" ></span></div>
     <div class="caption"><small>Select products</small><small>Check quantity and monthly total</small></div></section>
@@ -121,7 +122,7 @@
 </main>
 <footer>
   <a data-return href="index.html#featured">←　All projects</a>
-  <a data-go class="prev" href="gelato.html"><small>Previous project</small><span>Gigi’s Gelato <b class="link-arrow" aria-hidden="true"></b></span></a><a data-go class="next" href="odyssey.html"><small>Next project</small><span>Endangered Odyssey <b class="link-arrow" aria-hidden="true"></b></span></a>
+  <a data-go class="prev" href="gelato.html"><small>Previous project</small><span data-alternate="Gigi’s Gelato">Gigi’s Gelato <b class="link-arrow" aria-hidden="true"></b></span></a><a data-go class="next" href="odyssey.html"><small>Next project</small><span data-alternate="迁徙">Endangered Odyssey <b class="link-arrow" aria-hidden="true"></b></span></a>
 </footer>
 <div class="meter case-meter" role="navigation" aria-label="Project chapters" inert>
     <a class="meter-back" href="#top" aria-label="Back to top" title="Back to top"></a>

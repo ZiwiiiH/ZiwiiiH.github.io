@@ -76,7 +76,7 @@
  .cast-menu button:lang(en):nth-child(2){flex-grow:.79}
  .cast-menu button:lang(en):nth-child(3){flex-grow:.86}
  .cast-menu button:lang(zh){max-width:none}
- .cast-menu button[aria-pressed=true]{border-bottom:0;font-weight:600}
+ .cast-menu button[aria-pressed=true]{border-bottom-color:transparent;font-weight:600}
  #reach{padding-block:7cqw}
  #reach .frames{gap:5cqw;display:flex;flex-direction:column;margin-top:6cqw}
  #reach strong{font-size:10cqw;margin:0}

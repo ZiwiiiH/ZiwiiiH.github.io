@@ -26,7 +26,7 @@
     }
   }
   const native='video,iframe,input:not([type=range]),textarea,select,[contenteditable]:not([contenteditable=false]),:disabled,[inert]'
-  const action='a[href],button:enabled,summary,[role=button],[role=link],[role=tab],input[type=range],.skills,.club-strip,.trip-gallery,[data-camera],.image-stage,.viewer'
+  const action='a[href],button:enabled,summary,[role=button],[role=link],[role=tab],input[type=range],#index-filters label:has(input:enabled),.skills,.club-strip,.trip-gallery,[data-camera],.image-stage,.viewer'
   const brightness=(r,g,b)=>.299*r+.587*g+.114*b
 
   // Read the nearest painted surface. For a gradient use its contrasting text.
@@ -105,7 +105,8 @@
   }
   function update(e){
     if(!fine.matches||e.pointerType!=='mouse')return clear()
-    const el=e.target
+    // The transparent filter checkbox covers its label. Use the visible pill for cursor styling.
+    const el=e.target.matches?.('#index-filters input[type=checkbox]')?e.target.parentElement:e.target
     if(el!==current&&(!(el instanceof Element)||el.closest(native)))return clear()
     if(!useNative)return showCustom(el,e.clientX,e.clientY)
     if(el!==current){
@@ -126,6 +127,12 @@
   for(const type of ['pointerover','pointermove']){
     document.addEventListener(type,update,{capture:true,passive:true})
   }
+  // A click can change the pill contrast without moving the pointer.
+  document.getElementById('index-filters')?.addEventListener('change',e=>{
+    if(!useNative||current!==e.target.parentElement)return
+    dark=e.target.checked
+    document.documentElement.dataset.siteCursor=dark?'white':'ink'
+  })
   document.addEventListener('pointerout',e=>{if(!e.relatedTarget)clear()})
   document.addEventListener('pointercancel',clear)
   window.addEventListener('blur',clear)

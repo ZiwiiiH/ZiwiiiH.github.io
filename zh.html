@@ -4,16 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>黄子瑜 · 个人作品集</title>
-<meta name="description" content="我是黄子瑜，本科主修信息设计，现于清华大学攻读科普硕士。我从 UI/UX 设计出发，和不同专业的伙伴一起做产品、动画和交互装置。我关心儿童权益和环境保护，想让孩子听懂与自己有关的法律，也让更多人愿意停下来观察自然。">
+<meta name="description" content="我是黄子瑜，一名 UI/UX 设计师。我本科读信息设计，现在在清华大学读科普硕士。我关心儿童权益和野生动物保护。我和法学院的同学一起做过动画，带孩子看懂一场庭审。我还做了一款 VR 游戏，让玩家跟着角马群去找水。">
 <link rel="alternate" hreflang="en" href="index.html"><link rel="alternate" hreflang="zh" href="zh.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="hero.css">
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="arrows.css">
 <link rel="stylesheet" href="meter.css">
+<link rel="stylesheet" href="project-index.css">
 <link rel="stylesheet" href="pointer.css">
+<script defer src="language-scroll.js"></script>
 <script defer src="pointer.js"></script>
-<noscript><style>#intro{height:100svh}.stage h1{opacity:1}.terms,.meter{display:none}</style></noscript>
+<noscript><style>#intro{height:100svh}.stage h1{opacity:1}.terms,.meter,.index-actions{display:none}</style></noscript>
 <script defer src="hero.js"></script>
 <script defer src="home.js"></script>
 <script defer src="meter.js"></script>
@@ -69,7 +71,7 @@
       <li data-skill="openai" style="--accent:#157860"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg><span>ChatGPT</span></li>
       <li data-skill="dify" style="--accent:#2457da"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M7.043 6.487c1.635 0 2.241-1.003 2.241-2.243S8.681 2 7.044 2C5.405 2 4.801 3.003 4.801 4.244c0 1.24.604 2.243 2.241 2.243z"/><path d="M14.883 6.97v1.443h-3.679v3.203h3.68v8.012H8.801V8.41h-8v3.203h4.48v8.012H0v3.203h24v-3.203h-5.6v-8.012H24V8.41h-5.6V5.206H24V2.003h-4.161a4.97 4.97 0 00-4.961 4.967h.005z"/></svg><span>Dify</span></li></ul></div>
   </div>
-  <p>我是黄子瑜，本科主修信息设计，现于清华大学攻读科普硕士。我从 UI/UX 设计出发，和不同专业的伙伴一起做产品、动画和交互装置。我关心儿童权益和环境保护，想让孩子听懂与自己有关的法律，也让更多人愿意停下来观察自然。<a class="profile-link" href="about-zh.html">关于我 <span class="link-arrow" aria-hidden="true"></span></a></p>
+  <p>我是黄子瑜，一名 UI/UX 设计师。我本科读信息设计，现在在清华大学读科普硕士。我关心儿童权益和野生动物保护。我和法学院的同学一起做过动画，带孩子看懂一场庭审。我还做了一款 VR 游戏，让玩家跟着角马群去找水。<a class="profile-link" href="about-zh.html">关于我 <span class="link-arrow" aria-hidden="true"></span></a></p>
   <div class="portrait"><img width="406" height="502" src="assets/portrait.webp" alt="黄子瑜个人照片"></div>
 </section>
 <nav>
@@ -78,14 +80,156 @@
   <a href="mailto:1761223674@qq.com">邮箱</a><div class="lang"><a lang="en" aria-label="English" href="index.html">EN</a><a lang="zh" aria-label="中文" href="zh.html" aria-current="true">CN</a></div>
 </nav>
 <main>
-  <section id="featured" data-position aria-label="精选作品" tabindex="-1"><a href="lamta-zh.html" class="tile" data-id="lamta" data-project="lamta"><div class="photo"><img src="assets/lamta.webp" loading="lazy" decoding="async" alt="笔记本上的 LAMTA 广告工作台"></div>
-      <div><span>01</span><h2>Tamar</h2><p>AI Agent 产品设计与官网设计。</p></div></a><a href="odyssey-zh.html" class="tile" data-id="odyssey" data-project="odyssey"><div class="photo"><img src="assets/odyssey.webp" loading="lazy" decoding="async" alt="展览现场，体验者戴着 VR 头显，双手握住四肢骑行装置的转把。"></div>
-      <div><span>02</span><h2>迁徙</h2><p>在 VR 里四肢并用，跟着角马群完成第一次迁徙。</p></div></a><a href="focusbot-zh.html" class="tile" data-id="focusbot" data-project="focusbot"><div class="photo"><img src="assets/focusbot.webp" loading="lazy" decoding="async" alt="毛绒机器人坐在迷你键盘前"></div>
-      <div><span>03</span><h2>FocusBot 打字机器人</h2><p>用敲键盘的桌面机器人陪程序员开工，减少提示对思路的打扰。</p></div></a><a href="acode-zh.html" class="tile" data-id="acode" data-project="acode"><div class="photo"><img src="assets/acode.webp" loading="lazy" decoding="async" alt="暗场中的竖幅傣锦投影"></div>
-      <div><span>04</span><h2>ACODE 司南</h2><p>让观众选卡生成傣锦纹样，再扫码了解纹样里的野生动物。</p></div></a></section>
+  <section id="featured" data-position aria-label="作品目录" tabindex="-1">
+    <div class="index-head">
+      <h2>作品目录<sup aria-live="polite" aria-atomic="true">16</sup></h2>
+      <div class="index-actions">
+        <button type="button" class="index-filter" aria-controls="index-filters" aria-expanded="false">筛选<span></span></button>
+        <button type="button" class="index-clear" hidden>
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5M3 8a7.3 7.3 0 1 1 .5 6"/></svg>
+          清除筛选
+        </button>
+      </div>
+      <div id="index-filters" role="group" aria-label="筛选" hidden><label hidden data-role><input type="checkbox" value="role-seller-interviews" autocomplete="off"><span>卖家访谈</span></label><label hidden data-role><input type="checkbox" value="role-prototyping" autocomplete="off"><span>交互原型</span></label><label hidden data-role><input type="checkbox" value="role-product-ui" autocomplete="off"><span>产品界面</span></label><label hidden data-role><input type="checkbox" value="role-web-design" autocomplete="off"><span>官网设计</span></label><label hidden data-role><input type="checkbox" value="role-website-redesign" autocomplete="off"><span>官网改版</span></label><label hidden data-role><input type="checkbox" value="role-ai-product-selector" autocomplete="off"><span>一体机选型</span></label><label hidden data-role><input type="checkbox" value="role-jing-an-homepage" autocomplete="off"><span>静安首页</span></label><label hidden data-role><input type="checkbox" value="role-storage-checkout" autocomplete="off"><span>存储购买流程</span></label><label hidden data-role><input type="checkbox" value="role-product-positioning" autocomplete="off"><span>产品定位</span></label><label hidden data-role><input type="checkbox" value="role-journey-mapping" autocomplete="off"><span>用户旅程图</span></label><label hidden data-role><input type="checkbox" value="role-in-car-interfaces" autocomplete="off"><span>车机交互</span></label><label hidden data-role><input type="checkbox" value="role-traveller-interviews" autocomplete="off"><span>旅客访谈</span></label><label hidden data-role><input type="checkbox" value="role-3d-modelling" autocomplete="off"><span>电话亭建模</span></label><label hidden data-role><input type="checkbox" value="role-app-design" autocomplete="off"><span>应用设计</span></label><label hidden data-role><input type="checkbox" value="role-product-definition" autocomplete="off"><span>产品定义</span></label><label hidden data-role><input type="checkbox" value="role-industrial-design" autocomplete="off"><span>工业设计</span></label><label hidden data-role><input type="checkbox" value="role-3d-rendering" autocomplete="off"><span>三维建模与渲染</span></label><label hidden data-role><input type="checkbox" value="role-wireframes" autocomplete="off"><span>应用线框图</span></label><label hidden data-role><input type="checkbox" value="role-service-flows" autocomplete="off"><span>服务流程</span></label><label hidden data-role><input type="checkbox" value="role-rewards-design" autocomplete="off"><span>打卡兑换</span></label><label hidden data-role><input type="checkbox" value="role-mobile-ui" autocomplete="off"><span>移动端高保真界面</span></label><label hidden data-role><input type="checkbox" value="role-project-lead" autocomplete="off"><span>项目主导</span></label><label hidden data-role><input type="checkbox" value="role-game-development" autocomplete="off"><span>游戏开发</span></label><label hidden data-role><input type="checkbox" value="role-vr-rig-design" autocomplete="off"><span>硬件设计与装配</span></label><label hidden data-role><input type="checkbox" value="role-exhibition-setup" autocomplete="off"><span>展览布置</span></label><label hidden data-role><input type="checkbox" value="role-concept-design" autocomplete="off"><span>创意策划</span></label><label hidden data-role><input type="checkbox" value="role-robot-form-mechanics" autocomplete="off"><span>外观与机械设计</span></label><label hidden data-role><input type="checkbox" value="role-study-design" autocomplete="off"><span>对照实验设计</span></label><label hidden data-role><input type="checkbox" value="role-creative-direction" autocomplete="off"><span>创意与视觉主导</span></label><label hidden data-role><input type="checkbox" value="role-ai-pattern-generation" autocomplete="off"><span>AI 纹样生成</span></label><label hidden data-role><input type="checkbox" value="role-hardware-programming" autocomplete="off"><span>硬件编程</span></label><label hidden data-role><input type="checkbox" value="role-loom-fabrication" autocomplete="off"><span>织机制作</span></label><label hidden data-role><input type="checkbox" value="role-installation-design" autocomplete="off"><span>装置构思</span></label><label hidden data-role><input type="checkbox" value="role-mechanical-design" autocomplete="off"><span>机械结构</span></label><label hidden data-role><input type="checkbox" value="role-arduino-prototyping" autocomplete="off"><span>Arduino 交互原型</span></label><label hidden data-role><input type="checkbox" value="role-character-environment-art" autocomplete="off"><span>角色与场景美术</span></label><label hidden data-role><input type="checkbox" value="role-gameplay" autocomplete="off"><span>玩法策划</span></label><label hidden data-role><input type="checkbox" value="role-ui" autocomplete="off"><span>游戏界面</span></label><label hidden data-role><input type="checkbox" value="role-ui-art" autocomplete="off"><span>界面美术</span></label><label hidden data-role><input type="checkbox" value="role-rhythm-gameplay" autocomplete="off"><span>节奏玩法设计</span></label><label hidden data-role><input type="checkbox" value="role-character-design" autocomplete="off"><span>角色设计</span></label><label hidden data-role><input type="checkbox" value="role-turnarounds" autocomplete="off"><span>三视图绘制</span></label><label hidden data-role><input type="checkbox" value="role-art-team-lead" autocomplete="off"><span>角色团队管理</span></label><label hidden data-role><input type="checkbox" value="role-production-coordination" autocomplete="off"><span>动画统筹</span></label><label hidden data-role><input type="checkbox" value="role-interview-guide" autocomplete="off"><span>访谈提纲</span></label><label hidden data-role><input type="checkbox" value="role-brand-design" autocomplete="off"><span>品牌设计</span></label><label hidden data-role><input type="checkbox" value="role-product-strategy" autocomplete="off"><span>产品策略</span></label><label hidden data-role><input type="checkbox" value="role-international-pitch" autocomplete="off"><span>跨国协作与路演</span></label><label hidden data-role><input type="checkbox" value="role-qualitative-research" autocomplete="off"><span>定性研究</span></label><label hidden data-role><input type="checkbox" value="role-street-placements" autocomplete="off"><span>街头投放策划</span></label><label hidden data-role><input type="checkbox" value="role-poster-design" autocomplete="off"><span>海报设计</span></label><label hidden data-role><input type="checkbox" value="role-wordmark" autocomplete="off"><span>字标设计</span></label><label hidden data-role><input type="checkbox" value="role-flavour-illustration" autocomplete="off"><span>口味图形</span></label><label hidden data-role><input type="checkbox" value="role-mobile-ordering" autocomplete="off"><span>手机选购界面</span></label><label><input type="checkbox" value="ai" autocomplete="off"><span>AI</span></label><label><input type="checkbox" value="vr" autocomplete="off"><span>VR</span></label><label><input type="checkbox" value="ux" autocomplete="off"><span>UI/UX</span></label><label><input type="checkbox" value="research" autocomplete="off"><span>用户研究</span></label><label><input type="checkbox" value="identity" autocomplete="off"><span>视觉识别</span></label><label><input type="checkbox" value="game" autocomplete="off"><span>游戏设计</span></label><label><input type="checkbox" value="service" autocomplete="off"><span>服务设计</span></label><label><input type="checkbox" value="physical" autocomplete="off"><span>物理计算</span></label><label><input type="checkbox" value="animation" autocomplete="off"><span>动画</span></label><label><input type="checkbox" value="internship" autocomplete="off"><span>实习</span></label><label><input type="checkbox" value="collaboration" autocomplete="off"><span>团队合作</span></label><label><input type="checkbox" value="graduation" autocomplete="off"><span>毕业设计</span></label><label><input type="checkbox" value="jam" autocomplete="off"><span>Game Jam</span></label><label><input type="checkbox" value="awarded" autocomplete="off"><span>获奖</span></label></div>
+      <figure class="index-preview">
+        <figcaption></figcaption>
+        <img alt="" class="index-cover">
+        <p class="preview-tags"></p>
+      </figure>
+    </div>
+    <div id="index-groups">
+      <div class="index-results" hidden><button type="button" hidden value="ai" aria-label="移除筛选条件 AI">AI<span aria-hidden="true">×</span></button><button type="button" hidden value="vr" aria-label="移除筛选条件 VR">VR<span aria-hidden="true">×</span></button><button type="button" hidden value="ux" aria-label="移除筛选条件 UI/UX">UI/UX<span aria-hidden="true">×</span></button><button type="button" hidden value="research" aria-label="移除筛选条件 用户研究">用户研究<span aria-hidden="true">×</span></button><button type="button" hidden value="identity" aria-label="移除筛选条件 视觉识别">视觉识别<span aria-hidden="true">×</span></button><button type="button" hidden value="game" aria-label="移除筛选条件 游戏设计">游戏设计<span aria-hidden="true">×</span></button><button type="button" hidden value="service" aria-label="移除筛选条件 服务设计">服务设计<span aria-hidden="true">×</span></button><button type="button" hidden value="physical" aria-label="移除筛选条件 物理计算">物理计算<span aria-hidden="true">×</span></button><button type="button" hidden value="animation" aria-label="移除筛选条件 动画">动画<span aria-hidden="true">×</span></button><button type="button" hidden value="internship" aria-label="移除筛选条件 实习">实习<span aria-hidden="true">×</span></button><button type="button" hidden value="collaboration" aria-label="移除筛选条件 团队合作">团队合作<span aria-hidden="true">×</span></button><button type="button" hidden value="graduation" aria-label="移除筛选条件 毕业设计">毕业设计<span aria-hidden="true">×</span></button><button type="button" hidden value="jam" aria-label="移除筛选条件 Game Jam">Game Jam<span aria-hidden="true">×</span></button><button type="button" hidden value="awarded" aria-label="移除筛选条件 获奖">获奖<span aria-hidden="true">×</span></button><button type="button" hidden value="role-seller-interviews" aria-label="移除筛选条件 卖家访谈">卖家访谈<span aria-hidden="true">×</span></button><button type="button" hidden value="role-prototyping" aria-label="移除筛选条件 交互原型">交互原型<span aria-hidden="true">×</span></button><button type="button" hidden value="role-product-ui" aria-label="移除筛选条件 产品界面">产品界面<span aria-hidden="true">×</span></button><button type="button" hidden value="role-web-design" aria-label="移除筛选条件 官网设计">官网设计<span aria-hidden="true">×</span></button><button type="button" hidden value="role-website-redesign" aria-label="移除筛选条件 官网改版">官网改版<span aria-hidden="true">×</span></button><button type="button" hidden value="role-ai-product-selector" aria-label="移除筛选条件 一体机选型">一体机选型<span aria-hidden="true">×</span></button><button type="button" hidden value="role-jing-an-homepage" aria-label="移除筛选条件 静安首页">静安首页<span aria-hidden="true">×</span></button><button type="button" hidden value="role-storage-checkout" aria-label="移除筛选条件 存储购买流程">存储购买流程<span aria-hidden="true">×</span></button><button type="button" hidden value="role-product-positioning" aria-label="移除筛选条件 产品定位">产品定位<span aria-hidden="true">×</span></button><button type="button" hidden value="role-journey-mapping" aria-label="移除筛选条件 用户旅程图">用户旅程图<span aria-hidden="true">×</span></button><button type="button" hidden value="role-in-car-interfaces" aria-label="移除筛选条件 车机交互">车机交互<span aria-hidden="true">×</span></button><button type="button" hidden value="role-traveller-interviews" aria-label="移除筛选条件 旅客访谈">旅客访谈<span aria-hidden="true">×</span></button><button type="button" hidden value="role-3d-modelling" aria-label="移除筛选条件 电话亭建模">电话亭建模<span aria-hidden="true">×</span></button><button type="button" hidden value="role-app-design" aria-label="移除筛选条件 应用设计">应用设计<span aria-hidden="true">×</span></button><button type="button" hidden value="role-product-definition" aria-label="移除筛选条件 产品定义">产品定义<span aria-hidden="true">×</span></button><button type="button" hidden value="role-industrial-design" aria-label="移除筛选条件 工业设计">工业设计<span aria-hidden="true">×</span></button><button type="button" hidden value="role-3d-rendering" aria-label="移除筛选条件 三维建模与渲染">三维建模与渲染<span aria-hidden="true">×</span></button><button type="button" hidden value="role-wireframes" aria-label="移除筛选条件 应用线框图">应用线框图<span aria-hidden="true">×</span></button><button type="button" hidden value="role-service-flows" aria-label="移除筛选条件 服务流程">服务流程<span aria-hidden="true">×</span></button><button type="button" hidden value="role-rewards-design" aria-label="移除筛选条件 打卡兑换">打卡兑换<span aria-hidden="true">×</span></button><button type="button" hidden value="role-mobile-ui" aria-label="移除筛选条件 移动端高保真界面">移动端高保真界面<span aria-hidden="true">×</span></button><button type="button" hidden value="role-project-lead" aria-label="移除筛选条件 项目主导">项目主导<span aria-hidden="true">×</span></button><button type="button" hidden value="role-game-development" aria-label="移除筛选条件 游戏开发">游戏开发<span aria-hidden="true">×</span></button><button type="button" hidden value="role-vr-rig-design" aria-label="移除筛选条件 硬件设计与装配">硬件设计与装配<span aria-hidden="true">×</span></button><button type="button" hidden value="role-exhibition-setup" aria-label="移除筛选条件 展览布置">展览布置<span aria-hidden="true">×</span></button><button type="button" hidden value="role-concept-design" aria-label="移除筛选条件 创意策划">创意策划<span aria-hidden="true">×</span></button><button type="button" hidden value="role-robot-form-mechanics" aria-label="移除筛选条件 外观与机械设计">外观与机械设计<span aria-hidden="true">×</span></button><button type="button" hidden value="role-study-design" aria-label="移除筛选条件 对照实验设计">对照实验设计<span aria-hidden="true">×</span></button><button type="button" hidden value="role-creative-direction" aria-label="移除筛选条件 创意与视觉主导">创意与视觉主导<span aria-hidden="true">×</span></button><button type="button" hidden value="role-ai-pattern-generation" aria-label="移除筛选条件 AI 纹样生成">AI 纹样生成<span aria-hidden="true">×</span></button><button type="button" hidden value="role-hardware-programming" aria-label="移除筛选条件 硬件编程">硬件编程<span aria-hidden="true">×</span></button><button type="button" hidden value="role-loom-fabrication" aria-label="移除筛选条件 织机制作">织机制作<span aria-hidden="true">×</span></button><button type="button" hidden value="role-installation-design" aria-label="移除筛选条件 装置构思">装置构思<span aria-hidden="true">×</span></button><button type="button" hidden value="role-mechanical-design" aria-label="移除筛选条件 机械结构">机械结构<span aria-hidden="true">×</span></button><button type="button" hidden value="role-arduino-prototyping" aria-label="移除筛选条件 Arduino 交互原型">Arduino 交互原型<span aria-hidden="true">×</span></button><button type="button" hidden value="role-character-environment-art" aria-label="移除筛选条件 角色与场景美术">角色与场景美术<span aria-hidden="true">×</span></button><button type="button" hidden value="role-gameplay" aria-label="移除筛选条件 玩法策划">玩法策划<span aria-hidden="true">×</span></button><button type="button" hidden value="role-ui" aria-label="移除筛选条件 游戏界面">游戏界面<span aria-hidden="true">×</span></button><button type="button" hidden value="role-ui-art" aria-label="移除筛选条件 界面美术">界面美术<span aria-hidden="true">×</span></button><button type="button" hidden value="role-rhythm-gameplay" aria-label="移除筛选条件 节奏玩法设计">节奏玩法设计<span aria-hidden="true">×</span></button><button type="button" hidden value="role-character-design" aria-label="移除筛选条件 角色设计">角色设计<span aria-hidden="true">×</span></button><button type="button" hidden value="role-turnarounds" aria-label="移除筛选条件 三视图绘制">三视图绘制<span aria-hidden="true">×</span></button><button type="button" hidden value="role-art-team-lead" aria-label="移除筛选条件 角色团队管理">角色团队管理<span aria-hidden="true">×</span></button><button type="button" hidden value="role-production-coordination" aria-label="移除筛选条件 动画统筹">动画统筹<span aria-hidden="true">×</span></button><button type="button" hidden value="role-interview-guide" aria-label="移除筛选条件 访谈提纲">访谈提纲<span aria-hidden="true">×</span></button><button type="button" hidden value="role-brand-design" aria-label="移除筛选条件 品牌设计">品牌设计<span aria-hidden="true">×</span></button><button type="button" hidden value="role-product-strategy" aria-label="移除筛选条件 产品策略">产品策略<span aria-hidden="true">×</span></button><button type="button" hidden value="role-international-pitch" aria-label="移除筛选条件 跨国协作与路演">跨国协作与路演<span aria-hidden="true">×</span></button><button type="button" hidden value="role-qualitative-research" aria-label="移除筛选条件 定性研究">定性研究<span aria-hidden="true">×</span></button><button type="button" hidden value="role-street-placements" aria-label="移除筛选条件 街头投放策划">街头投放策划<span aria-hidden="true">×</span></button><button type="button" hidden value="role-poster-design" aria-label="移除筛选条件 海报设计">海报设计<span aria-hidden="true">×</span></button><button type="button" hidden value="role-wordmark" aria-label="移除筛选条件 字标设计">字标设计<span aria-hidden="true">×</span></button><button type="button" hidden value="role-flavour-illustration" aria-label="移除筛选条件 口味图形">口味图形<span aria-hidden="true">×</span></button><button type="button" hidden value="role-mobile-ordering" aria-label="移除筛选条件 手机选购界面">手机选购界面<span aria-hidden="true">×</span></button><span data-one="个项目" data-many="个项目"></span></div>
+      <p class="index-empty" role="status" hidden>没有项目同时符合所有已选标签。试试减少筛选条件。</p>
+      <div class="index-group">
+      <h3><button type="button" class="index-section" aria-controls="index-list-1" aria-expanded="false">
+        <span class="index-number">01</span>
+        <span class="index-title">产品与体验设计</span><sup>6</sup>
+        <span class="index-arrow" aria-hidden="true"></span>
+      </button></h3>
+      <div class="index-projects" id="index-list-1"><a class="index-project" href="#lamta" data-tags="role-seller-interviews role-prototyping role-product-ui role-web-design ai ux internship" data-cover="assets/lamta-cover-960.webp"
+          data-preview="assets/lamta-cover-960.webp" data-focus="90" data-hue="15" aria-description="卖家访谈 · 交互原型 · 产品界面 · 官网设计 · AI · UI/UX · 实习">
+          <span class="index-entry"><span class="index-thumb" aria-hidden="true"></span><span class="index-name">Tamar</span></span><small>亚马逊卖家的 AI 广告助手</small>
+          <span class="index-arrow" aria-hidden="true"></span>
+        </a><a class="index-project" href="compute-zh.html" data-project="compute" data-tags="role-website-redesign role-ai-product-selector role-jing-an-homepage role-storage-checkout internship ai ux" data-cover="assets/compute-archive-wide.webp"
+          data-preview="assets/compute-archive.webp" data-focus="50" data-hue="255" aria-description="官网改版 · 一体机选型 · 静安首页 · 存储购买流程 · 实习 · AI · UI/UX">
+          <span class="index-entry"><span class="index-thumb" aria-hidden="true"></span><span class="index-name">无问芯穹</span></span><small>AI 一体机选型工具</small>
+          <span class="index-arrow" aria-hidden="true"></span>
+        </a><a class="index-project" href="nimbus-zh.html" data-project="nimbus" data-tags="role-product-positioning role-journey-mapping role-in-car-interfaces research ux collaboration" data-cover="assets/nimbus-archive-wide.webp"
+          data-preview="assets/nimbus-archive.webp" data-focus="49" data-hue="210" aria-description="产品定位 · 用户旅程图 · 车机交互 · 用户研究 · UI/UX · 团队合作">
+          <span class="index-entry"><span class="index-thumb" aria-hidden="true"></span><span class="index-name">NIMBUS 未来座舱</span></span><small>亲子接驳车座舱交互</small>
+          <span class="index-arrow" aria-hidden="true"></span>
+        </a><a class="index-project" href="harbour-zh.html" data-project="harbour" data-tags="role-traveller-interviews role-3d-modelling role-app-design research service ux" data-cover="assets/harbour.webp"
+          data-preview="assets/harbour.webp" data-focus="77" data-hue="15" aria-description="旅客访谈 · 电话亭建模 · 应用设计 · 用户研究 · 服务设计 · UI/UX">
+          <span class="index-entry"><span class="index-thumb" aria-hidden="true"></span><span class="index-name">Secret Harbour 盲盒旅行</span></span><small>收集旅行故事的电话亭</small>
+          <span class="index-arrow" aria-hidden="true"></span>
+        </a><a class="index-project" href="care-zh.html" data-project="care" data-tags="role-product-definition role-industrial-design role-3d-rendering role-wireframes research ux collaboration" data-cover="assets/care-archive-wide.webp"
+          data-preview="assets/care-directory.webp" data-focus="55" data-hue="180" aria-description="产品定义 · 工业设计 · 三维建模与渲染 · 应用线框图 · 用户研究 · UI/UX · 团队合作">
+          <span class="index-entry"><span class="index-thumb" aria-hidden="true"></span><span class="index-name">未来母婴家庭医生</span></span><small>家庭健康设备与配套应用</small>
+          <span class="index-arrow" aria-hidden="true"></span>
+        </a><a class="index-project" href="dining-zh.html" data-project="dining" data-tags="role-service-flows role-rewards-design role-mobile-ui service ux collaboration" data-cover="assets/dining-342.webp"
+          data-preview="assets/dining-342.webp" data-focus="48" data-hue="45" aria-description="服务流程 · 打卡兑换 · 移动端高保真界面 · 服务设计 · UI/UX · 团队合作">
+          <span class="index-entry"><span class="index-thumb" aria-hidden="true"></span><span class="index-name">校园食堂打包系统</span></span><small>校园食堂自愿打包服务</small>
+          <span class="index-arrow" aria-hidden="true"></span>
+        </a></div>
+    </div><div class="index-group">
+      <h3><button type="button" class="index-section" aria-controls="index-list-2" aria-expanded="false">
+        <span class="index-number">02</span>
+        <span class="index-title">交互体验与装置</span><sup>4</sup>
+        <span class="index-arrow" aria-hidden="true"></span>
+      </button></h3>
+      <div class="index-projects" id="index-list-2"><a class="index-project" href="odyssey-zh.html" data-project="odyssey" data-tags="role-project-lead role-game-development role-vr-rig-design role-exhibition-setup graduation vr physical research" data-cover="assets/odyssey.webp"
+          data-preview="assets/odyssey.webp" data-focus="32" data-hue="30" aria-description="项目主导 · 游戏开发 · 硬件设计与装配 · 展览布置 · 毕业设计 · VR · 物理计算 · 用户研究">
+          <span class="index-entry"><span class="index-thumb" aria-hidden="true"></span><span class="index-name">迁徙</span></span><small>角马的第一次迁徙</small>
+          <span class="index-arrow" aria-hidden="true"></span>
+        </a><a class="index-project" href="focusbot-zh.html" data-project="focusbot" data-tags="role-concept-design role-robot-form-mechanics role-study-design research physical collaboration" data-cover="assets/focusbot.webp"
+          data-preview="assets/focusbot.webp" data-focus="4" data-hue="15" aria-description="创意策划 · 外观与机械设计 · 对照实验设计 · 用户研究 · 物理计算 · 团队合作">
+          <span class="index-entry"><span class="index-thumb" aria-hidden="true"></span><span class="index-name">FocusBot 打字机器人</span></span><small>陪伴程序员的打字机器人</small>
+          <span class="index-arrow" aria-hidden="true"></span>
+        </a><a class="index-project" href="acode-zh.html" data-project="acode" data-tags="role-creative-direction role-ai-pattern-generation role-hardware-programming role-loom-fabrication ai physical identity collaboration" data-cover="assets/acode.webp"
+          data-preview="assets/acode.webp" data-focus="52" data-hue="15" aria-description="创意与视觉主导 · AI 纹样生成 · 硬件编程 · 织机制作 · AI · 物理计算 · 视觉识别 · 团队合作">
+          <span class="index-entry"><span class="index-thumb" aria-hidden="true"></span><span class="index-name">ACODE 司南</span></span><small>生成傣锦纹样的交互织机</small>
+          <span class="index-arrow" aria-hidden="true"></span>
+        </a><a class="index-project" href="mirror-zh.html" data-project="mirror" data-tags="role-installation-design role-mechanical-design role-arduino-prototyping physical collaboration" data-cover="assets/mirror.webp"
+          data-preview="assets/mirror.webp" data-focus="37" data-hue="15" aria-description="装置构思 · 机械结构 · Arduino 交互原型 · 物理计算 · 团队合作">
+          <span class="index-entry"><span class="index-thumb" aria-hidden="true"></span><span class="index-name">Black Mirror 黑镜</span></span><small>用水流和灯光呈现专注度</small>
+          <span class="index-arrow" aria-hidden="true"></span>
+        </a></div>
+    </div><div class="index-group">
+      <h3><button type="button" class="index-section" aria-controls="index-list-3" aria-expanded="false">
+        <span class="index-number">03</span>
+        <span class="index-title">游戏与动画</span><sup>3</sup>
+        <span class="index-arrow" aria-hidden="true"></span>
+      </button></h3>
+      <div class="index-projects" id="index-list-3"><a class="index-project" href="breaking-zh.html" data-project="breaking" data-tags="role-character-environment-art role-gameplay role-ui animation jam game awarded collaboration" data-cover="assets/breaking.webp"
+          data-preview="assets/breaking.webp" data-focus="0" data-hue="30" aria-description="角色与场景美术 · 玩法策划 · 游戏界面 · 动画 · Game Jam · 游戏设计 · 获奖 · 团队合作">
+          <span class="index-entry"><span class="index-thumb" aria-hidden="true"></span><span class="index-name">Breaking News</span></span><small>双人直播抢镜游戏</small>
+          <span class="index-arrow" aria-hidden="true"></span>
+        </a><a class="index-project" href="raining-zh.html" data-project="raining" data-tags="role-ui-art role-rhythm-gameplay jam game ux collaboration" data-cover="assets/raining-preview.webp"
+          data-preview="assets/raining-preview.webp" data-focus="0" data-hue="45" aria-description="界面美术 · 节奏玩法设计 · Game Jam · 游戏设计 · UI/UX · 团队合作">
+          <span class="index-entry"><span class="index-thumb" aria-hidden="true"></span><span class="index-name">Raining Cat</span></span><small>用键盘摸猫的节奏游戏</small>
+          <span class="index-arrow" aria-hidden="true"></span>
+        </a><a class="index-project" href="xiaozhi-zh.html" data-project="xiaozhi" data-tags="role-character-design role-turnarounds role-art-team-lead role-production-coordination animation collaboration" data-cover="assets/xiaozhi.webp"
+          data-preview="assets/xiaozhi-blackboard.webp" data-focus="35" data-hue="180" aria-description="角色设计 · 三视图绘制 · 角色团队管理 · 动画统筹 · 动画 · 团队合作">
+          <span class="index-entry"><span class="index-thumb" aria-hidden="true"></span><span class="index-name">小廌普法课堂</span></span><small>面向中小学生的普法动画</small>
+          <span class="index-arrow" aria-hidden="true"></span>
+        </a></div>
+    </div><div class="index-group">
+      <h3><button type="button" class="index-section" aria-controls="index-list-4" aria-expanded="false">
+        <span class="index-number">04</span>
+        <span class="index-title">品牌与视觉传达</span><sup>3</sup>
+        <span class="index-arrow" aria-hidden="true"></span>
+      </button></h3>
+      <div class="index-projects" id="index-list-4"><a class="index-project" href="amurta-zh.html" data-project="amurta" data-tags="role-interview-guide role-brand-design role-product-strategy role-international-pitch identity collaboration awarded research" data-cover="assets/amurta.webp"
+          data-preview="assets/amurta.webp" data-focus="46" data-hue="30" aria-description="访谈提纲 · 品牌设计 · 产品策略 · 跨国协作与路演 · 视觉识别 · 团队合作 · 获奖 · 用户研究">
+          <span class="index-entry"><span class="index-thumb" aria-hidden="true"></span><span class="index-name">AMURTA</span></span><small>用 NFC 标签讲述织物故事</small>
+          <span class="index-arrow" aria-hidden="true"></span>
+        </a><a class="index-project" href="swipes-zh.html" data-project="swipes" data-tags="role-qualitative-research role-street-placements role-poster-design identity ux collaboration" data-cover="assets/swipes.webp"
+          data-preview="assets/swipes.webp" data-focus="53" data-hue="15" aria-description="定性研究 · 街头投放策划 · 海报设计 · 视觉识别 · UI/UX · 团队合作">
+          <span class="index-entry"><span class="index-thumb" aria-hidden="true"></span><span class="index-name">Secret Swipes</span></span><small>可匿名回应的街头海报</small>
+          <span class="index-arrow" aria-hidden="true"></span>
+        </a><a class="index-project" href="gelato-zh.html" data-project="gelato" data-tags="role-wordmark role-flavour-illustration role-mobile-ordering identity ux" data-cover="assets/gelato.webp"
+          data-preview="assets/gelato.webp" data-focus="12" data-hue="30" aria-description="字标设计 · 口味图形 · 手机选购界面 · 视觉识别 · UI/UX">
+          <span class="index-entry"><span class="index-thumb" aria-hidden="true"></span><span class="index-name">Gigi’s Gelato</span></span><small>冰棒品牌与口味选择界面</small>
+          <span class="index-arrow" aria-hidden="true"></span>
+        </a></div>
+    </div>
+    </div>
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <defs><filter id="index-hue-15" color-interpolation-filters="sRGB">
+          <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  7.728 -2.072 -5.656 0 0"/>
+          <feColorMatrix type="saturate" values="1.6"/>
+          <feComposite in2="SourceGraphic" operator="atop"/>
+        </filter>
+        <filter id="index-hue-255" color-interpolation-filters="sRGB">
+          <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -2.072 -5.656 7.728 0 0"/>
+          <feColorMatrix type="saturate" values="1.6"/>
+          <feComposite in2="SourceGraphic" operator="atop"/>
+        </filter>
+        <filter id="index-hue-210" color-interpolation-filters="sRGB">
+          <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -6.928 0.000 6.928 0 0"/>
+          <feColorMatrix type="saturate" values="1.6"/>
+          <feComposite in2="SourceGraphic" operator="atop"/>
+        </filter>
+        <filter id="index-hue-180" color-interpolation-filters="sRGB">
+          <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -8.000 4.000 4.000 0 0"/>
+          <feColorMatrix type="saturate" values="1.6"/>
+          <feComposite in2="SourceGraphic" operator="atop"/>
+        </filter>
+        <filter id="index-hue-45" color-interpolation-filters="sRGB">
+          <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  5.656 2.072 -7.728 0 0"/>
+          <feColorMatrix type="saturate" values="1.6"/>
+          <feComposite in2="SourceGraphic" operator="atop"/>
+        </filter>
+        <filter id="index-hue-30" color-interpolation-filters="sRGB">
+          <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  6.928 0.000 -6.928 0 0"/>
+          <feColorMatrix type="saturate" values="1.6"/>
+          <feComposite in2="SourceGraphic" operator="atop"/>
+        </filter></defs>
+    </svg>
+  </section>
   <div class="meter" role="navigation" aria-label="作品浏览进度" inert>
-    <a class="meter-back" href="#featured" aria-label="返回作品橱窗" title="返回作品橱窗"></a>
-    <div class="meter-stoplist" style="--count:7">
+    <a class="meter-back" href="#featured" aria-label="返回作品目录" title="返回作品目录"></a>
+    <div class="meter-stoplist" style="--count:4">
       <div class="meter-rail" role="progressbar" aria-label="作品浏览进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <span class="meter-ink" aria-hidden="true">
           <svg class="meter-tip" viewBox="0 0 100 100">
@@ -100,161 +244,156 @@
           </svg>
         </span>
       </div>
-      <a class="meter-stop" href="#category-1" aria-label="01 实习与项目"><span aria-hidden="true"><i>01</i> 实习与项目</span></a><a class="meter-stop" href="#category-2" aria-label="02 界面与体验设计"><span aria-hidden="true"><i>02</i> 界面与体验设计</span></a><a class="meter-stop" href="#category-3" aria-label="03 电子游戏"><span aria-hidden="true"><i>03</i> 电子游戏</span></a><a class="meter-stop" href="#category-4" aria-label="04 人机交互与艺术"><span aria-hidden="true"><i>04</i> 人机交互与艺术</span></a><a class="meter-stop" href="#category-5" aria-label="05 角色与 IP 设计"><span aria-hidden="true"><i>05</i> 角色与 IP 设计</span></a><a class="meter-stop" href="#category-6" aria-label="06 广告设计"><span aria-hidden="true"><i>06</i> 广告设计</span></a><a class="meter-stop" href="#category-7" aria-label="07 视觉设计"><span aria-hidden="true"><i>07</i> 视觉设计</span></a>
+      <a class="meter-stop" href="#category-1" aria-label="01 产品与体验设计"><span aria-hidden="true"><i>01</i> 产品与体验设计</span></a><a class="meter-stop" href="#category-2" aria-label="02 交互体验与装置"><span aria-hidden="true"><i>02</i> 交互体验与装置</span></a><a class="meter-stop" href="#category-3" aria-label="03 游戏与动画"><span aria-hidden="true"><i>03</i> 游戏与动画</span></a><a class="meter-stop" href="#category-4" aria-label="04 品牌与视觉传达"><span aria-hidden="true"><i>04</i> 品牌与视觉传达</span></a>
     </div>
   </div>
   <div id="archive">
     <section class="category" aria-labelledby="label-0">
       <div class="divider" id="category-1" data-position>
         <span aria-hidden="true">01</span>
-        <div><h2 id="label-0">实习与项目</h2><p>用户研究、用户交互、用户体验</p></div>
+        <div><h2 id="label-0">产品与体验设计</h2><p>数字产品、互联设备、用户旅程</p></div>
       </div>
       <article id="lamta" data-position tabindex="-1">
-      <div class="photo"><img src="assets/lamta.webp" loading="lazy" decoding="async" alt="笔记本上的 LAMTA 广告工作台"></div>
-      <div class="copy">
-        <h3><span>01</span> Tamar</h3>
-        <p>我设计了 Lamta 广告工作台，帮助亚马逊卖家核对出价建议，再决定授权范围。在 Tamar 官网，我搭建了可复用的助手介绍模板、对话组件和五步托管演示。</p>
-        <a class="case-link" href="lamta-zh.html" data-project="lamta" aria-label="查看项目 Tamar"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
+      <div class="tamar-heading">
+        <h3><span>01</span> Tamar<small class="archive-tags"><button type="button" value="ai">AI</button> · <button type="button" value="ux">UI/UX</button> · <button type="button" value="internship">实习</button></small></h3>
+        <p>我为亚马逊卖家设计了 AI 广告助手和产品官网。卖家可以先查看 AI 的出价建议和理由，再决定把哪些广告交给它管理。</p>
       </div>
+      <a class="case-link tamar-agent" href="lamta-zh.html" data-project="lamta">
+        <span class="tamar-scene" aria-hidden="true">
+          <img src="assets/lamta-cover-1440.webp" srcset="assets/lamta-cover-960.webp 960w, assets/lamta-cover-1440.webp 1440w, assets/lamta-cover-1920.webp 1920w" sizes="(max-width:700px) 90vw, min(48vw, 770px)" loading="lazy" decoding="async" alt="">
+        </span>
+        <span class="tamar-caption"><span class="tamar-icon" aria-hidden="true"><span class="link-arrow"></span></span>AI Agent 产品设计<small>广告工作台</small></span>
+      </a>
+      <a class="case-link tamar-web" href="tamar-website-zh.html" data-project="tamar-website">
+        <span class="tamar-scene" aria-hidden="true">
+          <span class="tamar-monitor">
+            <img src="assets/tamar-monitor.webp" loading="lazy" decoding="async" alt="">
+            <span class="tamar-display"><img src="assets/tamar-hero.webp" loading="lazy" decoding="async" alt=""><span><img src="assets/tamar-hero.webp" loading="lazy" decoding="async" alt=""></span></span>
+          </span>
+        </span>
+        <span class="tamar-caption"><span class="tamar-icon" aria-hidden="true"><span class="link-arrow"></span></span>官网设计<small>组件与交互模板</small></span>
+      </a>
     </article><article id="compute" data-position tabindex="-1">
-      <div class="photo"><img src="assets/compute-archive-wide.webp" loading="lazy" decoding="async" alt="无问芯穹一体机选型界面，展示七种用途和三档机型"></div>
+      <div class="photo"><img src="assets/compute-archive-wide.webp" loading="lazy" decoding="async" alt="算力分配示意图。8 张 GPU 中，6 张用于生成游出预览框的蓝色斗鱼，另 2 张用于文本推理。"></div>
       <div class="copy">
-        <h3><span>02</span> <span class="title-zh">无问芯穹</span></h3>
-        <p>我在无问芯穹做 UX 设计实习时，把七种用途和三档机型放进同一屏。选定用途后，用户可以直接切换机型、对照配置。</p>
+        <h3><span>02</span> <span class="title-zh">无问芯穹</span><small class="archive-tags"><button type="button" value="internship">实习</button> · <button type="button" value="ai">AI</button> · <button type="button" value="ux">UI/UX</button></small></h3>
+        <p>我参与了官网改版和静安平台首页设计，优化了 AI 一体机选型和云存储购买流程。</p>
         <a class="case-link" href="compute-zh.html" data-project="compute" aria-label="查看项目 无问芯穹"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
       </div>
-    </article><article id="amurta" data-position tabindex="-1">
-      <div class="photo"><img src="assets/amurta.webp" loading="lazy" decoding="async" alt="背包上的编织小船钥匙扣"></div>
+    </article><article id="nimbus" data-position tabindex="-1">
+      <div class="photo"><img src="assets/nimbus-archive-wide.webp" loading="lazy" decoding="async" alt="园区里的 NIMBUS 接驳车和手机预约界面"></div>
       <div class="copy">
-        <h3><span>03</span> AMURTA</h3>
-        <p>游客在秘鲁 Hualhuas 看到精美的织物，却很难了解背后的手艺人。我和秘鲁、印尼队友提出用 NFC 标签讲述织物的故事。我负责访谈提纲、品牌视觉和跨国沟通，参与产品策略、商业模式设计与提案制作，并赴智利路演。团队获得中拉青年减贫营铜奖。</p>
-        <a class="case-link" href="amurta-zh.html" data-project="amurta" aria-label="查看项目 AMURTA"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
+        <h3><span>03</span> NIMBUS <span class="title-zh">未来座舱</span><small class="archive-tags"><button type="button" value="research">用户研究</button> · <button type="button" value="ux">UI/UX</button> · <button type="button" value="collaboration">团队合作</button></small></h3>
+        <p>在与广汽合作的无人驾驶接驳车项目中，我研究了亲子家庭的出行需求，设计了乘车体验与车机交互，让孩子在前往主题公园的路上就能开始探索乐园。</p>
+        <a class="case-link" href="nimbus-zh.html" data-project="nimbus" aria-label="查看项目 NIMBUS 未来座舱"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
       </div>
-    </article><article id="acode" data-position tabindex="-1">
-      <div class="photo"><img src="assets/acode.webp" loading="lazy" decoding="async" alt="暗场中的竖幅傣锦投影"></div>
+    </article><article id="harbour" data-position tabindex="-1">
+      <div class="photo"><img src="assets/harbour.webp" loading="lazy" decoding="async" alt="电话亭模型和行程界面"></div>
       <div class="copy">
-        <h3><span>04</span> ACODE <span class="title-zh">司南</span></h3>
-        <p>傣锦里的动物在野外过得怎么样？我主导创意与视觉设计，搭建生成纹样的 AI 工作流，和搭档一起制作了一台交互织机。观众选卡生成织锦投影，扫码就能查看物种档案，还可以带走一张印有纹样的小票。</p>
-        <a class="case-link" href="acode-zh.html" data-project="acode" aria-label="查看项目 ACODE 司南"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
+        <h3><span>04</span> Secret Harbour <span class="title-zh">盲盒旅行</span><small class="archive-tags"><button type="button" value="research">用户研究</button> · <button type="button" value="service">服务设计</button> · <button type="button" value="ux">UI/UX</button></small></h3>
+        <p>我设计了一座街角电话亭和配套应用。旅客可以拿起听筒，听当地人分享附近的故事，再通过手机查看照片和路线，决定下一站去哪里。</p>
+        <a class="case-link" href="harbour-zh.html" data-project="harbour" aria-label="查看项目 Secret Harbour 盲盒旅行"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
+      </div>
+    </article><article id="care" data-position tabindex="-1">
+      <div class="photo"><img src="assets/care-archive-wide.webp" loading="lazy" decoding="async" alt="家庭医生手持设备、两种可换探头、拆解图和「守护」应用首页"></div>
+      <div class="copy">
+        <h3><span>05</span> <span class="title-zh">未来母婴家庭医生</span><small class="archive-tags"><button type="button" value="research">用户研究</button> · <button type="button" value="ux">UI/UX</button> · <button type="button" value="collaboration">团队合作</button></small></h3>
+        <p>通过 79 份问卷和 8 次访谈，我了解了家长记录孩子病情的困难，设计了可更换探头的手持设备和配套应用，方便家长复诊时说明情况。</p>
+        <a class="case-link" href="care-zh.html" data-project="care" aria-label="查看项目 未来母婴家庭医生"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
+      </div>
+    </article><article id="dining" data-position tabindex="-1">
+      <div class="photo"><img src="assets/dining-342.webp" loading="lazy" decoding="async" alt="黄蓝配色的校园打包界面"></div>
+      <div class="copy">
+        <h3><span>06</span> <span class="title-zh">校园食堂打包系统</span><small class="archive-tags"><button type="button" value="service">服务设计</button> · <button type="button" value="ux">UI/UX</button> · <button type="button" value="collaboration">团队合作</button></small></h3>
+        <p>我为哥伦比亚大学食堂设计了免费打包服务和手机界面。学生扫描餐盒上的二维码打卡，当月集满六次就能获得一张免费餐券。</p>
+        <a class="case-link" href="dining-zh.html" data-project="dining" aria-label="查看项目 校园食堂打包系统"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
       </div>
     </article>
     </section><section class="category" aria-labelledby="label-1">
       <div class="divider" id="category-2" data-position>
         <span aria-hidden="true">02</span>
-        <div><h2 id="label-1">界面与体验设计</h2><p>数字产品、互联设备、用户旅程</p></div>
+        <div><h2 id="label-1">交互体验与装置</h2><p>虚拟现实、机器人、互动装置</p></div>
       </div>
-      <article id="harbour" data-position tabindex="-1">
-      <div class="photo"><img src="assets/harbour.webp" loading="lazy" decoding="async" alt="电话亭模型和行程界面"></div>
+      <article id="odyssey" data-position tabindex="-1">
+      <div class="photo"><img src="assets/odyssey.webp" loading="lazy" decoding="async" alt="展览现场，体验者戴着 VR 头显，双手握住四肢骑行装置的转把。"></div>
       <div class="copy">
-        <h3><span>01</span> Secret Harbour <span class="title-zh">盲盒旅行</span></h3>
-        <p>自由行旅客花几周比对攻略，到现场仍可能遇上过期信息或不合口味的推荐。我通过问卷和访谈梳理选址难点，设计了街角电话亭和配套应用。旅行者能在听筒里听附近人的亲历故事，再对照地图、照片决定去哪里，回来后也能录下自己的推荐。</p>
-        <a class="case-link" href="harbour-zh.html" data-project="harbour" aria-label="查看项目 Secret Harbour 盲盒旅行"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
+        <h3><span>01</span> <span class="title-zh">迁徙</span><small class="archive-tags"><button type="button" value="graduation">毕业设计</button> · <button type="button" value="vr">VR</button> · <button type="button" value="physical">物理计算</button></small></h3>
+        <p>在毕业设计中，我设计并开发了一款 VR 游戏和配套的身体支撑装置。玩家需要手脚并用，跟随角马群迁徙，亲身体验野生动物面临的生存挑战。</p>
+        <a class="case-link" href="odyssey-zh.html" data-project="odyssey" aria-label="查看项目 迁徙"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
       </div>
-    </article><article id="nimbus" data-position tabindex="-1">
-      <div class="photo"><img src="assets/nimbus-archive-wide.webp" loading="lazy" decoding="async" alt="园区里的 NIMBUS 接驳车和手机预约界面"></div>
+    </article><article id="focusbot" data-position tabindex="-1">
+      <div class="photo"><img src="assets/focusbot.webp" loading="lazy" decoding="async" alt="毛绒机器人坐在迷你键盘前"></div>
       <div class="copy">
-        <h3><span>02</span> NIMBUS <span class="title-zh">未来座舱</span></h3>
-        <p>我们与广汽合作，为去主题公园的家庭设计无人驾驶接驳车。我参与用户研究、概念策划和产品定位，绘制用户旅程图，分析家长和孩子在途中各自的需求。我把行程、导览和换装分到三块触屏上，让孩子参与互动时，家长也能随时查看路况和到达时间。</p>
-        <a class="case-link" href="nimbus-zh.html" data-project="nimbus" aria-label="查看项目 NIMBUS 未来座舱"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
+        <h3><span>02</span> FocusBot <span class="title-zh">打字机器人</span><small class="archive-tags"><button type="button" value="research">用户研究</button> · <button type="button" value="physical">物理计算</button> · <button type="button" value="collaboration">团队合作</button></small></h3>
+        <p>我提出了一个陪人敲键盘的桌面机器人概念，并设计了它的外观和内部结构。它陪有 ADHD 的程序员一起打字，用小屏幕显示进度和休息时间。</p>
+        <a class="case-link" href="focusbot-zh.html" data-project="focusbot" aria-label="查看项目 FocusBot 打字机器人"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
       </div>
-    </article><article id="care" data-position tabindex="-1">
-      <div class="photo"><img src="assets/care-archive-wide.webp" loading="lazy" decoding="async" alt="家庭医生手持设备、两种可换探头、拆解图和「守护」应用首页"></div>
+    </article><article id="acode" data-position tabindex="-1">
+      <div class="photo"><img src="assets/acode.webp" loading="lazy" decoding="async" alt="暗场中的竖幅傣锦投影"></div>
       <div class="copy">
-        <h3><span>03</span> <span class="title-zh">未来母婴家庭医生</span></h3>
-        <p>婴幼儿很难说清哪里不舒服，家长复诊时也容易忘记症状变化。我从 79 份问卷和 8 次访谈中梳理出家庭记录的难点，据此定义产品，完成手持设备的工业设计、三维建模和渲染，并为配套 App 拆解功能、绘制线框图。</p>
-        <a class="case-link" href="care-zh.html" data-project="care" aria-label="查看项目 未来母婴家庭医生"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
+        <h3><span>03</span> ACODE <span class="title-zh">司南</span><small class="archive-tags"><button type="button" value="ai">AI</button> · <button type="button" value="physical">物理计算</button> · <button type="button" value="identity">视觉识别</button></small></h3>
+        <p>我主导了交互织机的创意和视觉设计，并用 AI 生成傣锦纹样。观众选择动物、颜色和底纹，就能织出自己的图案，扫码了解动物的生存现状。</p>
+        <a class="case-link" href="acode-zh.html" data-project="acode" aria-label="查看项目 ACODE 司南"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
       </div>
-    </article><article id="dining" data-position tabindex="-1">
-      <div class="photo"><img src="assets/dining.webp" loading="lazy" decoding="async" alt="黄蓝配色的校园打包界面"></div>
+    </article><article id="mirror" data-position tabindex="-1">
+      <div class="photo"><img src="assets/mirror.webp" loading="lazy" decoding="async" alt="戴着传感器的体验者与反光装置内部"></div>
       <div class="copy">
-        <h3><span>04</span> <span class="title-zh">校园食堂打包系统</span></h3>
-        <p>队友在哥大食堂的访谈发现，学生很难预估饭量，又担心被强制打包。我根据这些痛点设计了完整的打包体验和手机端高保真界面。学生吃完再决定是否花一美元买餐盒，每月累计六次可兑换一餐。</p>
-        <a class="case-link" href="dining-zh.html" data-project="dining" aria-label="查看项目 校园食堂打包系统"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
+        <h3><span>04</span> Black Mirror <span class="title-zh">黑镜</span><small class="archive-tags"><button type="button" value="physical">物理计算</button> · <button type="button" value="collaboration">团队合作</button></small></h3>
+        <p>我和组员设计了一件能让人看见注意力变化的装置。我用 Arduino 连接脑电设备、灯带和水泵，让镜子里的光和水流随着人的专注程度变化。</p>
+        <a class="case-link" href="mirror-zh.html" data-project="mirror" aria-label="查看项目 Black Mirror 黑镜"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
       </div>
     </article>
     </section><section class="category" aria-labelledby="label-2">
       <div class="divider" id="category-3" data-position>
         <span aria-hidden="true">03</span>
-        <div><h2 id="label-2">电子游戏</h2><p>虚拟现实、多人游戏、游戏美术</p></div>
+        <div><h2 id="label-2">游戏与动画</h2><p>游戏设计、游戏美术、动画叙事</p></div>
       </div>
-      <article id="odyssey" data-position tabindex="-1">
-      <div class="photo"><img src="assets/odyssey.webp" loading="lazy" decoding="async" alt="展览现场，体验者戴着 VR 头显，双手握住四肢骑行装置的转把。"></div>
-      <div class="copy">
-        <h3><span>01</span> <span class="title-zh">迁徙</span></h3>
-        <p>野生动物迁徙时，干旱、污染和人类活动会怎样改变它们的处境？我的毕业设计《迁徙》让玩家戴上 VR 头显，在支撑装置上手脚并用，跟着角马群奔跑。23 人对照研究中，参与者认为这种动作比用手柄更自然。作品在曼谷亚太可持续发展论坛展出。</p>
-        <a class="case-link" href="odyssey-zh.html" data-project="odyssey" aria-label="查看项目 迁徙"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
-      </div>
-    </article><article id="breaking" data-position tabindex="-1">
+      <article id="breaking" data-position tabindex="-1">
       <div class="photo"><img src="assets/breaking.webp" loading="lazy" decoding="async" alt="Breaking News 在 NYU Game Center 的展示画面"></div>
       <div class="copy">
-        <h3><span>02</span> Breaking News</h3>
-        <p>两名玩家共用一场电视直播，目标正好相反。摄影师移动和切换镜头，守住总统演讲，年轻人跳跃、俯冲，想闯进画面。我负责游戏美术，用轮廓和表情让玩家看清局面。结算时双方能重看实况。团队获 2024 Global Game Jam 游戏设计奖。</p>
+        <h3><span>01</span> Breaking News<small class="archive-tags"><button type="button" value="jam">Game Jam</button> · <button type="button" value="game">游戏设计</button> · <button type="button" value="awarded">获奖</button></small></h3>
+        <p>我为这款双人游戏设计了角色和场景。一名玩家负责拍摄总统演讲，另一名则想方设法闯进镜头。游戏获得 2024 Global Game Jam 游戏设计奖。</p>
         <a class="case-link" href="breaking-zh.html" data-project="breaking" aria-label="查看项目 Breaking News"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
       </div>
     </article><article id="raining" data-position tabindex="-1">
-      <div class="photo"><img src="assets/raining.webp" loading="lazy" decoding="async" alt="手绘键盘与计分画面中的黄猫"></div>
+      <div class="photo"><img src="assets/raining-promo.png" loading="lazy" decoding="async" alt="黄色背景上，手绘大猫旁落下许多小猫和白色爱心"></div>
       <div class="copy">
-        <h3><span>03</span> Raining Cat</h3>
-        <p>我们在 2023 年 CIGA Game Jam 做了一款用键盘摸猫的节奏游戏。猫落在哪个键上，玩家就跟着音乐按哪个键。我负责 UI 美术和游戏设计。</p>
+        <h3><span>02</span> Raining Cat<small class="archive-tags"><button type="button" value="jam">Game Jam</button> · <button type="button" value="game">游戏设计</button> · <button type="button" value="ux">UI/UX</button></small></h3>
+        <p>我负责这款节奏游戏的界面美术，并参与玩法设计。猫咪会跟着音乐落在不同的琴键上，玩家只要按准节拍，就能用键盘摸猫。</p>
         <a class="case-link" href="raining-zh.html" data-project="raining" aria-label="查看项目 Raining Cat"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
+      </div>
+    </article><article id="xiaozhi" data-position tabindex="-1">
+      <div class="photo"><img src="assets/xiaozhi.webp" loading="lazy" decoding="async" alt="动画《小廌普法课堂》片头，小廌站在黑板前"></div>
+      <div class="copy">
+        <h3><span>03</span> <span class="title-zh">小廌普法课堂</span><small class="archive-tags"><button type="button" value="animation">动画</button> · <button type="button" value="collaboration">团队合作</button></small></h3>
+        <p>我负责动画制作管理，参与主角小廌的造型设计，并设计了它的家族角色。我们与清华大学法学院合作，用动画向超过 4.8 万名学生普及法律知识。</p>
+        <a class="case-link" href="xiaozhi-zh.html" data-project="xiaozhi" aria-label="查看项目 小廌普法课堂"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
       </div>
     </article>
     </section><section class="category" aria-labelledby="label-3">
       <div class="divider" id="category-4" data-position>
         <span aria-hidden="true">04</span>
-        <div><h2 id="label-3">人机交互与艺术</h2><p>机器人、物理计算、互动装置</p></div>
+        <div><h2 id="label-3">品牌与视觉传达</h2><p>视觉识别、广告创意、品牌策略</p></div>
       </div>
-      <article id="focusbot" data-position tabindex="-1">
-      <div class="photo"><img src="assets/focusbot.webp" loading="lazy" decoding="async" alt="毛绒机器人坐在迷你键盘前"></div>
+      <article id="amurta" data-position tabindex="-1">
+      <div class="photo"><img src="assets/amurta.webp" loading="lazy" decoding="async" alt="背包上的编织小船钥匙扣"></div>
       <div class="copy">
-        <h3><span>01</span> FocusBot <span class="title-zh">打字机器人</span></h3>
-        <p>有 ADHD 的程序员可能很难进入工作状态，刚集中注意力又容易被提醒打断。我们从 53 份问卷出发，做出一台陪人敲键盘的桌面机器人，让进度和休息时间留在小屏幕上。团队据此设计对照实验，分别考察有无陪伴和敲击速度的影响。</p>
-        <a class="case-link" href="focusbot-zh.html" data-project="focusbot" aria-label="查看项目 FocusBot 打字机器人"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
+        <h3><span>01</span> AMURTA<small class="archive-tags"><button type="button" value="identity">视觉识别</button> · <button type="button" value="collaboration">团队合作</button> · <button type="button" value="awarded">获奖</button></small></h3>
+        <p>我为秘鲁织布手艺人设计了品牌视觉、包装和手机故事页。游客轻触织物上的标签，就能了解谁织了这块布，以及图案背后的文化故事。</p>
+        <a class="case-link" href="amurta-zh.html" data-project="amurta" aria-label="查看项目 AMURTA"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
       </div>
-    </article><article id="mirror" data-position tabindex="-1">
-      <div class="photo"><img src="assets/mirror.webp" loading="lazy" decoding="async" alt="戴着传感器的体验者与反光装置内部"></div>
-      <div class="copy">
-        <h3><span>02</span> Black Mirror <span class="title-zh">黑镜</span></h3>
-        <p>注意力的起伏很难直接看见。我和组员设计了一个需要俯身观看的装置。我用 Arduino 把脑电设备输出的专注度信号同时传给灯带和水泵。观众靠近筒口，会在镜面中看到自己的倒影、水流和灯光，转动身体还能改变三者重叠的角度。</p>
-        <a class="case-link" href="mirror-zh.html" data-project="mirror" aria-label="查看项目 Black Mirror 黑镜"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
-      </div>
-    </article>
-    </section><section class="category" aria-labelledby="label-4">
-      <div class="divider" id="category-5" data-position>
-        <span aria-hidden="true">05</span>
-        <div><h2 id="label-4">角色与 IP 设计</h2><p>角色设计、动画、公共教育</p></div>
-      </div>
-      <article id="xiaozhi" data-position tabindex="-1">
-      <div class="photo"><img src="assets/xiaozhi.webp" loading="lazy" decoding="async" alt="动画《小廌普法课堂》片头，小廌站在黑板前"></div>
-      <div class="copy">
-        <h3><span>01</span> <span class="title-zh">小廌普法课堂</span></h3>
-        <p>我们和清华大学法学院合作，把法律案例改编成中小学生看得懂的动画。我负责动画项目管理，参与主角小廌的造型设计，绘制了它的三视图，并设计了小廌家族的角色。截至 2024 年，团队开展了 50 余场普法宣讲，覆盖超过 4.8 万名学生。</p>
-        <a class="case-link" href="xiaozhi-zh.html" data-project="xiaozhi" aria-label="查看项目 小廌普法课堂"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
-      </div>
-    </article>
-    </section><section class="category" aria-labelledby="label-5">
-      <div class="divider" id="category-6" data-position>
-        <span aria-hidden="true">06</span>
-        <div><h2 id="label-5">广告设计</h2><p>创意策划、户外媒介、移动交互</p></div>
-      </div>
-      <article id="swipes" data-position tabindex="-1">
+    </article><article id="swipes" data-position tabindex="-1">
       <div class="photo"><img src="assets/swipes.webp" loading="lazy" decoding="async" alt="路人阅读 Secret Swipes 海报的场景提案"></div>
       <div class="copy">
-        <h3><span>01</span> Secret Swipes</h3>
-        <p>有些私人偏好很难在公开场合说出口。这个品牌课程提案设想 Tinder 与 The Strangers Project 合作，先在街头海报上展示匿名故事。路人扫码后可以只阅读，也可以在手机上写下自己的回应，参与的程度由自己决定。</p>
+        <h3><span>02</span> Secret Swipes<small class="archive-tags"><button type="button" value="identity">视觉识别</button> · <button type="button" value="ux">UI/UX</button> · <button type="button" value="collaboration">团队合作</button></small></h3>
+        <p>在研究 Tinder 的品牌和用户时，我们发现，寻找性偏好相符的约会对象并不容易。我和搭档为 Tinder 与 The Strangers Project 策划了一个匿名分享性偏好的合作项目。</p>
         <a class="case-link" href="swipes-zh.html" data-project="swipes" aria-label="查看项目 Secret Swipes"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
       </div>
-    </article>
-    </section><section class="category" aria-labelledby="label-6">
-      <div class="divider" id="category-7" data-position>
-        <span aria-hidden="true">07</span>
-        <div><h2 id="label-6">视觉设计</h2><p>视觉识别、字体排版、数字应用</p></div>
-      </div>
-      <article id="gelato" data-position tabindex="-1">
+    </article><article id="gelato" data-position tabindex="-1">
       <div class="photo"><img src="assets/gelato.webp" loading="lazy" decoding="async" alt="户外手持手机上的 Gigi’s Gelato 视觉设计"></div>
       <div class="copy">
-        <h3><span>01</span> Gigi’s Gelato</h3>
-        <p>在手机上挑冰棒，顾客没法试吃，口味名称也容易混在一起。我从果蔬切面提取颜色、籽和轮廓，设计 Gigi’s Gelato 字标与点选界面。开屏集中展示品牌，选购时让图案退到边缘，给单支冰棒和口味名称留出清晰的位置。</p>
+        <h3><span>03</span> Gigi’s Gelato<small class="archive-tags"><button type="button" value="identity">视觉识别</button> · <button type="button" value="ux">UI/UX</button></small></h3>
+        <p>我从水果切面的颜色、形状和果籽中提取灵感，设计了冰棒品牌的标志和手机选购界面，让顾客通过图案就能分辨不同口味。</p>
         <a class="case-link" href="gelato-zh.html" data-project="gelato" aria-label="查看项目 Gigi’s Gelato"><span class="link-arrow" aria-hidden="true"></span> 查看项目</a>
       </div>
     </article>

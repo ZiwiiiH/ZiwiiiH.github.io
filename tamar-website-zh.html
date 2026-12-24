@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tamar · 官网设计 · Ziyu Huang</title>
-<meta name="description" content="我设计了 Lamta 广告工作台，帮助亚马逊卖家核对出价建议，再决定授权范围。在 Tamar 官网，我搭建了可复用的助手介绍模板、对话组件和五步托管演示。">
+<meta name="description" content="我为亚马逊卖家设计了 AI 广告助手和产品官网。卖家可以先查看 AI 的出价建议和理由，再决定把哪些广告交给它管理。">
 <link rel="alternate" hreflang="en" href="tamar-website.html">
 <link rel="alternate" hreflang="zh" href="tamar-website-zh.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31'/%3E%3C/svg%3E">
@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="tamar-website.css">
 <link rel="stylesheet" href="meter.css">
 <link rel="stylesheet" href="pointer.css">
+<script defer src="language-scroll.js"></script>
 <script defer src="pointer.js"></script>
 <script defer src="case.js"></script>
 <script defer src="tamar.js"></script>
@@ -21,14 +22,14 @@
 <script defer src="visits.js" data-endpoint="https://ziyu-portfolio-stats.pages.dev/visit"></script>
 </head>
 <body>
-<script type="application/json" id="origins">{"tap":{"id":"tap","award":false,"intro":"在 Tap 实习时，我访谈了亚马逊卖家，了解他们怎样核对 AI 出价建议、决定哪些广告可以交给助手托管。","photos":[],"prev":{"url":"odyssey-zh.html?via=summit","title":"两岸青年峰会"},"next":{"url":"record-acg-zh.html?via=future-jam","title":"清华大学游戏极限开发大赛 · Future Jam"}}}</script>
+<script type="application/json" id="origins">{"tap":{"id":"tap","award":false,"intro":"我参与设计了一款面向亚马逊卖家的 AI 广告助手。从访谈卖家、梳理功能到制作交互原型，我逐步确定了产品的使用方式，并独立完成广告工作台的界面设计。卖家可以先看懂广告表现，再决定让 AI 帮自己做什么。","photos":[],"prev":{"url":"odyssey-zh.html?via=summit","title":"两岸青年峰会","alternateTitle":"Cross-Strait Youth Summit"},"next":{"url":"record-acg-zh.html?via=future-jam","title":"清华大学游戏极限开发大赛 · Future Jam","alternateTitle":"Future Jam at Tsinghua University"}}}</script>
 <nav class="case-nav" aria-label="项目导航">
-  <a class="return" data-return href="zh.html#featured"><span aria-hidden="true">←</span> 作品目录</a>
+  <a class="return" data-return href="zh.html#featured"><span aria-hidden="true">←</span> 作品</a>
   <div class="switch" aria-label="Tamar">
     <a data-tamar href="lamta-zh.html">AI Agent设计</a>
     <a data-tamar href="tamar-website-zh.html" aria-current="page">官网设计</a>
   </div>
-  <div class="languages"><a class="author" href="zh.html#intro">黄子瑜</a><i>/</i><a data-language lang="en" href="tamar-website.html" aria-label="English">EN</a><a data-language lang="zh" href="tamar-website-zh.html" aria-label="中文" aria-current="page">CN</a></div>
+  <div class="languages"><a data-language lang="en" href="tamar-website.html" aria-label="English">EN</a><i>/</i><a data-language lang="zh" href="tamar-website-zh.html" aria-label="中文" aria-current="page">CN</a></div>
 </nav>
 <main>
 <section id="top" class="">
@@ -82,9 +83,9 @@
     <div class="cover-links"><a data-jump href="#overview">↓　项目详情</a><span>Web Design</span></div></section>
 <section id="overview" class="">
     <div class="tag">Tamar　 /　Web design</div>
-    <h2>访客要找的，<br>是哪一位助手？</h2>
+    <h2>帮卖家找到<br>合适的 AI 助手</h2>
     <div class="characters"><img src="assets/tamar-77960.webp" alt="" ><img src="assets/tamar-77983.webp" alt="" ><img src="assets/tamar-77997.webp" alt="" ></div>
-    <p>Tap 的三位助手分别负责广告投放、店铺运营和市场调研。<br>我参与了 Tamar 官网的交互与视觉设计，搭建了助手介绍模板和分步演示组件。</p></section>
+    <p>Tamar 有三位 AI 助手，分别帮助卖家投放广告、管理店铺和调研市场。我参与了官网的交互与视觉设计，让卖家能快速找到适合自己的助手，并在购买服务前了解它是怎样工作的。</p></section>
 <section id="pages" class=""><div class="showcase">
 <div class="sheetLabel a">A　 /　Platform overview</div>
 <div class="sheet a"><img src="assets/tamar-tap.webp" width="1696" height="10745" loading="lazy" alt="Tap 平台首页"><div class="live" aria-hidden="true"><div class="reel"><img src="assets/tamar-custom.webp" alt="" ><img src="assets/tamar-77960.webp" alt="" ><img src="assets/tamar-selina.webp" alt="" ></div><div class="badge"></div></div></div>
@@ -92,8 +93,8 @@
 <div class="sheet b"><img src="assets/tamar-lamta.webp" width="1440" height="5685" loading="lazy" alt="Lamta 产品页"></div>
 <div id="intro" class="abs">
 <div class="tag">01　 /　 Page layout</div>
-<h2>首页选助手，详情看案例</h2>
-<p>我在首页按任务介绍助手，在产品页用操作演示和卖家案例展示具体用法。</p>
+<h2>首页选助手，详情看用法</h2>
+<p>我把官网的信息分成两层。首页帮助卖家判断哪位助手能解决自己的问题，详情页再通过操作演示和真实的使用场景，介绍助手具体能做什么。</p>
 <div class="actions"><button id="hide" aria-pressed="false">隐藏讲解</button></div>
 </div>
 <div class="stage1 notes">
@@ -144,9 +145,9 @@
 </div></div>
 <div class="credit">Tamar　 /　 Web design</div></div></section>
 <section id="modules" class="modular">
-    <div class="two"><div><div class="tag">02　 /　模块化设计</div><h2>换一位助手，<br>哪些内容需要变？</h2></div>
-    <div><p>左栏替换角色、问候语和背景色。右栏用纵向 Auto Layout 排列标题、正文和按钮组，名称与定位共用一个文本层。</p>
-    <p>组间距固定为 19 px。正文每多一行，按钮组下移 30 px。试用在前，详情在后，三位助手的按钮顺序一致。</p></div></div>
+    <div class="two"><div><div class="tag">02　 /　模块化设计</div><h2>三位助手，<br>共用一套模板</h2></div>
+    <div><p>三位助手的名字、介绍和形象都不一样。我把左侧设计成可以替换的角色区域，右侧用自动布局排列文字和按钮。</p>
+    <p>介绍变长时，按钮会自动下移，不需要重新调整整个页面。</p></div></div>
     <div class="spec"><div data-profile="0" >
       <div class="left-rule"><div class="rule"><span>角色与问候 /</span>669 × 443</div>
         <div class="character-panel">
@@ -199,17 +200,17 @@
     <div class="examples"><button data-choice="0" data-group="agent" aria-pressed="true"><span class="thumb"><img src="assets/tamar-adcard.webp" alt="" loading="lazy"></span><span class="name">Lamta　<small>广告投放</small></span></button><button data-choice="1" data-group="agent" aria-pressed="false"><span class="thumb"><img src="assets/tamar-opcard.webp" alt="" loading="lazy"></span><span class="name">Ollie　<small>店铺运营</small></span></button><button data-choice="2" data-group="agent" aria-pressed="false"><span class="thumb"><img src="assets/tamar-recard.webp" alt="" loading="lazy"></span><span class="name">Selina　<small>市场调研</small></span></button></div></section>
 <section id="variants" class="dark">
     <div class="two"><div><div class="tag">03　 /　对话组件与状态设计</div>
-    <h2>统一对话的<em>交互规范。</em></h2></div>
+    <h2>让访客看懂<em>谁在说话</em></h2></div>
     <div class="stats"><div><strong>16</strong> 个组件集　　 <strong>82</strong> 个变体</div><small>Figma 官网分区统计</small></div></div>
-    <p>我把提问、选择和反馈做成可复用的组件。切换演示场景时，访客能从气泡的颜色和位置分辨谁在说话。</p>
+    <p>我把助手的提问放在左侧，卖家的回答放在右侧，再用蓝色标出当前选择。我将这些对话状态整理成 16 组组件、82 个变体，方便在不同演示中重复使用。</p>
     <div class="dialogue"><div class="messages"><img src="assets/tamar-81968.webp" alt="" loading="lazy"><img src="assets/tamar-81970.webp" alt="" loading="lazy"><img src="assets/tamar-81990.webp" alt="" loading="lazy"><img src="assets/tamar-81999.webp" alt="" loading="lazy"></div>
     <div class="descriptions"><div class="leader"><h4>助手提问</h4><small>浅色气泡靠左，选项跟在问题下。</small></div><div class="leader"><h4>卖家选择</h4><small>蓝色标记当前选项，回复靠右。</small></div><div class="leader"><h4>反馈结果</h4><small>在左侧回复，保留查看详情的入口。</small></div></div></div>
     <div class="caption"><span>广告偏好设置　 /　六个变体中的三个关键状态</span><small>Trusted02　　797 × 536 px</small></div>
     <div class="states"><div><img src="assets/tamar-81754.webp" alt="" loading="lazy"><em>02</em>　　 展开投放策略</div><div><img src="assets/tamar-81856.webp" alt="" loading="lazy"><em>04</em>　　 询问是否调整</div><div><img src="assets/tamar-81958.webp" alt="" loading="lazy"><em>06</em>　　 确认调整结果</div></div></section>
 <section id="journey" class="">
     <div class="tag">04　 /　交互模板搭建</div>
-    <h2>一套模板，演示五步托管流程。</h2>
-    <p>我把操作演示和步骤导航搭成一个联动模板。左边切换表单、对话或报告，右边保留全部步骤，只改变当前项的颜色。访客能随时看出自己到了哪一步。</p>
+    <h2>把广告托管拆成五步</h2>
+    <p>从连接店铺到查看广告报告，我把整个过程拆成五步。左边展示当前操作，右边始终保留完整步骤。卖家切换演示时，可以随时看出自己走到了哪里。</p>
     <div class="demo"><div><div class="rule">可替换的演示内容　 /　826 × 667</div>
       <div class="current">
         <div class="scene" role="img" aria-label="Connect your seller account"></div>
@@ -230,7 +231,7 @@
 </main>
 <footer>
   <a data-return href="zh.html#featured">←　全部作品</a>
-  <a data-go class="prev" href="gelato-zh.html"><small>上一个项目</small><span>Gigi’s Gelato <b class="link-arrow" aria-hidden="true"></b></span></a><a data-go class="next" href="odyssey-zh.html"><small>下一个项目</small><span>迁徙 <b class="link-arrow" aria-hidden="true"></b></span></a>
+  <a data-go class="prev" href="gelato-zh.html"><small>上一个项目</small><span data-alternate="Gigi’s Gelato">Gigi’s Gelato <b class="link-arrow" aria-hidden="true"></b></span></a><a data-go class="next" href="odyssey-zh.html"><small>下一个项目</small><span data-alternate="Endangered Odyssey">迁徙 <b class="link-arrow" aria-hidden="true"></b></span></a>
 </footer>
 <div class="meter case-meter" role="navigation" aria-label="项目章节" inert>
     <a class="meter-back" href="#top" aria-label="返回项目顶部" title="返回项目顶部"></a>

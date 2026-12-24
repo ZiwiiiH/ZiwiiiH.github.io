@@ -51,11 +51,14 @@
 .lettering{grid-template-columns:repeat(3,1fr);margin:1.5cqw 0 3cqw;gap:1.2cqw}
 .lettering svg{display:block;width:100%;margin-bottom:.6em}
 @media(min-width:701px) and (max-width:960px){
- .cover .copy{top:13%}
  .cover p{width:42%;font-size:13px}
- .road{top:35%}
  .passenger{grid-template-columns:1fr}
  .passenger img{width:20cqw;height:20cqw}
+}
+@media(min-width:701px){
+ .cover{height:auto;padding-top:max(7.2cqw,calc(var(--bar,58px) + 1.5cqw))}
+ .cover .copy{position:relative;top:auto}
+ .road{position:relative;inset:auto;margin-top:2cqw;height:41cqw}
 }
 @media(max-width:700px){
  .cover{padding-bottom:0;gap:4.5cqw}

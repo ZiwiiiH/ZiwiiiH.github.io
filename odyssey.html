@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Endangered Odyssey · Ziyu Huang</title>
-<meta name="description" content="What does drought or a polluted river mean to a newborn wildebeest? For my graduation project, I designed a rig that supports players on all fours as they follow a herd in VR. In a controlled study with 23 participants, the movement felt more natural than using standard controllers. The game was exhibited at the Asia-Pacific Forum on Sustainable Development in Bangkok.">
+<meta name="description" content="For my graduation project, I designed and developed a VR game and a physical support system. Players move on all fours alongside a wildebeest herd to experience the challenges of wildlife migration.">
 <link rel="alternate" hreflang="en" href="odyssey.html">
 <link rel="alternate" hreflang="zh" href="odyssey-zh.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31'/%3E%3C/svg%3E">
@@ -17,16 +17,16 @@
 <link rel="stylesheet" href="reading.css">
 <link rel="stylesheet" href="meter.css">
 <link rel="stylesheet" href="pointer.css">
+<script defer src="language-scroll.js"></script>
 <script defer src="pointer.js"></script>
 <script src="case.js" defer></script>
 <script src="meter.js" defer></script>
 <script defer src="visits.js" data-endpoint="https://ziyu-portfolio-stats.pages.dev/visit"></script>
 </head>
 <body>
-<script type="application/json" id="origins">{"summit":{"id":"summit","award":false,"intro":"I demonstrated the VR rig at the 2025 Cross-Strait Youth Summit.","photos":[],"prev":{"url":"compute.html?via=experience","title":"Infinigence AI"},"next":{"url":"lamta.html?via=tap","title":"Tianma Bianyuan"}},"innovation":{"id":"innovation","award":false,"education":true,"intro":"At Tsinghua’s innovation programme I compared the rig with standard VR controls in a study with 23 participants.","photos":[],"prev":{"url":"acode.html?via=masters","title":"Academy of Arts & Design, Tsinghua University"},"next":{"url":"dining.html?via=sva","title":"School of Visual Arts, New York"}},"bachelors":{"id":"bachelors","award":false,"education":true,"intro":"My information design degree project at Tsinghua explored movement in ecological storytelling.","photos":[],"prev":{"url":"dining.html?via=sva","title":"School of Visual Arts, New York"},"next":{"url":"acode.html?via=masters","title":"Academy of Arts & Design, Tsinghua University"}},"kunpeng":{"id":"kunpeng","award":true,"intro":"Endangered Odyssey received a 2025 Kunpeng Future Award for digital design concepts in Shenzhen.","photos":[{"full":"assets/cv-kunpeng.webp","caption":"Kunpeng Future Award trophy"},{"full":"assets/cv-kunpeng-cert.webp","caption":"Future Award certificate for Digital Design, concept category"}],"prev":{"url":"amurta.html?via=bronze","title":"China–Latin America Youth Poverty Alleviation Challenge"},"next":{"url":"record-raicom.html","title":"RAICOM Robot Developer Competition"}}}</script>
+<script type="application/json" id="origins">{"summit":{"id":"summit","award":false,"intro":"I was invited to present Endangered Odyssey at the Cross-Strait Youth Summit. I spoke with students and faculty about how games can help people understand the challenges wildlife faces.","photos":[],"prev":{"url":"compute.html?via=experience","title":"Infinigence AI","alternateTitle":"无问芯穹"},"next":{"url":"lamta.html?via=tap","title":"Tianma Bianyuan","alternateTitle":"天马边缘有限公司"}},"innovation":{"id":"innovation","award":false,"education":true,"intro":"With mentorship and funding from the programme, I designed a VR device that lets players run on all fours. I invited 23 participants to try both the device and standard VR controllers, then used interviews and questionnaires to compare their experiences.","photos":[],"prev":{"url":"acode.html?via=masters","title":"Academy of Arts & Design, Tsinghua University","alternateTitle":"清华大学美术学院"},"next":{"url":"dining.html?via=sva","title":"School of Visual Arts, New York","alternateTitle":"纽约视觉艺术学院"}},"bachelors":{"id":"bachelors","award":false,"education":true,"intro":"For my undergraduate graduation project, I designed Endangered Odyssey, a VR game about Africa’s Great Migration. I created the gameplay and a device that supports the player’s body, allowing them to use their arms and legs to guide a young wildebeest in search of water and safety.","photos":[],"prev":{"url":"dining.html?via=sva","title":"School of Visual Arts, New York","alternateTitle":"纽约视觉艺术学院"},"next":{"url":"acode.html?via=masters","title":"Academy of Arts & Design, Tsinghua University","alternateTitle":"清华大学美术学院"}},"kunpeng":{"id":"kunpeng","award":true,"intro":"I combined full-body movement and simulated wind in a VR game to help players experience the challenges of wildebeest migration. My graduation project received the Future Award in the Digital Design Concept category.","photos":[{"full":"assets/cv-kunpeng.webp","caption":"Kunpeng Future Award trophy"},{"full":"assets/cv-kunpeng-cert.webp","caption":"Future Award certificate for Digital Design, concept category"}],"prev":{"url":"amurta.html?via=bronze","title":"China–Latin America Youth Poverty Alleviation Challenge","alternateTitle":"中拉青年应对全球挑战 · 减贫营"},"next":{"url":"record-raicom.html","title":"RAICOM Robot Developer Competition","alternateTitle":"睿抗机器人开发者大赛 · RAICOM"}}}</script>
 <nav class="case-nav" aria-label="Project navigation">
-  <a class="brand" href="index.html#intro">Ziyu Huang</a>
-  <a class="return" data-return href="index.html#featured"><span aria-hidden="true">←</span> Projects</a>
+  <a class="return" data-return href="index.html#featured"><span aria-hidden="true">←</span> Project</a>
   <div><a data-language lang="en" href="odyssey.html" aria-label="English" aria-current="page">EN</a><i>/</i><a data-language lang="zh" href="odyssey-zh.html" aria-label="中文">CN</a></div>
 </nav>
 <main>
@@ -63,14 +63,14 @@
   </dl>
 <section id="river">
   <div class="pair"><div><small class="hoof">The animal’s view</small>
-    <h2>A calf’s first<em>migration</em></h2></div><p>Reading about endangered species rarely tells you how far a young animal has to run to find water. For my graduation project, I wanted people to feel that effort. How would players see the journey if keeping up with the herd meant using their own hands and feet?</p>
+    <h2>A calf’s first<em>migration</em></h2></div><p>At the Cross-Strait Youth Summit, I showed a gameplay video so visitors could see how the calf responded to the player’s movements. The faster the player turned the handles and pedalled, the faster the calf ran.</p>
   </div>
   <svg class="trail" viewBox="0 0 1440 200" aria-hidden="true"><path d="M144 138Q310 13 558 100T841 79T1052 40T1330 16" fill="none" stroke="currentColor" stroke-dasharray="4 9" stroke-width="2"/></svg>
   <span class="image-frame water"><img class="" width="1800" height="957" src="assets/odyssey-61.webp" srcset="assets/odyssey-61-s.webp 780w, assets/odyssey-61.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="Crossing the Mara River at eye level" loading="lazy" decoding="async"></span>
 </section>
 <section id="views">
   <div class="pair"><h2>Keeping up<em>with the herd</em></h2>
-    <div><p>I designed three levels around a calf’s first migration. I built the scenes, wrote game code and set up VR in Unreal Engine 5. Players learn to follow the herd and dodge danger. Heat and drought make water scarce. When the herd reaches the river, the water is polluted.</p><p class="collaboration-note">Two collaborators helped write character code. One also contributed to game planning, scene design and the logic for in-game transitions.</p></div>
+    <div><p>I built three levels in Unreal Engine 5. Players learn to follow the herd and avoid danger along the way. Alongside heat and drought, I wanted to show how human activity affects water sources. Even if players keep up with the herd and reach a river, they may find the water polluted.</p><p class="collaboration-note">Two collaborators helped write character code. One also contributed to game planning, scene design and the logic for in-game transitions.</p></div>
   </div>
   <div class="route-notes"><div><em>01</em>Learn to run</div><div><em>02</em>Avoid danger</div><div><em>03</em>Stay with the herd</div></div>
   <div class="under"><span class="image-frame "><img class="" width="1800" height="669" src="assets/odyssey-94.webp" srcset="assets/odyssey-94-s.webp 780w, assets/odyssey-94.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="Beneath the surface" loading="lazy" decoding="async"></span><small>Submerged</small>
@@ -80,12 +80,12 @@
 <section id="stride">
   <div class="pair">
     <div><small class="hoof">Building the rig</small>
-      <h2>A different kind<em>of stride.</em></h2></div>
-    <p>In the first mock-up, most of the rider’s weight rested on the chest. Large circular movements made the body rock. I tried supports at the elbows and knees and sketched a flatter, elliptical stride.</p>
+      <h2>Testing with<em>cardboard</em></h2></div>
+    <p>Before building the device, I made a simple model with cardboard boxes and stools. After trying it myself, I noticed that most of my weight rested on my chest and stomach, making it difficult to move my arms and legs freely.</p>
     <figure class="sketch"><button class="image-frame zoom " data-full="assets/odyssey-121.webp" data-caption="Gait and support studies" aria-label="Enlarge · Gait and support studies" aria-haspopup="dialog"><img class="" width="1800" height="841" src="assets/odyssey-121.webp" srcset="assets/odyssey-121-s.webp 780w, assets/odyssey-121.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="Gait and support studies" loading="lazy" decoding="async"></button><figcaption>01　/　Gait and support studies</figcaption></figure>
     <figure class="support"><span class="image-frame "><img class="" width="1800" height="1431" src="assets/odyssey-41.webp" srcset="assets/odyssey-41-s.webp 780w, assets/odyssey-41.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="Early weight-bearing test" loading="lazy" decoding="async"></span><figcaption>02　/　Early weight-bearing test</figcaption></figure>
     <div class="frames"><span class="image-frame "><img class="" width="1800" height="1012" src="assets/odyssey-44.webp" srcset="assets/odyssey-44-s.webp 780w, assets/odyssey-44.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="First frame" loading="lazy" decoding="async"></span><span class="image-frame "><img class="" width="886" height="553" src="assets/odyssey-115.webp" alt="Rotating handles on the second frame" loading="lazy" decoding="async"></span><small>03　/　Frames</small></div>
-    <div class="rig-notes"><p>When I assembled the next prototype, I added rotating handles to the frame. The player leans forward, turns the handles and pedals. A turn of the head sets the direction. The rhythm of all four limbs sets the pace.</p>
+    <div class="rig-notes"><p>I experimented with supports for the elbows and knees, then fitted rotating handles and pedals to the frame. Players lean forward, use their arms and legs to control speed and turn their heads to steer.</p>
       <div class="rig-photos"><span class="image-frame "><img class="" width="1800" height="1145" src="assets/odyssey-46.webp" srcset="assets/odyssey-46-s.webp 780w, assets/odyssey-46.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="The installation in use" loading="lazy" decoding="async"></span><button class="image-frame zoom " data-full="assets/odyssey-film.webp" data-caption="The rider turning the handles" aria-label="Enlarge · The rider turning the handles" aria-haspopup="dialog"><img class="" width="1800" height="860" src="assets/odyssey-film.webp" srcset="assets/odyssey-film-s.webp 780w, assets/odyssey-film.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="The rider turning the handles" loading="lazy" decoding="async"></button></div>
     </div>
   </div>
@@ -96,7 +96,7 @@
 </section>
 <section id="wind">
   <svg class="wind" viewBox="0 0 660 260" aria-hidden="true"><path d="M0 100C180 115 202 -60 386 31S557 68 660 50" fill="none" stroke="currentColor"/><path d="M0 108C180 120 202 -56 386 35S557 75 660 56" fill="none" stroke="currentColor"/><path d="M0 116C180 125 202 -52 386 39S557 82 660 62" fill="none" stroke="currentColor"/><path d="M0 124C180 130 202 -48 386 43S557 89 660 68" fill="none" stroke="currentColor"/><path d="M0 132C180 135 202 -44 386 47S557 96 660 74" fill="none" stroke="currentColor"/><path d="M0 140C180 140 202 -40 386 51S557 103 660 80" fill="none" stroke="currentColor"/><path d="M0 148C180 145 202 -36 386 55S557 110 660 86" fill="none" stroke="currentColor"/><path d="M0 156C180 150 202 -32 386 59S557 117 660 92" fill="none" stroke="currentColor"/><path d="M0 164C180 155 202 -28 386 63S557 124 660 98" fill="none" stroke="currentColor"/><path d="M0 172C180 160 202 -24 386 67S557 131 660 104" fill="none" stroke="currentColor"/><path d="M0 180C180 165 202 -20 386 71S557 138 660 110" fill="none" stroke="currentColor"/><path d="M0 188C180 170 202 -16 386 75S557 145 660 116" fill="none" stroke="currentColor"/><path d="M0 196C180 175 202 -12 386 79S557 152 660 122" fill="none" stroke="currentColor"/><path d="M0 204C180 180 202 -8 386 83S557 159 660 128" fill="none" stroke="currentColor"/><path d="M0 212C180 185 202 -4 386 87S557 166 660 134" fill="none" stroke="currentColor"/><path d="M0 220C180 190 202 0 386 91S557 173 660 140" fill="none" stroke="currentColor"/><path d="M0 228C180 195 202 4 386 95S557 180 660 146" fill="none" stroke="currentColor"/><path d="M0 236C180 200 202 8 386 99S557 187 660 152" fill="none" stroke="currentColor"/><path d="M0 244C180 205 202 12 386 103S557 194 660 158" fill="none" stroke="currentColor"/></svg>
-  <div class="wind-copy"><h2>Feel the air<em>change.</em></h2><p>I linked the calf’s speed to the strength of the headwind. Pedal faster and the calf speeds up as the fans blow harder. A scent module adds another cue to the changing landscape.</p>
+  <div class="wind-copy"><h2>Feel the air<em>change.</em></h2><p>I connected the running speed in the game to a fan on the device. The faster players pedalled, the stronger the wind became. They could feel changes in speed without travelling across the room.</p>
     <p class="collaboration-note">A third collaborator designed the circuit board and implemented Bluetooth communication between the rig and the game.</p>
   </div>
   <div class="fans"><figure class=""><span class="image-frame "><img class="" width="1800" height="1012" src="assets/odyssey-33.webp" srcset="assets/odyssey-33-s.webp 780w, assets/odyssey-33.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="Fan array" loading="lazy" decoding="async"></span><figcaption>Fan array</figcaption></figure><figure class=""><span class="image-frame "><img class="" width="1800" height="1012" src="assets/odyssey-34.webp" srcset="assets/odyssey-34-s.webp 780w, assets/odyssey-34.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="Drive assembly" loading="lazy" decoding="async"></span><figcaption>Drive assembly</figcaption></figure></div>
@@ -110,9 +110,9 @@
   <div class="pair">
     <div class="count"><em>23</em><small>Participants</small></div>
     <div class="evidence"><h2>Running on all fours</h2>
-      <p>In a controlled study, 23 participants tried the rig and standard VR controllers. On the User Experience Questionnaire (UEQ), they rated the rig’s simulation of four-legged movement as more natural and realistic.</p>
+      <p>We asked 23 participants to complete the same stretch of the migration with the rig and with standard VR controllers. They then compared the two experiences in a questionnaire.</p>
       <h3>Semi-structured interviews</h3><p>In follow-up interviews, participants described how leaning forward with their weight supported and working all four limbs made keeping up with the herd more demanding. They felt in control of each stride and more absorbed in the calf’s role.</p><p>The story and ecological cues gave players a reason to run and stay close to the herd. Taken together, the ratings and interviews suggested that physical effort and wind made the experience more immersive. Understanding what was at stake helped players empathise with the calf.</p>
-      <h3>What I would change</h3><p>Steering still needs work. I would lower the front grips to support a crawling posture, show the calf’s forelegs in the headset and let the herd respond to the player. Each change would help test how posture, sight and coordination contribute to feeling like part of the herd.</p>
+      <h3>What I learned from testing</h3><p>Participants said moving on all fours felt more natural, but steering was still difficult. In the next version, I’d like to lower the handles so players can hold a more comfortable crawling position.</p>
     </div>
   </div>
   <div class="bangkok" id="apfsd"><small class="hoof">Exhibition notes　/　Bangkok</small><h2 lang="en">APFSD<em>2026</em></h2><p>The project was exhibited at the Asia-Pacific Forum on Sustainable Development in Bangkok. What stayed with me was seeing young visitors start to imagine what the journey was like for a real animal. That curiosity was what I’d hoped to spark.</p></div>
@@ -120,7 +120,7 @@
 </section></main>
 <footer>
   <a data-return href="index.html#featured">←　All projects</a>
-  <a data-go class="prev" href="lamta.html"><small>Previous project</small><span>Tamar <b class="link-arrow" aria-hidden="true"></b></span></a><a data-go class="next" href="focusbot.html"><small>Next project</small><span>FocusBot <b class="link-arrow" aria-hidden="true"></b></span></a>
+  <a data-go class="prev" href="lamta.html"><small>Previous project</small><span data-alternate="Tamar">Tamar <b class="link-arrow" aria-hidden="true"></b></span></a><a data-go class="next" href="focusbot.html"><small>Next project</small><span data-alternate="FocusBot 打字机器人">FocusBot <b class="link-arrow" aria-hidden="true"></b></span></a>
 </footer>
 <div class="meter case-meter" role="navigation" aria-label="Project chapters" inert>
     <a class="meter-back" href="#top" aria-label="Back to top" title="Back to top"></a>

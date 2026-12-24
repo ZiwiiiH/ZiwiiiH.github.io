@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>无问芯穹 · Ziyu Huang</title>
-<meta name="description" content="我在无问芯穹做 UX 设计实习时，把七种用途和三档机型放进同一屏。选定用途后，用户可以直接切换机型、对照配置。">
+<meta name="description" content="在无问芯穹实习期间，我重新设计了 AI 一体机的选购页面。用户可以先选择用途，再在同一屏比较三档机型的配置。">
 <link rel="alternate" hreflang="en" href="compute.html">
 <link rel="alternate" hreflang="zh" href="compute-zh.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31'/%3E%3C/svg%3E">
@@ -17,16 +17,16 @@
 <link rel="stylesheet" href="reading.css">
 <link rel="stylesheet" href="meter.css">
 <link rel="stylesheet" href="pointer.css">
+<script defer src="language-scroll.js"></script>
 <script defer src="pointer.js"></script>
 <script src="case.js" defer></script>
 <script src="meter.js" defer></script>
 <script defer src="visits.js" data-endpoint="https://ziyu-portfolio-stats.pages.dev/visit"></script>
 </head>
 <body>
-<script type="application/json" id="origins">{"experience":{"id":"infinigence","award":false,"intro":"我和产品经理核对了七种用途适合哪些机型，把一体机的用途和配置放在同一屏里。","photos":[],"prev":{"url":"amurta-zh.html?via=camp","title":"中拉青年应对全球挑战 · 2026 减贫营"},"next":{"url":"odyssey-zh.html?via=summit","title":"两岸青年峰会"}}}</script>
+<script type="application/json" id="origins">{"experience":{"id":"infinigence","award":false,"intro":"我参与了官网改版，重新设计了 AI 一体机的选购页面，让用户可以按用途比较不同机型。我还为静安首页尝试了三种布局，并设计了算力市场从选择存储配置到完成付款的整个流程。","photos":[],"prev":{"url":"amurta-zh.html?via=camp","title":"中拉青年应对全球挑战 · 2026 减贫营","alternateTitle":"China–Latin America Youth Poverty Alleviation Challenge"},"next":{"url":"odyssey-zh.html?via=summit","title":"两岸青年峰会","alternateTitle":"Cross-Strait Youth Summit"}}}</script>
 <nav class="case-nav" aria-label="项目导航">
-  <a class="brand" href="zh.html#intro">黄子瑜</a>
-  <a class="return" data-return href="zh.html#featured"><span aria-hidden="true">←</span> 作品目录</a>
+  <a class="return" data-return href="zh.html#featured"><span aria-hidden="true">←</span> 作品</a>
   <div><a data-language lang="en" href="compute.html" aria-label="English">EN</a><i>/</i><a data-language lang="zh" href="compute-zh.html" aria-label="中文" aria-current="page">CN</a></div>
 </nav>
 <main><section id="top" tabindex="-1">
@@ -47,7 +47,7 @@
      </header>
    <div class="intro duo"><h3>我重新设计了<br>官网首页的产品入口</h3>
     <div><strong>访客知道想做什么，却未必知道该选哪个产品。</strong>
-    <p>我对照公司的产品架构，和产品经理逐一核对首页原型里的六项服务，确认每个入口通往哪个产品专区。</p></div>
+    <p>我先和产品经理逐一核对六项服务的用途，再把它们整理成三个专区。</p></div>
    </div>
    <div class="diagrams duo"><figure><svg class="architecture" viewBox="0 0 1340 1104" role="img" aria-label="大模型应用开发软件 · 模型服务 MaaS · AI 开发平台 PaaS · 基础管控软件 · 能效优化软件 · 基础设施">
    <g class="art" stroke-width="2" fill="none">
@@ -87,7 +87,7 @@
     <figcaption><strong class="source-label">产品经理提供的首页原型</strong>六项服务分成两组，分别面向应用落地和模型研发。</figcaption></figure></div>
    <article id="website-choice" class="work site-choice band" data-work tabindex="-1" aria-labelledby="website-choice-label">
      <h3 id="website-choice-label"><b class="badge">1</b>梳理产品入口</h3><h4>我把六项服务整理成三个专区</h4>
-     <p>我把两类需求写进副标题，让专区名称与导航保持一致。选中专区，就能看到操作示例和试用入口。</p>
+     <p>首页和导航使用相同的名称，让用户下次回来时更容易找到用过的产品。</p>
      <div class="mapping">
    <div class="fragment" tabindex="0">
      <strong>一句话讲清用途</strong><span>做模型、做应用，访客从副标题就能判断是否适合自己。</span>
@@ -124,7 +124,7 @@
        <h2 id="appliance-name"><span>02</span> AI 一体机<small lang="en">Product selection</small></h2>
        <nav aria-label="AI 一体机"><a data-jump href="#scenarios"><b class="badge">1</b><span>梳理使用场景</span></a><a data-jump href="#models"><b class="badge">2</b><span>核对适用机型</span></a><a data-jump href="#selection"><b class="badge">3</b><span>重排选型界面</span></a></nav>
      </header>
-   <div class="intro duo"><h3>想用 AI 写标书，<br>该选哪款机器？</h3>
+   <div class="intro duo"><h3>先选用途，再选机型</h3>
      <p>客户知道要做什么，却未必知道需要多少显存。初稿先让人选机型，再往下找支持的任务。换一款，就得重新翻一遍。</p></div>
    <article id="scenarios" class="work " data-work tabindex="-1" aria-labelledby="scenarios-label">
      <h3 id="scenarios-label"><b class="badge">1</b>梳理使用场景</h3><span class="image-frame "><img class="" width="1920" height="564" src="assets/compute-appliance.webp" srcset="assets/compute-appliance-s.webp 780w, assets/compute-appliance.webp 1920w" sizes="(max-width: 620px) 100vw, 85vw" alt="AI 一体机产品页首屏 · 设备组合图由 AI 辅助生成" loading="lazy" decoding="async"></span></article>
@@ -132,7 +132,7 @@
      <article id="models" class="work " data-work tabindex="-1" aria-labelledby="models-label">
      <h3 id="models-label"><b class="badge">2</b>核对适用机型</h3><div class="image-frame annotated tier-view" tabindex="0"><img class="" width="1540" height="1078" src="assets/compute-tier.webp" srcset="assets/compute-tier-s.webp 780w, assets/compute-tier.webp 1540w" sizes="(max-width: 620px) 100vw, 85vw" alt="探索稿 · 先选设备档位，再往下看硬件配置与软件功能" loading="lazy" decoding="async"><i><span>先选档位</span></i></div><p>我和产品经理逐项核对七种用途各自适合哪些机型。</p></article>
      <article id="selection" class="work " data-work tabindex="-1" aria-labelledby="selection-label">
-     <h3 id="selection-label"><b class="badge">3</b>重排选型界面</h3><div class="image-frame annotated matrix-view" tabindex="0"><img class="" width="1970" height="840" src="assets/compute-matrix.webp" srcset="assets/compute-matrix-s.webp 780w, assets/compute-matrix.webp 1970w" sizes="(max-width: 620px) 100vw, 85vw" alt="定稿 · 先选场景，在同一屏切换入门、标准和旗舰三档" loading="lazy" decoding="async"><i><span>用途保持选中</span></i></div><p>我把七种用途排在上方，三档机型放在左侧。选中「智慧办公」后，就能在同一屏切换机型、查看配置。</p></article>
+     <h3 id="selection-label"><b class="badge">3</b>重排选型界面</h3><div class="image-frame annotated matrix-view" tabindex="0"><img class="" width="1970" height="840" src="assets/compute-matrix.webp" srcset="assets/compute-matrix-s.webp 780w, assets/compute-matrix.webp 1970w" sizes="(max-width: 620px) 100vw, 85vw" alt="定稿 · 先选场景，在同一屏切换入门、标准和旗舰三档" loading="lazy" decoding="async"><i><span>用途保持选中</span></i></div><p>我把七种用途放在顶部，三档机型放在左侧。选好用途后，用户就能在同一屏切换机型、比较配置。</p></article>
    </div>
    <div class="stats"><span><em>07</em>种用途</span><span><em>03</em>档机型</span></div>
  </section><section id="jingan" class="chapter night" tabindex="-1" aria-labelledby="jingan-name">
@@ -140,8 +140,8 @@
        <h2 id="jingan-name"><span>03</span> 静安首页<small lang="en">Video generation</small></h2>
        <nav aria-label="静安首页"><a data-jump href="#samples"><b class="badge">1</b><span>放大视频样片</span></a><a data-jump href="#layout"><b class="badge">2</b><span>调整图文布局</span></a><a data-jump href="#icons"><b class="badge">3</b><span>统一功能图标</span></a></nav>
      </header>
-   <div class="intro duo"><h3>看得清人物的表情，<br>才好判断生成效果。</h3>
-     <p>静安平台提供多款视频生成模型。四段样片并排时，人物的神情很难看清。我收窄文字区，把空间让给样片。</p></div>
+   <div class="intro duo"><h3>三种样片布局</h3>
+     <p>第一版把四段样片并排放，画面太小，看不清表情。第二版放大了画面，但说明离样片有些远。第三版把标题、说明和样片放进同一张卡片，方便对照。</p></div>
    <article id="samples" class="work " data-work tabindex="-1" aria-labelledby="samples-label">
      <h3 id="samples-label"><b class="badge">1</b>放大视频样片</h3><div class="filmstrip"><figure><span class="image-frame crop"><img class="" width="1920" height="654" src="assets/compute-round-two.webp" srcset="assets/compute-round-two-s.webp 780w, assets/compute-round-two.webp 1920w" sizes="(max-width: 620px) 100vw, 85vw" alt="第 2 稿 · 模型名移到底部，放大样片" loading="lazy" decoding="async"></span><figcaption>放大画面，观察面部动作。</figcaption></figure><figure><span class="image-frame crop"><img class="" width="1920" height="654" src="assets/compute-draft.webp" srcset="assets/compute-draft-s.webp 780w, assets/compute-draft.webp 1920w" sizes="(max-width: 620px) 100vw, 85vw" alt="第 4 稿 · 飘带标题与单行说明" loading="lazy" decoding="async"></span><figcaption>换成近景，检查表情细节。</figcaption></figure></div><span class="image-frame "><img class="" width="1920" height="654" src="assets/compute-model.webp" srcset="assets/compute-model-s.webp 780w, assets/compute-model.webp 1920w" sizes="(max-width: 620px) 100vw, 85vw" alt="定稿 · 图标、两行说明与放大的样片" loading="lazy" decoding="async"></span></article>
    <div class="duo">
@@ -200,7 +200,7 @@
      <h3 id="size-label"><b class="badge">1</b>选择存储容量</h3><h4>筛选结果留在原处</h4><p>面板从右侧展开。买完存储，还能接着挑选计算资源。</p></article>
      <span class="image-frame "><img class="" width="1440" height="1047" src="assets/compute-storage.webp" srcset="assets/compute-storage-s.webp 780w, assets/compute-storage.webp 1440w" sizes="(max-width: 620px) 100vw, 85vw" alt="从算力市场打开文件系统配置抽屉" loading="lazy" decoding="async"></span>
      <article id="payment" class="work " data-work tabindex="-1" aria-labelledby="payment-label">
-     <h3 id="payment-label"><b class="badge">2</b>核对订单金额</h3><h4>金额紧挨确认按钮</h4><p>和产品经理核对订单后，我把应付金额和余额移到「确认购买」上方，让用户顺着同一列核对完再付款。</p><span class="image-frame crop"><img class="" width="1895" height="590" src="assets/compute-check-now.webp" srcset="assets/compute-check-now-s.webp 780w, assets/compute-check-now.webp 1895w" sizes="(max-width: 620px) 100vw, 85vw" alt="调整后 · 沿右侧核对余额和金额" loading="lazy" decoding="async"></span></article>
+     <h3 id="payment-label"><b class="badge">2</b>核对订单金额</h3><h4>付款前再核对一次</h4><p>我把账户余额、应付金额和付款按钮放在页面右侧。用户沿着这一列往下看，就能确认余额是否足够、这次需要支付多少钱。</p><span class="image-frame crop"><img class="" width="1895" height="590" src="assets/compute-check-now.webp" srcset="assets/compute-check-now-s.webp 780w, assets/compute-check-now.webp 1895w" sizes="(max-width: 620px) 100vw, 85vw" alt="调整后 · 沿右侧核对余额和金额" loading="lazy" decoding="async"></span></article>
    </div>
    <article id="next-step" class="work " data-work tabindex="-1" aria-labelledby="next-step-label">
      <h3 id="next-step-label"><b class="badge">3</b>引导后续操作</h3><div class="duo"><div><h4>买完以后，下一步呢？</h4><p>已经租好 GPU，就去创建存储卷，再挂到实例上。还没租卡，就从成功页回到算力市场接着选。</p></div><span class="image-frame crop"><img class="" width="1440" height="900" src="assets/compute-success.webp" srcset="assets/compute-success-s.webp 780w, assets/compute-success.webp 1440w" sizes="(max-width: 620px) 100vw, 85vw" alt="购买成功后，继续购买算力或创建存储卷" loading="lazy" decoding="async"></span></div></article>
@@ -214,7 +214,7 @@
    </section></main>
 <footer>
   <a data-return href="zh.html#featured">←　全部作品</a>
-  <a data-go class="prev" href="acode-zh.html"><small>上一个项目</small><span>ACODE 司南 <b class="link-arrow" aria-hidden="true"></b></span></a><a data-go class="next" href="amurta-zh.html"><small>下一个项目</small><span>AMURTA <b class="link-arrow" aria-hidden="true"></b></span></a>
+  <a data-go class="prev" href="acode-zh.html"><small>上一个项目</small><span data-alternate="ACODE">ACODE 司南 <b class="link-arrow" aria-hidden="true"></b></span></a><a data-go class="next" href="amurta-zh.html"><small>下一个项目</small><span data-alternate="AMURTA">AMURTA <b class="link-arrow" aria-hidden="true"></b></span></a>
 </footer>
 <div class="meter case-meter" role="navigation" aria-label="项目章节" inert>
     <a class="meter-back" href="#top" aria-label="返回项目顶部" title="返回项目顶部"></a>

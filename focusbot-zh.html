@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FocusBot 打字机器人 · Ziyu Huang</title>
-<meta name="description" content="有 ADHD 的程序员可能很难进入工作状态，刚集中注意力又容易被提醒打断。我们从 53 份问卷出发，做出一台陪人敲键盘的桌面机器人，让进度和休息时间留在小屏幕上。团队据此设计对照实验，分别考察有无陪伴和敲击速度的影响。">
+<meta name="description" content="我提出了一个陪人敲键盘的桌面机器人概念，并设计了它的外观和内部结构。它陪有 ADHD 的程序员一起打字，用小屏幕显示进度和休息时间。">
 <link rel="alternate" hreflang="en" href="focusbot.html">
 <link rel="alternate" hreflang="zh" href="focusbot-zh.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31'/%3E%3C/svg%3E">
@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="reading.css">
 <link rel="stylesheet" href="meter.css">
 <link rel="stylesheet" href="pointer.css">
+<script defer src="language-scroll.js"></script>
 <script defer src="pointer.js"></script>
 <script src="case.js" defer></script>
 <script src="meter.js" defer></script>
@@ -25,8 +26,7 @@
 <body>
 
 <nav class="case-nav" aria-label="项目导航">
-  <a class="brand" href="zh.html#intro">黄子瑜</a>
-  <a class="return" data-return href="zh.html#featured"><span aria-hidden="true">←</span> 作品目录</a>
+  <a class="return" data-return href="zh.html#featured"><span aria-hidden="true">←</span> 作品</a>
   <div><a data-language lang="en" href="focusbot.html" aria-label="English">EN</a><i>/</i><a data-language lang="zh" href="focusbot-zh.html" aria-label="中文" aria-current="page">CN</a></div>
 </nav>
 <main>
@@ -45,7 +45,7 @@
       <span class="demo-chip">看 FocusBot 打字<time datetime="PT6S">00:06</time></span>
     </button>
   </div>
-  <div class="companion-copy"><h2>陪你打字的桌面伙伴。</h2><p>我们为难以进入工作状态的程序员做了一台桌面机器人。它陪人敲键盘，用小屏幕显示进度，减少弹窗对思路的干扰。</p></div>
+  <div class="companion-copy"><h2>陪你打字的桌面伙伴。</h2><p>有时候，坐在图书馆里，看到身边的人都在学习，自己也更容易开始工作。我们想把这种安静的陪伴带到书桌上，于是做了一台会陪人敲键盘的小机器人。</p></div>
 </section>
 <dl id="credits" class="project-credits" aria-label="角色与分工">
     <div><dt>我的角色</dt><dd>创意与产品设计</dd></div>
@@ -56,9 +56,9 @@
   <small class="tab">实体样机</small>
   <div class="survey pair">
     <div class="stat"><em>53</em><small>份程序员问卷</small></div>
-    <div><h2>第一行，怎么开始？</h2><p>在 53 份程序员问卷里，难以开始、容易分心和频繁切换任务反复出现。我们想为有 ADHD 的程序员设计一个同伴，陪他们写下第一行，也陪他们在被打断后回到代码里。</p></div>
+    <div><h2>写下第一行代码</h2><p>我们通过 53 份程序员问卷了解他们的工作习惯。很多人提到，开始工作很困难，被打断后也很难重新集中注意力。我们希望为有 ADHD 的程序员设计一个可以陪他们进入工作状态的伙伴。</p></div>
   </div>
-  <div class="pair glance"><h2>抬眼就能<em>看懂的表情。</em></h2><p>我们借用了「共同工作」的思路。身边有个同伴在做事，自己也跟着开始。FocusBot 用两只手陪着打字，把进度和休息提示留在小屏幕上，让人自己决定何时抬眼看。</p></div>
+  <div class="pair glance"><h2>让机器人<em>安静地陪着你</em></h2><p>我们把工作进度和休息提示放在机器人脸上的小屏幕里。它可以在一旁继续打字，使用者想查看进度时，只需要抬头看一眼。</p></div>
   <div class="expressions">
     <svg viewBox="0 0 1440 304" aria-hidden="true"><path d="M-30 134 C250 -114 487 399 760 122 S1100 -68 1490 137" stroke="#91a5c2" stroke-width="2" stroke-dasharray="6 9" fill="none"/></svg>
     <span class="image-frame face"><img class="" width="625" height="480" src="assets/focusbot-217.webp" alt="鼓励" loading="lazy" decoding="async"></span><span class="image-frame face"><img class="" width="625" height="480" src="assets/focusbot-218.webp" alt="专注" loading="lazy" decoding="async"></span><span class="image-frame face"><img class="" width="625" height="480" src="assets/focusbot-219.webp" alt="放松" loading="lazy" decoding="async"></span><span class="image-frame face"><img class="" width="625" height="480" src="assets/focusbot-220.webp" alt="担心" loading="lazy" decoding="async"></span>
@@ -67,11 +67,11 @@
 </section>
 <section id="inside">
   <div class="mechanism">
-    <div><small>拆开 FocusBot</small><h2>两只小手，<em>一个舵机。</em></h2></div>
+    <div><small>拆开 FocusBot</small><h2>用一个电机<em>带动两只手</em></h2></div>
     <div class="exploded" data-parallax="28"><span class="image-frame "><img class="" width="1800" height="1012" src="assets/focusbot-227.webp" srcset="assets/focusbot-227-s.webp 780w, assets/focusbot-227.webp 1800w" sizes="(max-width: 620px) 100vw, 85vw" alt="舵机、齿轮和手臂分解图" loading="lazy" decoding="async"></span></div>
-    <p>舵机带动锥齿轮，传动轴把动作送到手臂，两只小手就能上下敲击。我们用绒面包住刚性的传动结构，在屏幕和手臂处留下开口。</p>
+    <p>我们设计了一套由齿轮和传动轴组成的机械结构，让一个小电机带动两只手上下敲击。外面再包上一层柔软的绒布，只在屏幕和手臂的位置留下开口。</p>
   </div>
-  <div class="drive"><small>传动</small>舵机 <b>⟶</b> 锥齿轮 <b>⟶</b> 手臂与手部</div>
+  <div class="drive"><small>传动</small> <b>⟶</b> 舵机 <b>⟶</b> 锥齿轮 <b>⟶</b> 传动轴 <b>⟶</b> 手臂与手部</div>
   <div class="assembly"><figure class=""><button class="image-frame zoom " data-full="assets/focusbot-222.webp" data-caption="绒面外壳" aria-label="放大 · 绒面外壳" aria-haspopup="dialog"><img class="" width="960" height="1254" src="assets/focusbot-222.webp" srcset="assets/focusbot-222-s.webp 780w, assets/focusbot-222.webp 960w" sizes="(max-width: 620px) 100vw, 85vw" alt="绒面外壳" loading="lazy" decoding="async"></button><figcaption>01   /   绒面外壳</figcaption></figure><figure class=""><button class="image-frame zoom " data-full="assets/focusbot-223.webp" data-caption="装配" aria-label="放大 · 装配" aria-haspopup="dialog"><img class="" width="1279" height="1706" src="assets/focusbot-223.webp" srcset="assets/focusbot-223-s.webp 780w, assets/focusbot-223.webp 1279w" sizes="(max-width: 620px) 100vw, 85vw" alt="装配" loading="lazy" decoding="async"></button><figcaption>02   /   装配</figcaption></figure><figure class=""><button class="image-frame zoom " data-full="assets/focusbot-224.webp" data-caption="屏幕接线" aria-label="放大 · 屏幕接线" aria-haspopup="dialog"><img class="" width="1279" height="1708" src="assets/focusbot-224.webp" srcset="assets/focusbot-224-s.webp 780w, assets/focusbot-224.webp 1279w" sizes="(max-width: 620px) 100vw, 85vw" alt="屏幕接线" loading="lazy" decoding="async"></button><figcaption>03   /   屏幕接线</figcaption></figure></div>
 </section>
 <section id="study">
@@ -80,15 +80,15 @@
     <path d="M0 48C379 48 447 224 816 155S1201 6 1440 44" stroke="#445676" stroke-width="1.4" fill="none" stroke-dasharray="4 9"/>
   </svg>
   <div class="study-copy"><small>实验设计</small>
-    <h2>敲得更快，<em>会更专注吗？</em></h2>
-    <p>团队做出了会敲键盘的原型，但陪伴也可能成为干扰。为此，我们设计了两组对照，每轮打字 20 分钟。先比较有无机器人陪伴的差异，再改变机器人的敲击速度，考察节奏对表现的影响。</p>
+    <h2>陪伴也可能<em>成为干扰</em></h2>
+    <p>我们设计了两组对照实验，每轮打字 20 分钟。第一组比较有没有机器人陪伴时的表现，第二组改变机器人的打字速度，观察不同节奏会不会影响使用者的专注和打字表现。</p>
     <div class="stat"><em>20</em><small>分钟 / 每轮任务</small></div>
   </div>
   <figure class="prototype"><button class="image-frame zoom " data-full="assets/focusbot-225.webp" data-caption="实体样机与迷你键盘" aria-label="放大 · 实体样机与迷你键盘" aria-haspopup="dialog"><img class="" width="832" height="1180" src="assets/focusbot-225.webp" alt="实体样机与迷你键盘" loading="lazy" decoding="async"></button><figcaption>实体样机与迷你键盘</figcaption></figure>
 </section></main>
 <footer>
   <a data-return href="zh.html#featured">←　全部作品</a>
-  <a data-go class="prev" href="odyssey-zh.html"><small>上一个项目</small><span>迁徙 <b class="link-arrow" aria-hidden="true"></b></span></a><a data-go class="next" href="acode-zh.html"><small>下一个项目</small><span>ACODE 司南 <b class="link-arrow" aria-hidden="true"></b></span></a>
+  <a data-go class="prev" href="odyssey-zh.html"><small>上一个项目</small><span data-alternate="Endangered Odyssey">迁徙 <b class="link-arrow" aria-hidden="true"></b></span></a><a data-go class="next" href="acode-zh.html"><small>下一个项目</small><span data-alternate="ACODE">ACODE 司南 <b class="link-arrow" aria-hidden="true"></b></span></a>
 </footer>
 <div class="meter case-meter" role="navigation" aria-label="项目章节" inert>
     <a class="meter-back" href="#top" aria-label="返回项目顶部" title="返回项目顶部"></a>

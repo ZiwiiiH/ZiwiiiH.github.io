@@ -51,5 +51,4 @@ section.pair.image-left>figure{grid-column:1;grid-row:1}
  .sequence .options p{min-height:3.3em}
  .case-nav.reading{height:60px;padding-right:4.4vw}
  .case-nav.reading a{font-size:clamp(10px,2.8vw,14px)}
- .case-nav.reading .brand{font-size:clamp(15px,4.2vw,20px)}
 }

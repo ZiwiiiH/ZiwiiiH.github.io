@@ -12,10 +12,12 @@
   const params = new URLSearchParams(location.hash.slice(1))
   const home = new URLSearchParams()
   for(const key of ['from','area','y'])if(params.has(key))home.set(key,params.get(key))
+  // The header names the main section. The footer keeps the specific return label.
+  const experience=zh?'经历':'Experience'
   if(home.get('from')==='club'){
     for(const a of all('[data-return]')){
       a.href=(zh?'record-acg-zh.html':'record-acg.html')+'#panel=animation'
-      a.lastChild.textContent=(a.closest('footer')?'←　':' ')+(zh?'返回兴趣团队':'Back to the club')
+      a.lastChild.textContent=a.closest('footer')?'←　'+(zh?'返回兴趣团队':'Back to the club'):' '+experience
     }
   }else if(home.has('from'))for(const a of all('[data-return],[data-go]'))a.hash=home.toString()
   if(home.get('from')==='about'){
@@ -33,6 +35,7 @@
     if(origin.intro && $('#top p')){
       const intro=$('#top p')
       intro.textContent=origin.intro
+      intro.dataset.record=origin.id
       if(origin.photos.length){
         const button=document.createElement('button')
         button.className='origin-photos link-out'
@@ -50,7 +53,7 @@
         origin.education?(zh?'教育经历':'Education'):(zh?'经历目录':'Experience')
       for(const a of all('[data-return]')){
         a.href=(zh?'experience-zh.html':'experience.html')+'#record='+origin.id
-        a.lastChild.textContent=(a.closest('footer')?'←　':' ')+directory
+        a.lastChild.textContent=a.closest('footer')?'←　'+directory:' '+experience
       }
       for(const a of all('footer [data-go],footer .next-record')){
         const prev=a.classList.contains('prev')
@@ -60,9 +63,20 @@
           (prev?(zh?'上一个奖项':'Previous award'):(zh?'下一个奖项':'Next award')):
           origin.education?(prev?(zh?'上一段学习经历':'Previous programme'):(zh?'下一段学习经历':'Next programme')):
           (prev?(zh?'上一条经历':'Previous experience'):(zh?'下一条经历':'Next experience'))
-        a.querySelector('span').firstChild.textContent=item.title+' '
+        const title=a.querySelector('span')
+        title.firstChild.textContent=item.title+' '
+        title.dataset.alternate=item.alternateTitle
       }
     }
+  }
+  // Both languages occupy the same footer row, including the arrow when it wraps.
+  for(const title of all('footer span[data-alternate]')){
+    const other=title.cloneNode(true)
+    other.removeAttribute('data-alternate')
+    other.lang=zh?'en':'zh'
+    other.setAttribute('aria-hidden','true')
+    other.firstChild.textContent=title.dataset.alternate+(other.querySelector('b')?' ':'')
+    title.after(other)
   }
   const parts=all('main section,main > .project-credits,footer')
   // Adjacent work items can share a scroll position. Keep the selected one across languages.
@@ -80,11 +94,20 @@
   for(const a of all('[data-language]')){
     a.addEventListener('click',event=>{
       if(a.hasAttribute('aria-current'))return event.preventDefault()
-      const anchor=parts.find(el=>el.getBoundingClientRect().bottom>0) || parts.at(-1)
+      // Prefer a visible section boundary over the trailing lines of the previous translation.
+      const visible=parts.filter(el=>el.getClientRects().length)
+      const anchor=visible.find(el=>{
+        const top=el.getBoundingClientRect().top
+        return top>=-nav.offsetHeight && top<innerHeight*.55
+      }) || visible.find(el=>el.getBoundingClientRect().bottom>nav.offsetHeight) || parts.at(-1)
       const rect=anchor.getBoundingClientRect()
       const state=new URLSearchParams(home)
       if(document.body.dataset.panel)state.set('panel',document.body.dataset.panel)
       state.set('at',anchor.id||'footer')
+      if(scrollY===0)state.set('start','1')
+      else if(atPageEnd())state.set('end','1')
+      else if(Math.abs(rect.top)<innerHeight)state.set('offset',rect.top.toFixed(2))
+      if(nav.classList.contains('reading'))state.set('reading','1')
       state.set('ratio',Math.max(0,-rect.top/rect.height).toFixed(6))
       const selected=$('main [data-work].chosen')
       if(selected && Math.abs(selected.getBoundingClientRect().top-parseFloat(getComputedStyle(selected).scrollMarginTop))<100){
@@ -171,26 +194,28 @@
       strip.style.backgroundImage=original?'none':'url("'+sample.src+'")'
       $('.weaving').hidden=!original
       $('.weft small:last-child').textContent='02　/　'+(original?'':zh?'纹样预览 · ':'Preview · ')+strip.dataset.caption
-      if(preview){
-        const detail=$('.sample-detail')
-        detail.hidden=false
-        detail.style.backgroundImage='url("'+sample.src+'")'
-        animate(detail,[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],580)
-        const limit=$('.samples').getBoundingClientRect().top
-        if(limit>innerHeight*.28 || limit<0)moveTo(scrollY+limit-24)
-      }
+      // Reserve the preview row with the selected motif from the first paint.
+      const detail=$('.sample-detail')
+      detail.hidden=false
+      detail.style.backgroundImage='url("'+sample.src+'")'
+      if(preview)animate(detail,[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],580)
     }
     for(const btn of buttons)btn.onclick=()=>select(btn,true)
     const saved=buttons.find(btn=>btn.dataset.sample===params.get('sample'))
-    if(saved)select(saved,false)
+    select(saved||buttons[0],false)
   }
   const part=parts.find(el=>(el.id||'footer')===params.get('at'))
   if(part&&performance.getEntriesByType('navigation')[0]?.type==='navigate'){
     const link=workLinks.find(a=>a.hash.slice(1)===params.get('work'))
     if(link)selectWork(link)
-    const restore=()=>link?document.getElementById(link.hash.slice(1)).scrollIntoView({behavior:'instant'}):
+    const restore=()=>{
+      if(params.has('start'))return scrollTo({top:0,behavior:'instant'})
+      if(params.has('end'))return
+      if(link)return document.getElementById(link.hash.slice(1)).scrollIntoView({behavior:'instant'})
+      if(params.has('offset'))return scrollTo({top:scrollY+part.getBoundingClientRect().top-Number(params.get('offset')),behavior:'instant'})
       scrollTo({top:scrollY+part.getBoundingClientRect().top+
         part.getBoundingClientRect().height*(Number(params.get('ratio'))||0),behavior:'instant'})
+    }
     restore()
     document.fonts.ready.then(restore)
   }
@@ -202,6 +227,9 @@
   const progress=value=>Math.max(0,Math.min(1,value))
   const nav=$('.case-nav')
   const hasProjectSwitch=!!nav?.querySelector('[data-tamar]')
+  if(part&&params.has('reading')){
+    nav.classList.add('reading','restored')
+  }
   let lastY=scrollY
   let frame=0
   function paint(){
@@ -221,7 +249,7 @@
     if(hasProjectSwitch){
       nav.classList.toggle('reading',pastHero)
     }else if(!pastHero||scrollY>lastY+5){
-      nav.classList.remove('reading')
+      nav.classList.remove('reading','restored')
     }else if(scrollY<lastY-5){
       nav.classList.add('reading')
     }

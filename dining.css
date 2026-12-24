@@ -40,6 +40,38 @@
 .receipt .choices [aria-pressed=true]{box-shadow:0 0 0 3px #ffbf00,0 0 0 4px var(--ink)}
 .receipt em{font-size:5cqw}
 .receipt p{margin:1.8em 0}
+.meal-reward{background:none;color:var(--ink);overflow:auto;overscroll-behavior:contain;padding:16px}
+.meal-reward[open]{display:grid;place-items:center}
+.meal-reward::backdrop{background:rgba(4,29,50,.68);backdrop-filter:blur(4px)}
+.ribbons{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.ribbons i{position:absolute;top:0;left:0;width:8px;border-radius:2px}
+.meal-ticket{
+  position:relative;width:min(100%,420px);text-align:center;border-radius:22px;
+  background:var(--paper);overflow:hidden;box-shadow:0 20px 65px #021b3340;
+  mask:radial-gradient(circle at 0 calc(100% - 86px),transparent 11px,black 12px) left/51% 100% no-repeat,
+       radial-gradient(circle at 100% calc(100% - 86px),transparent 11px,black 12px) right/51% 100% no-repeat
+}
+.meal-ticket header,.ticket-stub{display:flex;align-items:center;justify-content:space-between;padding:0 7%}
+.meal-ticket header{height:50px;background:var(--accent);font:600 17px var(--title)}
+.meal-ticket svg{display:block;width:clamp(96px,21vh,160px);margin:clamp(16px,4vh,32px) auto 12px}
+.meal-ticket h2,.meal-ticket h2:lang(zh){font:600 clamp(26px,7.9vw,38px)/1.2 var(--title);letter-spacing:-.02em}
+.meal-ticket p{font:400 clamp(15px,4vw,17px)/1.6 var(--sans);margin:12px 6% 28px;text-wrap:balance}
+.ticket-stub{height:86px;font-size:16px}
+.ticket-stub::before{position:absolute;content:"";bottom:85px;left:16px;right:16px;border-top:2px dashed #09365655}
+.ticket-stub button{background:var(--ink);color:var(--paper);border-radius:32px;min-height:44px;padding:0 1.6em}
+.ticket-stub button:hover{background:var(--detail)}
+.ticket-stub button:focus-visible{outline-color:var(--ink)}
+@media(max-height:415px){
+  .meal-reward{padding:8px}
+  .meal-ticket header{height:36px}
+  .meal-ticket svg{width:74px;margin:8px auto}
+  .meal-ticket h2,.meal-ticket h2:lang(zh){font-size:26px}
+  .meal-ticket p{margin:6px 5% 12px;font-size:15px}
+}
+@keyframes meal-in{from{opacity:0;transform:translateY(40px) scale(.78) rotate(-6deg)}}
+@media(prefers-reduced-motion:no-preference){
+  .meal-reward[open] .meal-ticket{animation:meal-in .5s .12s cubic-bezier(.2,.9,.32,1.25) both}
+}
 #rewards figure .image-frame{clip-path:polygon(4% 0,96% 0,100% 6%,100% 94%,96% 100%,4% 100%,0 94%,0 6%)}
 @media(max-width:700px){
   .tray .image-frame:last-child{right:2%}

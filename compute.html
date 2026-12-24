@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Infinigence AI · Ziyu Huang</title>
-<meta name="description" content="As a UX intern, I redesigned the AI appliance selector. Buyers can pick one of seven tasks and compare three hardware tiers without losing sight of their choice.">
+<meta name="description" content="During my internship at Infinigence AI, I redesigned the product selection page so buyers could choose a task and compare three hardware options on one screen.">
 <link rel="alternate" hreflang="en" href="compute.html">
 <link rel="alternate" hreflang="zh" href="compute-zh.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31'/%3E%3C/svg%3E">
@@ -17,16 +17,16 @@
 <link rel="stylesheet" href="reading.css">
 <link rel="stylesheet" href="meter.css">
 <link rel="stylesheet" href="pointer.css">
+<script defer src="language-scroll.js"></script>
 <script defer src="pointer.js"></script>
 <script src="case.js" defer></script>
 <script src="meter.js" defer></script>
 <script defer src="visits.js" data-endpoint="https://ziyu-portfolio-stats.pages.dev/visit"></script>
 </head>
 <body>
-<script type="application/json" id="origins">{"experience":{"id":"infinigence","award":false,"intro":"I worked with the product team to match seven tasks to suitable machines, then put the tasks and hardware options on one screen.","photos":[],"prev":{"url":"amurta.html?via=camp","title":"China–Latin America Youth Poverty Alleviation Challenge"},"next":{"url":"odyssey.html?via=summit","title":"Cross-Strait Youth Summit"}}}</script>
+<script type="application/json" id="origins">{"experience":{"id":"infinigence","award":false,"intro":"I redesigned the AI product selection page so customers could compare models based on their needs. I also explored three layouts for the Jing’an homepage and designed the entire checkout process for cloud storage, from choosing a configuration to completing payment.","photos":[],"prev":{"url":"amurta.html?via=camp","title":"China–Latin America Youth Poverty Alleviation Challenge","alternateTitle":"中拉青年应对全球挑战 · 2026 减贫营"},"next":{"url":"odyssey.html?via=summit","title":"Cross-Strait Youth Summit","alternateTitle":"两岸青年峰会"}}}</script>
 <nav class="case-nav" aria-label="Project navigation">
-  <a class="brand" href="index.html#intro">Ziyu Huang</a>
-  <a class="return" data-return href="index.html#featured"><span aria-hidden="true">←</span> Projects</a>
+  <a class="return" data-return href="index.html#featured"><span aria-hidden="true">←</span> Project</a>
   <div><a data-language lang="en" href="compute.html" aria-label="English" aria-current="page">EN</a><i>/</i><a data-language lang="zh" href="compute-zh.html" aria-label="中文">CN</a></div>
 </nav>
 <main><section id="top" tabindex="-1">
@@ -47,7 +47,7 @@
      </header>
    <div class="intro duo"><h3>I redesigned how visitors find products on the homepage</h3>
     <div><strong>Visitors know the task, but which product does it?</strong>
-    <p>I checked the six services in the wireframe against our product map and confirmed where each link should lead with the product manager.</p></div>
+    <p>I reviewed what each of the six services did with the product manager and organised them into three sections.</p></div>
    </div>
    <div class="diagrams duo"><figure><svg class="architecture" viewBox="0 0 1340 1104" role="img" aria-label="LLM app development · Model services · MaaS · AI platform · PaaS · Infrastructure control · Energy optimisation · Infrastructure">
    <g class="art" stroke-width="2" fill="none">
@@ -87,7 +87,7 @@
     <figcaption><strong class="source-label">The product manager’s wireframe</strong>Six services grouped into application delivery and model development.</figcaption></figure></div>
    <article id="website-choice" class="work site-choice band" data-work tabindex="-1" aria-labelledby="website-choice-label">
      <h3 id="website-choice-label"><b class="badge">1</b>Organise services</h3><h4>Six services, three ways in</h4>
-     <p>I named both tasks in the subtitle and matched the tabs to the site menu. Each tab pairs a working example with a link to try the product.</p>
+     <p>I used the same names on the homepage and in the navigation so returning users could find familiar products more easily.</p>
      <div class="mapping">
    <div class="fragment" tabindex="0">
      <strong>Explain the purpose</strong><span>The subtitle names both tasks, building a model or an app.</span>
@@ -124,7 +124,7 @@
        <h2 id="appliance-name"><span>02</span> AI appliance</h2>
        <nav aria-label="AI appliance"><a data-jump href="#scenarios"><b class="badge">1</b><span>Map use cases</span></a><a data-jump href="#models"><b class="badge">2</b><span>Check compatibility</span></a><a data-jump href="#selection"><b class="badge">3</b><span>Redesign selection</span></a></nav>
      </header>
-   <div class="intro duo"><h3>Which appliance can help me write a bid?</h3>
+   <div class="intro duo"><h3>Choosing a task before a machine</h3>
      <p>Customers know the job, but may not know how much GPU memory it takes. The first design made them pick a model, scroll down to check its capabilities, then start over for the next model.</p></div>
    <article id="scenarios" class="work " data-work tabindex="-1" aria-labelledby="scenarios-label">
      <h3 id="scenarios-label"><b class="badge">1</b>Map use cases</h3><span class="image-frame "><img class="" width="1920" height="564" src="assets/compute-appliance.webp" srcset="assets/compute-appliance-s.webp 780w, assets/compute-appliance.webp 1920w" sizes="(max-width: 620px) 100vw, 85vw" alt="AI appliance landing page · AI-assisted hardware illustration" loading="lazy" decoding="async"></span></article>
@@ -132,7 +132,7 @@
      <article id="models" class="work " data-work tabindex="-1" aria-labelledby="models-label">
      <h3 id="models-label"><b class="badge">2</b>Check compatibility</h3><div class="image-frame annotated tier-view" tabindex="0"><img class="" width="1540" height="1078" src="assets/compute-tier.webp" srcset="assets/compute-tier-s.webp 780w, assets/compute-tier.webp 1540w" sizes="(max-width: 620px) 100vw, 85vw" alt="Study · Select a tier, then scroll through hardware and software" loading="lazy" decoding="async"><i><span>Pick a tier</span></i></div><p>I checked which of the three models supported each of the seven use cases with the product manager.</p></article>
      <article id="selection" class="work " data-work tabindex="-1" aria-labelledby="selection-label">
-     <h3 id="selection-label"><b class="badge">3</b>Redesign selection</h3><div class="image-frame annotated matrix-view" tabindex="0"><img class="" width="1970" height="840" src="assets/compute-matrix.webp" srcset="assets/compute-matrix-s.webp 780w, assets/compute-matrix.webp 1970w" sizes="(max-width: 620px) 100vw, 85vw" alt="Final · Choose a task across the top, then compare three hardware tiers on the left." loading="lazy" decoding="async"><i><span>Task stays selected</span></i></div><p>Pick Office from the seven tasks across the top. It stays selected as you compare the three tiers on the left.</p><dl class="screen-key" aria-label="Interface labels"><div><dt lang="zh-CN">智慧办公场景</dt><dd>Office tasks</dd></div><div><dt lang="zh-CN">入门级</dt><dd>Entry level</dd></div><div><dt lang="zh-CN">旗舰级</dt><dd>Flagship</dd></div></dl></article>
+     <h3 id="selection-label"><b class="badge">3</b>Redesign selection</h3><div class="image-frame annotated matrix-view" tabindex="0"><img class="" width="1970" height="840" src="assets/compute-matrix.webp" srcset="assets/compute-matrix-s.webp 780w, assets/compute-matrix.webp 1970w" sizes="(max-width: 620px) 100vw, 85vw" alt="Final · Choose a task across the top, then compare three hardware tiers on the left." loading="lazy" decoding="async"><i><span>Task stays selected</span></i></div><p>I placed seven use cases across the top and three machine options on the left. Users could select a task and compare configurations on the same screen.</p><dl class="screen-key" aria-label="Interface labels"><div><dt lang="zh-CN">智慧办公场景</dt><dd>Office tasks</dd></div><div><dt lang="zh-CN">入门级</dt><dd>Entry level</dd></div><div><dt lang="zh-CN">旗舰级</dt><dd>Flagship</dd></div></dl></article>
    </div>
    <div class="stats"><span><em>07</em>Use cases</span><span><em>03</em>Models</span></div>
  </section><section id="jingan" class="chapter night" tabindex="-1" aria-labelledby="jingan-name">
@@ -140,8 +140,8 @@
        <h2 id="jingan-name"><span>03</span> Jing’an homepage</h2>
        <nav aria-label="Jing’an homepage"><a data-jump href="#samples"><b class="badge">1</b><span>Enlarge samples</span></a><a data-jump href="#layout"><b class="badge">2</b><span>Adjust the layout</span></a><a data-jump href="#icons"><b class="badge">3</b><span>Align the icons</span></a></nav>
      </header>
-   <div class="intro duo"><h3>Can you see the expression change?</h3>
-     <p>Jing’an offers several video models. With four samples side by side, it was hard to judge subtle expressions. I narrowed the text column to give the video more room.</p></div>
+   <div class="intro duo"><h3>Three ways to show video examples</h3>
+     <p>In the first layout, four videos sat side by side, making facial expressions hard to see. The second enlarged the video but separated it from the explanation. In the third, I grouped each video with its title and description.</p></div>
    <article id="samples" class="work " data-work tabindex="-1" aria-labelledby="samples-label">
      <h3 id="samples-label"><b class="badge">1</b>Enlarge samples</h3><div class="filmstrip"><figure><span class="image-frame crop"><img class="" width="1920" height="654" src="assets/compute-round-two.webp" srcset="assets/compute-round-two-s.webp 780w, assets/compute-round-two.webp 1920w" sizes="(max-width: 620px) 100vw, 85vw" alt="Draft 2 · More room for the preview, models below" loading="lazy" decoding="async"></span><figcaption>A larger frame makes facial movements easier to see.</figcaption></figure><figure><span class="image-frame crop"><img class="" width="1920" height="654" src="assets/compute-draft.webp" srcset="assets/compute-draft-s.webp 780w, assets/compute-draft.webp 1920w" sizes="(max-width: 620px) 100vw, 85vw" alt="Draft 4 · Ribbon heading and single-line entries" loading="lazy" decoding="async"></span><figcaption>A closer crop reveals subtle changes in expression.</figcaption></figure></div><span class="image-frame "><img class="" width="1920" height="654" src="assets/compute-model.webp" srcset="assets/compute-model-s.webp 780w, assets/compute-model.webp 1920w" sizes="(max-width: 620px) 100vw, 85vw" alt="The four rows describe motion, continuity, visual style and prompt following. The sample clip stays in view." loading="lazy" decoding="async"></span></article>
    <div class="duo">
@@ -200,7 +200,7 @@
      <h3 id="size-label"><b class="badge">1</b>Pick capacity</h3><h4>Keep filters in place</h4><p>Close the panel after checkout and continue comparing GPUs.</p></article>
      <span class="image-frame "><img class="" width="1440" height="1047" src="assets/compute-storage.webp" srcset="assets/compute-storage-s.webp 780w, assets/compute-storage.webp 1440w" sizes="(max-width: 620px) 100vw, 85vw" alt="Set capacity with the slider, choose a duration and select Next at the bottom right." loading="lazy" decoding="async"></span>
      <article id="payment" class="work " data-work tabindex="-1" aria-labelledby="payment-label">
-     <h3 id="payment-label"><b class="badge">2</b>Check the total</h3><h4>Put the total by the button</h4><p>After reviewing the order screen with the team, I moved the total and balance directly above the payment button.</p><span class="image-frame crop"><img class="" width="1895" height="590" src="assets/compute-check-now.webp" srcset="assets/compute-check-now-s.webp 780w, assets/compute-check-now.webp 1895w" sizes="(max-width: 620px) 100vw, 85vw" alt="After review · Summary and action aligned right" loading="lazy" decoding="async"></span></article>
+     <h3 id="payment-label"><b class="badge">2</b>Check the total</h3><h4>Checking the total before paying</h4><p>I aligned the account balance, total cost and payment button on the right. Users could follow one column down the page to check their balance and see exactly how much they would pay.</p><span class="image-frame crop"><img class="" width="1895" height="590" src="assets/compute-check-now.webp" srcset="assets/compute-check-now-s.webp 780w, assets/compute-check-now.webp 1895w" sizes="(max-width: 620px) 100vw, 85vw" alt="After review · Summary and action aligned right" loading="lazy" decoding="async"></span></article>
    </div>
    <article id="next-step" class="work " data-work tabindex="-1" aria-labelledby="next-step-label">
      <h3 id="next-step-label"><b class="badge">3</b>Guide next steps</h3><div class="duo"><div><h4>What happens after payment?</h4><p>Customers with a GPU can create a volume and mount it on their instance. Others can return to the marketplace to rent a GPU.</p></div><span class="image-frame crop"><img class="" width="1440" height="900" src="assets/compute-success.webp" srcset="assets/compute-success-s.webp 780w, assets/compute-success.webp 1440w" sizes="(max-width: 620px) 100vw, 85vw" alt="After payment, the left button returns to compute rental. The right button creates a storage volume." loading="lazy" decoding="async"></span></div></article>
@@ -214,7 +214,7 @@
    </section></main>
 <footer>
   <a data-return href="index.html#featured">←　All projects</a>
-  <a data-go class="prev" href="acode.html"><small>Previous project</small><span>ACODE <b class="link-arrow" aria-hidden="true"></b></span></a><a data-go class="next" href="amurta.html"><small>Next project</small><span>AMURTA <b class="link-arrow" aria-hidden="true"></b></span></a>
+  <a data-go class="prev" href="acode.html"><small>Previous project</small><span data-alternate="ACODE 司南">ACODE <b class="link-arrow" aria-hidden="true"></b></span></a><a data-go class="next" href="amurta.html"><small>Next project</small><span data-alternate="AMURTA">AMURTA <b class="link-arrow" aria-hidden="true"></b></span></a>
 </footer>
 <div class="meter case-meter" role="navigation" aria-label="Project chapters" inert>
     <a class="meter-back" href="#top" aria-label="Back to top" title="Back to top"></a>

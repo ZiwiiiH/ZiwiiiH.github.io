@@ -36,10 +36,16 @@ setInterval(advance,3400)
 const anchors=[[1039,910],[865,1130],[1039,1371]],questions=$$('.questions button')
 const answers=zh?['Lamta 可一键诊断广告，省去逐项检查。',$('.answer').textContent,'Lamta 根据广告表现调整关键词和出价。']
 :['Lamta diagnoses campaigns in one click.',$('.answer').textContent,'Lamta uses ad performance to adjust keywords and bids.']
+const replies=answers.map(text=>{
+ const span=document.createElement('span')
+ span.textContent=text
+ return span
+})
+$('.answer').replaceChildren(...replies)
 function explain(idx){
  const [x,y]=anchors[idx]
  questions.forEach((q,i)=>{q.classList.toggle('active',idx===i);q.setAttribute('aria-pressed',String(idx===i))})
- $('.answer').textContent=answers[idx]
+ replies.forEach((reply,i)=>reply.setAttribute('aria-hidden',String(i!==idx)))
  $('.spot').style.left=x+'px'
  $('.spot').style.top=y+'px'
  const startY=1112.5, elbowX=840.5, radius=6
@@ -54,18 +60,36 @@ function explain(idx){
  $('#featurePin').setAttribute('cy',endY)
 }
 questions.forEach((q,i)=>q.onclick=()=>{stage.classList.add('pin');explain(i)})
-document.fonts.ready.then(()=>explain(1))
-const english=$('.quoteText').textContent
-$('#translate').onclick=()=>{
- const cn=$('.quoteText').textContent===english
- $('.quoteText').lang=cn?'zh-CN':'en'; $('.quoteText').textContent=cn?'“我在亚马逊上卖瑜伽用品。竞争对手频繁调价，我一直很难跟上。幸运的是，一款 AI 工具改变了我投放广告的方式……我很推荐想改进广告策略、提高回报的卖家试试它。”':english
+const saved=new URLSearchParams(location.hash.slice(1))
+const question=Number(saved.get('question')??1)
+if(saved.has('question'))stage.classList.add('pin')
+explain(questions[question]?question:1)
+const quote=$('.quoteText')
+const original=document.createElement('span'),translation=document.createElement('span')
+original.textContent=quote.textContent
+translation.lang='zh'
+translation.textContent='“我在亚马逊上卖瑜伽用品。竞争对手频繁调价，我一直很难跟上。幸运的是，一款 AI 工具改变了我投放广告的方式……我很推荐想改进广告策略、提高回报的卖家试试它。”'
+quote.replaceChildren(original,translation)
+function translate(cn){
+ original.setAttribute('aria-hidden',String(cn))
+ translation.setAttribute('aria-hidden',String(!cn))
  $('#translate').textContent=zh?(cn?'查看原文':'查看译文'):(cn?'English':'中文')
 }
+translate(saved.has('translated'))
+$('#translate').onclick=()=>translate(original.getAttribute('aria-hidden')!=='true')
 $('#hide').onclick=()=>{
  let clean=stage.classList.toggle('clean')
  $('#hide').textContent=zh?(clean?'显示讲解':'隐藏讲解'):(clean?'Show notes':'Hide notes')
  $('#hide').setAttribute('aria-pressed',String(clean))
 }
+if(saved.has('clean'))$('#hide').click()
+for(const link of document.querySelectorAll('[data-language]'))link.addEventListener('click',()=>{
+ const state=new URLSearchParams(link.hash.slice(1))
+ if(stage.classList.contains('pin'))state.set('question',questions.findIndex(q=>q.classList.contains('active')))
+ if(stage.classList.contains('clean'))state.set('clean','1')
+ if(original.getAttribute('aria-hidden')==='true')state.set('translated','1')
+ link.hash=state.toString()
+})
 $('#design button').onclick=()=>modal.close()
 
 const comparison=$('.compare')
@@ -244,11 +268,13 @@ modal.addEventListener('close',()=>{
     for(const src of new Set(Object.values(frames).flatMap(f=>f.layers.map(l=>l[1]))))new Image().src=src
   },{rootMargin:'500px'}).observe(current)
   const requested=Number(params.get('step'))
-  choose(chapters[requested]?requested:0)
+  const segment=Number(params.get('segment'))
+  choose(chapters[requested]?requested:0,chapters[requested]?.[segment]?segment:0)
   sync()
   for(const link of document.querySelectorAll('[data-language]'))link.addEventListener('click',()=>{
     const state=new URLSearchParams(link.hash.slice(1))
     state.set('step',step)
+    state.set('segment',clip)
     link.hash=state.toString()
   })
 })()

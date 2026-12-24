@@ -187,6 +187,5 @@ main p.collaboration-note{
 }
 @media(max-width:700px){
 
- .case-nav.reading .brand{font-size:clamp(15px,4vw,18px)}
  .case-nav.reading a{font-size:clamp(10px,2.8vw,14px)}
 }

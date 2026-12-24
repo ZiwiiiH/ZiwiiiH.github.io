@@ -71,6 +71,8 @@
       frame.firstElementChild.style.transform=tilt?'scaleY('+(1+.68*tilt*tilt)+')':'none'
     }
     for(const frame of frames)if(!visible.has(frame))frame.hidden=true
+    // Wait for the arriving card to face the viewer before opening the strip.
+    if(Math.abs(position-current)<.05)centreAlbum(memories[current])
   }
   // A damped spring can reverse immediately, without queuing full flips.
   const decayRate=11.5,frequency=12
@@ -119,7 +121,17 @@
     if(!touching)snapTimer=setTimeout(align,105)
   }
   function follow(instant=false){
-    if(!roomy.matches||!step)return
+    if(!roomy.matches){
+      // Short screens use an ordinary scrolling list instead of pinned cards.
+      const middle=(nav.offsetHeight+innerHeight)/2
+      const trip=trips.find(el=>{
+        const box=el.getBoundingClientRect()
+        return box.top<=middle&&box.bottom>=middle
+      })
+      centreAlbum(trip?.closest('.memory'))
+      return
+    }
+    if(!step)return
     const offset=nav.offsetHeight-timeline.getBoundingClientRect().top
     surface.classList.toggle('pinned',offset>=-1&&offset<=step*(last+.38)+1)
     if(!instant&&offset>=0&&offset<=step*last+1){
@@ -128,7 +140,7 @@
     }else snapFrom=null
     const index=clamp(Math.round(offset/step))
     if(current===index&&!instant)return
-    if(current!==index)closeAlbum?.()
+    if(current!==index)centreAlbum(null)
     const refocus=memories[current]?.contains(document.activeElement)
     if(refocus)document.activeElement.blur()
     current=index
@@ -177,14 +189,20 @@
   }
   surface.addEventListener('wheel',verticalWheel,{passive:false})
 
-  // A trip is one timeline stop. The open strip owns both wheel axes.
-  let closeAlbum
+  // Open once per visit so a click or Escape can still collapse the strip.
+  let closeAlbum,centred
+  const albums=new Map()
+  function centreAlbum(memory){
+    const next=albums.get(memory)
+    if(next===centred)return
+    closeAlbum?.()
+    centred=next
+    centred?.open()
+  }
   const trips=[...timeline.querySelectorAll('[data-trip]')]
   for(const trip of trips){
     const memory=trip.closest('.memory')
     const panes=[...trip.querySelectorAll('.trip-pane')]
-    const count=trip.querySelector('.trip-controls span')
-    const pad=n=>String(n).padStart(2,'0')
     const zh=document.documentElement.lang.startsWith('zh')
     let at=0,drag=null,swiped=false,lastPan=-Infinity,pan=0,open=false,foldTimer
     trip.style.setProperty('--peeks',panes.length-1)
@@ -214,13 +232,14 @@
         pane.setAttribute('aria-pressed',String(at===j))
         pane.setAttribute('aria-expanded',String(open))
         pane.tabIndex=j===at?0:-1
-        pane.title=zh?(open?'点击收起照片':'点击展开照片'):(open?'Click to collapse photos':'Click to expand photos')
+        pane.title=open&&at!==j?(zh?'查看这张照片':'View this photo'):
+          zh?(open?'点击收起照片':'点击展开照片'):(open?'Click to collapse photos':'Click to expand photos')
       })
       if(focused)panes[at].focus({preventScroll:true})
-      count.textContent=pad(at+1)+' / '+pad(panes.length)
-      count.setAttribute('aria-label',count.textContent+' · '+panes[at].firstElementChild.alt)
+      if(turn)announcer.textContent=panes[at].firstElementChild.alt
     }
     function toggle(expand,index=at){
+      if(expand===open)return
       if(expand)closeAlbum?.()
       open=expand
       closeAlbum=open?()=>toggle(false):null
@@ -232,24 +251,28 @@
       lastPan=-Infinity
       show(index,false)
     }
+    albums.set(memory,{
+      open(){
+        // A direct jump can unhide the frame and expand it in the same paint.
+        // Resolve the folded positions first so these trips animate too.
+        if(!reduced.matches)void trip.offsetWidth
+        toggle(true)
+      },
+      step:dir=>show(at+dir)
+    })
     const saved=Number(state.get(trip.dataset.trip))
     show(Number.isInteger(saved)&&saved>0&&saved<=panes.length?saved-1:0)
     trip.classList.add('ready')
-    // The gaps and controls are inside the strip. Leaving the strip itself
-    // returns the wheel to the timeline, without closing on touch release.
-    trip.addEventListener('pointerleave',e=>{
-      if(open&&e.pointerType==='mouse')toggle(false)
-    })
     trip.addEventListener('click',e=>{
       if(swiped&&e.detail){swiped=false;return}
-      const button=e.target.closest('button')
-      if(button?.dataset.side)show(at+Number(button.dataset.side))
-      else if(button)toggle(!open,panes.indexOf(button))
+      const index=panes.indexOf(e.target.closest('.trip-pane'))
+      if(index<0)return
+      if(open&&index!==at)show(index)
+      else toggle(!open,index)
     })
     trip.addEventListener('pointerdown',e=>{
       if(!e.isPrimary||e.button!==0)return
       swiped=false
-      if(e.target.closest('.trip-controls'))return
       drag={id:e.pointerId,x:e.clientX,y:e.clientY}
       e.target.setPointerCapture(e.pointerId)
     })
@@ -259,15 +282,21 @@
       if(Math.max(Math.abs(dx),Math.abs(dy))<34)return
       drag=null
       swiped=true
-      if(open||Math.abs(dx)>Math.abs(dy))show(at+Math.sign(Math.abs(dx)>Math.abs(dy)?dx:dy))
+      if(Math.abs(dx)>Math.abs(dy))show(at+Math.sign(dx))
       else if(roomy.matches)advance(Math.sign(dy))
     })
     trip.addEventListener('lostpointercapture',()=>{drag=null})
     trip.addEventListener('wheel',e=>{
       if(e.ctrlKey)return
-      if(!open&&!e.shiftKey&&Math.abs(e.deltaY)>=Math.abs(e.deltaX)){
-        if(surface.classList.contains('pinned'))verticalWheel(e)
-        return
+      if(!e.shiftKey&&Math.abs(e.deltaY)>=Math.abs(e.deltaX)){
+        // The gallery also catches events over the photos peeking out to the left.
+        // Only the main frame converts a normal wheel into a horizontal step.
+        const box=trip.getBoundingClientRect()
+        const pinned=surface.classList.contains('pinned')&&roomy.matches
+        if(!open||panes.length<2||!pinned||e.clientX<box.left||e.clientX>box.right){
+          if(pinned)verticalWheel(e)
+          return
+        }
       }
       if(!e.cancelable)return
       e.preventDefault()
@@ -296,7 +325,6 @@
   })
   surface.addEventListener('lostpointercapture',()=>{swipe=null})
   function layout(){
-    if(!roomy.matches)closeAlbum?.()
     clearTimeout(snapTimer)
     cancelAnimationFrame(tick)
     tick=0
@@ -318,7 +346,7 @@
         frames[i].hidden=false
       }
     })
-    if(!roomy.matches)return
+    if(!roomy.matches){follow();return}
     const sample=frames.find(frame=>!frame.hidden)
     width=sample.offsetWidth
     height=sample.offsetHeight
@@ -330,12 +358,20 @@
   for(const button of controls)button.addEventListener('click',()=>advance(Number(button.dataset.step)))
   addEventListener('keydown',e=>{
     if(e.key==='Escape'&&closeAlbum){closeAlbum();return}
-    if(!roomy.matches||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
+    if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
+    if(!roomy.matches){
+      const album=albums.get(e.target.closest?.('.memory'))
+      if(album&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){
+        e.preventDefault()
+        album.step(e.key==='ArrowLeft'?-1:1)
+      }
+      return
+    }
     const bounds=timeline.getBoundingClientRect()
     if(bounds.top>nav.offsetHeight+1||bounds.bottom<innerHeight-2)return
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
-      const side=memories[current]?.querySelector('[data-side="'+(e.key==='ArrowLeft'?-1:1)+'"]')
-      if(side){e.preventDefault();side.click()}
+      const album=albums.get(memories[current])
+      if(album){e.preventDefault();album.step(e.key==='ArrowLeft'?-1:1)}
       return
     }
     if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return
@@ -365,6 +401,12 @@
   openLinkedNote()
   addEventListener('hashchange',openLinkedNote)
   const sections=[...document.querySelectorAll('.profile section,footer')]
+  const translated=document.getElementById(state.get('at'))
+  if(translated&&state.has('offset')&&performance.getEntriesByType('navigation')[0]?.type==='navigate'){
+    const restore=()=>scrollBy({top:translated.getBoundingClientRect().top-Number(state.get('offset')),behavior:'instant'})
+    restore()
+    document.fonts.ready.then(restore)
+  }
   for(const link of nav.querySelectorAll('.lang a')){
     link.addEventListener('click',event=>{
       if(link.hasAttribute('aria-current')){
@@ -387,7 +429,22 @@
         const hobby=section.querySelector('.name:not([hidden])')
         if(hobby)to.searchParams.set('hobby',hobby.id)
       }
+      if(atPageEnd()){
+        to.searchParams.delete('at')
+        to.searchParams.delete('offset')
+        to.hash='end=1'
+        link.href=to.href
+        return
+      }
       to.hash=section===timeline&&roomy.matches?markers[current].id:entry?.id||section?.id||''
+      if(section!==timeline||!roomy.matches){
+        const anchor=entry||section
+        if(anchor?.id){
+          to.searchParams.set('at',anchor.id)
+          to.searchParams.set('offset',anchor.getBoundingClientRect().top.toFixed(2))
+          to.hash=''
+        }
+      }
       link.href=to.href
     })
   }
