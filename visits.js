@@ -55,17 +55,18 @@
  const title=document.createElement('strong'),copy=document.createElement('p')
  title.textContent=t('Allow visitor analytics?','允许访问统计吗？')
  copy.textContent=t('With your consent, this site collects personal information to understand how visitors use the portfolio. Your choice is saved in this browser. You can decline and continue browsing. You can change your choice in Privacy Settings.','经您同意，网站会收集您的个人信息，以便了解作品集的使用情况。您的选择已保存在此浏览器中。您可以拒绝，但仍可继续访问。您可以在“隐私设置”中更改您的选择。')
- const details=document.createElement('details'),summary=document.createElement('summary')
- summary.textContent=t('What information is collected?','收集哪些信息？')
- summary.style.cursor='pointer'
- details.style.marginBottom='12px'
- details.append(summary,t('Ziyu Huang stores your full IP address, visit time, pages viewed, tab session ID and visible time per page in Cloudflare D1 for 30 days.','黄子瑜会将您的完整 IP 地址、访问时间、浏览路径、标签页会话编号和页面可见时长保存在 Cloudflare D1 中，保留 30 天。'))
+ const details=document.createElement('a')
+ details.href=t('privacy.html','privacy-zh.html')
+ details.target='_blank'
+ details.rel='noopener noreferrer'
+ details.textContent=t('View collection details ↗','具体收集信息，点击查看 ↗')
+ details.style.cssText='display:block;color:inherit;margin-bottom:14px;text-underline-offset:3px'
  panel.append(title,copy,details)
  function button(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;return b}
  for(const [value,label] of [['no',t('Decline','拒绝')],['yes',t('Allow','同意')]]){
    panel.append(button(label,()=>{try{localStorage.setItem(key,value)}catch{return}apply(value);panel.hidden=true}))
  }
- const settings=button(t('Privacy Settings','隐私设置'),()=>{details.open=false;panel.hidden=false;panel.querySelector('button').focus()})
+ const settings=button(t('Privacy Settings','隐私设置'),()=>{panel.hidden=false;panel.querySelector('button').focus()})
  settings.id='settings'
  panel.hidden=!!consent
  const overlay=document.createElement('div')
